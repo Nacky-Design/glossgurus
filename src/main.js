@@ -188,7 +188,8 @@ function readServiceHash() {
 }
 
 function showDirection(id) {
-  if (location.hash !== '#services/' + id) history.pushState(null, '', '#services/' + id);
+  const hash = '#services/' + id;
+  if (location.hash !== hash) history.pushState(null, '', new URL(hash, location.href));
   selectDirection(id);
 }
 
