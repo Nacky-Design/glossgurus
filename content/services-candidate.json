@@ -1,0 +1,161 @@
+{
+  "status": "OFFICIAL CONTENT CATEGORIES VERIFIED / PRODUCT ROUTES PROPOSED",
+  "primary_source": "https://glossgurus.ru/",
+  "verified_at": "2026-12-11",
+  "primary_source_priority": "Official client site governs services, company facts, conditions, materials, portfolio, reviews and contacts. Any new design copy must stay faithful to it.",
+  "services": [
+    {
+      "id": "body-wrap",
+      "title": "Оклейка кузова",
+      "description_editorial": "Плёнка на зоны риска, капот, фары или весь кузов; защитные и цветные варианты.",
+      "region_hint": "front_body",
+      "planned_path": "/uslugi/okleyka-kuzova/",
+      "path_is_live": false,
+      "source": "https://glossgurus.ru/",
+      "source_type": "OFFICIAL_SITE",
+      "source_verified_date": "2026-12-11",
+      "editorial_summary": true,
+      "commercial_detail_requires_manual_check": true
+    },
+    {
+      "id": "restyle",
+      "title": "Изменение внешнего вида",
+      "description_editorial": "Матовые и цветные плёнки, изменение цвета, дополнительные декоративные работы.",
+      "region_hint": "body",
+      "planned_path": "/uslugi/izmenenie-vneshnego-vida/",
+      "path_is_live": false,
+      "source": "https://glossgurus.ru/",
+      "source_type": "OFFICIAL_SITE",
+      "source_verified_date": "2026-12-11",
+      "editorial_summary": true,
+      "commercial_detail_requires_manual_check": true
+    },
+    {
+      "id": "tint",
+      "title": "Тонировка стекол",
+      "description_editorial": "Задняя полусфера, лобовое и передние боковые стёкла; стандартные и атермальные плёнки.",
+      "region_hint": "glass",
+      "planned_path": "/uslugi/tonirovka-stekol/",
+      "path_is_live": false,
+      "source": "https://glossgurus.ru/",
+      "source_type": "OFFICIAL_SITE",
+      "source_verified_date": "2026-12-11",
+      "editorial_summary": true,
+      "commercial_detail_requires_manual_check": true
+    },
+    {
+      "id": "glass-protection",
+      "title": "Бронирование стекол",
+      "description_editorial": "Защита лобового стекла, панорамной крыши, фар и отдельных элементов.",
+      "region_hint": "glass-front",
+      "planned_path": "/uslugi/bronirovanie-stekol/",
+      "path_is_live": false,
+      "source": "https://glossgurus.ru/",
+      "source_type": "OFFICIAL_SITE",
+      "source_verified_date": "2026-12-11",
+      "editorial_summary": true,
+      "commercial_detail_requires_manual_check": true
+    },
+    {
+      "id": "wash",
+      "title": "Детейлинг и комплексная мойка",
+      "description_editorial": "Детейлинг-мойка, комплексная мойка, очистка дисков, мойка двигателя и уход за кузовом.",
+      "region_hint": "body-wheels",
+      "planned_path": "/uslugi/detejling-mojka/",
+      "path_is_live": false,
+      "source": "https://glossgurus.ru/",
+      "source_type": "OFFICIAL_SITE",
+      "source_verified_date": "2026-12-11",
+      "editorial_summary": true,
+      "commercial_detail_requires_manual_check": true
+    },
+    {
+      "id": "interior-clean",
+      "title": "Химчистка салона",
+      "description_editorial": "Глубокая очистка интерьера и озонирование; стоимость зависит от категории автомобиля.",
+      "region_hint": "interior",
+      "planned_path": "/uslugi/himchistka-salona/",
+      "path_is_live": false,
+      "source": "https://glossgurus.ru/",
+      "source_type": "OFFICIAL_SITE",
+      "source_verified_date": "2026-12-11",
+      "editorial_summary": true,
+      "commercial_detail_requires_manual_check": true
+    },
+    {
+      "id": "polish",
+      "title": "Полировка",
+      "description_editorial": "Мягкая и абразивная полировка кузова, керамическое покрытие.",
+      "region_hint": "body-paint",
+      "planned_path": "/uslugi/polirovka/",
+      "path_is_live": false,
+      "source": "https://glossgurus.ru/",
+      "source_type": "OFFICIAL_SITE",
+      "source_verified_date": "2026-12-11",
+      "editorial_summary": true,
+      "commercial_detail_requires_manual_check": true
+    },
+    {
+      "id": "interior-film",
+      "title": "Оклейка салона",
+      "description_editorial": "Антигравийная плёнка для экранов и пластиковых деталей салона.",
+      "region_hint": "interior-detail",
+      "planned_path": "/uslugi/okleyka-salona/",
+      "path_is_live": false,
+      "source": "https://glossgurus.ru/",
+      "source_type": "OFFICIAL_SITE",
+      "source_verified_date": "2026-12-11",
+      "editorial_summary": true,
+      "commercial_detail_requires_manual_check": true
+    },
+    {
+      "id": "dechrome",
+      "title": "Антихром",
+      "description_editorial": "Обработка хромированных деталей автомобиля плёнкой или другим согласованным способом.",
+      "region_hint": "trim",
+      "planned_path": "/uslugi/antihrom/",
+      "path_is_live": false,
+      "source": "https://glossgurus.ru/",
+      "source_type": "OFFICIAL_SITE",
+      "source_verified_date": "2026-12-11",
+      "editorial_summary": true,
+      "commercial_detail_requires_manual_check": true
+    },
+    {
+      "id": "care",
+      "title": "Детейлинг уход",
+      "description_editorial": "Защитный уход за кожей, антидождь, устранение небольших вмятин без покраски.",
+      "region_hint": "finish",
+      "planned_path": "/uslugi/detejling-uhod/",
+      "path_is_live": false,
+      "source": "https://glossgurus.ru/",
+      "source_type": "OFFICIAL_SITE",
+      "source_verified_date": "2026-12-11",
+      "editorial_summary": true,
+      "commercial_detail_requires_manual_check": true
+    }
+  ],
+  "pricing_policy": {
+    "four_vehicle_categories": true,
+    "price_varies_by_category_model_material": true,
+    "site_copy": "Точная стоимость — после консультации и осмотра. Фиксируем цену до начала работ.",
+    "may_show_site_price_as_reference_only": true,
+    "may_promise_fixed_price_from_quiz": false
+  },
+  "website_sections": [
+    "О нас",
+    "Услуги и стоимость",
+    "Как мы работаем",
+    "Акции",
+    "Портфолио",
+    "Отзывы",
+    "Контакты"
+  ],
+  "rules": [
+    "Do not invent service categories beyond the official site.",
+    "These proposed paths are not live.",
+    "Editorial descriptions are summaries, not quotations.",
+    "Treat prices as current reference, with source/condition/date.",
+    "For commercial use verify all numbers and offers directly against site or client before publication."
+  ]
+}

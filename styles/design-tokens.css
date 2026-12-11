@@ -1,0 +1,105 @@
+@import '@fontsource-variable/inter';
+/* GLOSSGURUS / DESIGN TOKENS — CANDIDATE v0.7
+   DRAFT: values pending Art Direction / Hero approval.
+   No new color, typography, spacing or motion values inside page sections.
+*/
+:root {
+  color-scheme: light;
+  --gg-bg: #f2f4f7;
+  --gg-paper: #fbfcfd;
+  --gg-panel: #e7ebf0;
+  --gg-ink: #14191f;
+  --gg-ink-2: #333c45;
+  --gg-muted: #5a6570;
+  --gg-border: #ccd2d9;
+  --gg-border-strong: #8b959f;
+  --gg-inverse: #111820;
+  --gg-on-inverse: #f6f8fb;
+  --gg-brand-red: #D7301E; /* exact fill from client-provided Logo.svg; UI usage still candidate */
+  --gg-hotspot-target: 44px;
+  --gg-focus: #2158b8;
+  --gg-success: #226d51;
+  --gg-danger: #af3940;
+  --gg-font: 'Inter', 'Helvetica Neue', 'Arial', sans-serif;
+  --gg-weight-regular: 400;
+  --gg-weight-medium: 500;
+  --gg-weight-display: 300;
+  --gg-fs-body: clamp(16px, 1.1vw, 19px);
+  --gg-fs-small: 14px;
+  --gg-fs-display: clamp(44px, 6.15vw, 120px);
+  --gg-fs-h1: clamp(42px, 5.2vw, 100px);
+  --gg-fs-h2: clamp(36px, 4vw, 80px);
+  --gg-fs-h3: clamp(24px, 2.4vw, 44px);
+  --gg-fs-h4: clamp(20px, 1.55vw, 28px);
+  --gg-lh-display: 0.97;
+  --gg-lh-heading: 1.04;
+  --gg-lh-body: 1.52;
+  --gg-tracking-display: -.065em;
+  --gg-tracking-heading: -.046em;
+  --gg-tracking-text: -.015em;
+  --gg-unit: 4px;
+  --gg-s1: 4px;
+  --gg-s2: 8px;
+  --gg-s3: 12px;
+  --gg-s4: 16px;
+  --gg-s5: 20px;
+  --gg-s6: 24px;
+  --gg-s8: 32px;
+  --gg-s10: 40px;
+  --gg-s12: 48px;
+  --gg-s16: 64px;
+  --gg-s20: 80px;
+  --gg-s24: 96px;
+  --gg-radius-xs: 2px;
+  --gg-radius-sm: 4px;
+  --gg-radius-md: 8px;
+  --gg-radius-pill: 999px;
+  --gg-page-gutter: clamp(16px, 3vw, 56px);
+  --gg-content-max: 1920px;
+  --gg-ui-max: 1440px;
+  --gg-z-header: 30;
+  --gg-z-overlay: 100;
+  --gg-t-fast: 180ms;
+  --gg-t-ui: 280ms;
+  --gg-t-reveal: 700ms;
+  --gg-ease-ui: cubic-bezier(.22,1,.36,1);
+  --gg-ease-scene: cubic-bezier(.76,0,.24,1);
+}
+@media (max-width: 767px) {
+  :root {
+    --gg-fs-display: clamp(42px, 11.5vw, 64px);
+    --gg-fs-h1: clamp(40px, 10vw, 60px);
+    --gg-fs-h2: clamp(34px, 9vw, 48px);
+    --gg-fs-h3: clamp(24px, 6vw, 32px);
+    --gg-fs-h4: 20px;
+    --gg-fs-body: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --gg-t-fast: 0ms;
+    --gg-t-ui: 0ms;
+    --gg-t-reveal: 0ms;
+  }
+}
+
+:root {
+  --gg-font: 'Inter Variable', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --gg-header-height: 76px;
+  --gg-hero-copy-size: clamp(42px, 5.4vw, 105px);
+  --gg-hero-runway: 310svh;
+  --gg-showroom-sky: #edf0f4;
+  --gg-showroom-floor: #b0b9c5;
+  --gg-hairline: rgb(20 25 31 / .14);
+  --gg-overlay-paper: rgb(251 252 253 / .96);
+  --gg-shadow: 0 12px 40px rgb(23 31 42 / .14);
+  --gg-focus-offset: 4px;
+  --gg-hero-safe-bottom: max(25px, env(safe-area-inset-bottom));
+}
+@media (max-width: 700px), (pointer: coarse) {
+  :root {
+    --gg-header-height: 64px;
+    --gg-hero-copy-size: clamp(34px, 9.3vw, 62px);
+    --gg-hero-runway: 146svh;
+  }
+}

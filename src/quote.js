@@ -1,0 +1,134 @@
+import { completeIntro } from './intro.js';
+
+export function initQuote(services, imageFiles) {
+  const dialog = document.querySelector('#quote');
+  const form = dialog.querySelector('.quote-form');
+  const title = form.querySelector('#dialog-title');
+  const description = form.querySelector('.quote-description');
+  const options = form.querySelector('.quote-options');
+  const optionList = options.querySelector('.quote-option-list');
+  const service = form.elements.service;
+  const serviceField = form.querySelector('.quote-service-field');
+  const contactTitle = form.querySelector('.quote-contact-title');
+  const email = form.querySelector('.quote-email');
+  const hint = form.querySelector('.quote-hint');
+  let activeDetail;
+
+  for (const [id, entry] of services) service.add(new Option(entry.title, id));
+
+  function resetDraft() {
+    email.hidden = true;
+    email.removeAttribute('href');
+    hint.textContent = 'Форма подготовит письмо для отправки в студию.';
+  }
+
+  function renderOption(option) {
+    const label = document.createElement('label');
+    label.className = 'quote-option';
+
+    const photo = new Image();
+    photo.alt = '';
+    photo.src = option.photo ?? imageFiles[option.service];
+
+    const copy = document.createElement('span');
+    copy.className = 'quote-option-copy';
+    const name = document.createElement('strong');
+    name.id = `quote-work-${option.id}`;
+    name.textContent = option.title;
+    const help = document.createElement('span');
+    help.id = `${name.id}-description`;
+    help.textContent = option.description;
+    copy.append(name, help);
+
+    const choice = document.createElement('input');
+    choice.type = 'checkbox';
+    choice.name = 'work';
+    choice.value = option.id;
+    choice.setAttribute('aria-labelledby', name.id);
+    choice.setAttribute('aria-describedby', help.id);
+    if (option.group) choice.dataset.group = option.group;
+
+    label.append(photo, copy, choice);
+    return label;
+  }
+
+  function openQuote({ serviceId = '', detail } = {}) {
+    if (dialog.open || typeof dialog.showModal !== 'function') return;
+    completeIntro();
+
+    activeDetail = detail;
+    const hasDetail = Boolean(detail);
+    dialog.toggleAttribute('data-direction-form', hasDetail);
+    title.textContent = detail?.title ?? 'Запросить расчёт';
+    description.hidden = !hasDetail;
+    description.textContent = detail?.description ?? '';
+    contactTitle.hidden = !hasDetail;
+    options.hidden = !hasDetail;
+    optionList.replaceChildren(...(detail?.options ?? []).map(renderOption));
+    service.disabled = hasDetail;
+    serviceField.hidden = hasDetail;
+    service.value = serviceId;
+    resetDraft();
+
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    if (hasDetail) title.focus({ preventScroll: true });
+  }
+
+  optionList.addEventListener('change', ({ target }) => {
+    const group = target.dataset.group;
+    if (!group || !target.checked) return;
+    for (const input of optionList.querySelectorAll('input:checked')) {
+      if (input !== target && input.dataset.group === group) input.checked = false;
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    const trigger = event.target.closest('[data-quote]');
+    if (!trigger || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || typeof dialog.showModal !== 'function') return;
+    event.preventDefault();
+    openQuote({ serviceId: trigger.dataset.service });
+  });
+
+  function restoreQuote() {
+    if (location.hash === '#quote') openQuote();
+  }
+  window.addEventListener('hashchange', restoreQuote);
+  restoreQuote();
+
+  dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  form.addEventListener('input', () => {
+    if (!email.hidden) resetDraft();
+  });
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const fields = new FormData(form);
+    const selection = new Set(fields.getAll('work'));
+    const selectedTitles = activeDetail?.options.filter(option => selection.has(option.id)).map(option => option.title) ?? [];
+    const scope = activeDetail
+      ? [
+          'Направление — ' + activeDetail.title,
+          ...(selectedTitles.length ? ['Выбранные работы', ...selectedTitles.map(name => '— ' + name)] : ['Нужна консультация по составу работ.']),
+        ]
+      : ['Услуга — ' + (services.get(fields.get('service'))?.title ?? 'Нужна консультация')];
+    const message = [
+      'Здравствуйте! Хочу запросить расчёт.',
+      '',
+      'Автомобиль — ' + String(fields.get('car')).trim(),
+      ...scope,
+      'Как связаться — ' + String(fields.get('contact')).trim(),
+    ];
+    const comment = String(fields.get('comment')).trim();
+    if (comment) message.push('Комментарий — ' + comment);
+
+    email.href = 'mailto:tinting-msk@yandex.ru?subject=' + encodeURIComponent('Запрос расчёта · GlossGurus') + '&body=' + encodeURIComponent(message.join('\n'));
+    email.hidden = false;
+    hint.textContent = 'Черновик готов. Откройте его в почте и отправьте письмо.';
+    email.focus();
+  });
+
+  return openQuote;
+}

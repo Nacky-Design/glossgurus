@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f2f4f7" />
+  <meta name="description" content="GlossGurus — предварительный HTML UI Kit и дизайн-контракт для презентационного концепта." />
+  <title>GlossGurus / UI Kit v0.7 — Candidate</title>
+  <link rel="stylesheet" href="/styles/kit.css" />
+</head>
+<body>
+  <header class="kit-header">
+    <a class="kit-mark" href="#top" aria-label="GlossGurus — фирменный логотип из исходного SVG"><img class="brand-source" src="/assets/brand/glossgurus-original.svg" alt="GLOSS GURUS DETAILING" width="48" height="48" /><span class="kit-mark-sub">UI KIT / DRAFT</span></a>
+    <nav class="kit-header-nav" aria-label="Разделы UI Kit"><a href="#colors">Цвет</a><a href="#type">Типографика</a><a href="#ui">Компоненты</a><a href="#services">Услуги</a><a href="#gallery">Галереи</a><a href="#quiz">Квиз</a></nav>
+    <span class="kit-status">DRAFT / v0.7</span>
+  </header>
+  <main class="main">
+    <section class="cover" id="top">
+      <div class="cover-top">
+        <h1><span class="line">ДИЗАЙН,</span><span class="line">КОТОРЫЙ НЕ</span><span class="line outline">ПЕРЕГРУЖАЕТ.</span></h1>
+        <span class="cover-stamp">Art direction candidate<br>11 / 12 / 2026<br>Not approved</span>
+      </div>
+      <div class="cover-caption">
+        <p>Светлая автомобильная эстетика. Полноэкранные сцены. Жёсткая дисциплина UI. Функциональный квиз без визуального шума.</p>
+        <span>Это витрина дизайн-системы, не утверждённый Hero и не дизайн сайта.</span>
+      </div>
+    </section>
+
+    <section class="section" id="colors">
+      <div class="section-head"><div><div class="section-id">01 / PALETTE</div><h2>Цветовая система</h2></div><p class="section-note">Холодная светлая основа, тёмный интерфейсный контраст. Исходный фирменный SVG получен, его красный цвет #D7301E подтверждён; применение акцента в UI ещё проверяем на Hero.</p></div>
+      <div class="token-grid">
+        <div class="swatch"><span class="swatch-color" style="background:var(--gg-bg)"></span><div class="swatch-meta"><span class="swatch-name">Canvas</span><span class="swatch-hex">#F2F4F7</span></div></div>
+        <div class="swatch"><span class="swatch-color" style="background:var(--gg-paper)"></span><div class="swatch-meta"><span class="swatch-name">Paper</span><span class="swatch-hex">#FBFCFD</span></div></div>
+        <div class="swatch"><span class="swatch-color" style="background:var(--gg-panel)"></span><div class="swatch-meta"><span class="swatch-name">Panel</span><span class="swatch-hex">#E7EBF0</span></div></div>
+        <div class="swatch"><span class="swatch-color" style="background:var(--gg-ink)"></span><div class="swatch-meta"><span class="swatch-name">Ink</span><span class="swatch-hex">#14191F</span></div></div>
+        <div class="swatch"><span class="swatch-color" style="background:var(--gg-muted)"></span><div class="swatch-meta"><span class="swatch-name">Muted</span><span class="swatch-hex">#5A6570</span></div></div>
+        <div class="swatch"><span class="swatch-color" style="background:var(--gg-border)"></span><div class="swatch-meta"><span class="swatch-name">Border</span><span class="swatch-hex">#CCD2D9</span></div></div>
+        <div class="swatch"><span class="swatch-color" style="background:var(--gg-brand-red)"></span><div class="swatch-meta"><span class="swatch-name">Brand mark / исходный SVG</span><span class="swatch-hex">#D7301E</span></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="type">
+      <div class="section-head"><div><div class="section-id">02 / TYPOGRAPHY</div><h2>Типографика</h2></div><p class="section-note">Лёгкий современный гротеск, большие поля и уверенный масштаб. Никаких кикеров в публичных секциях; здесь технические обозначения для просмотра.</p></div>
+      <div class="type-specimen"><div class="type-code">Display<br>300 · -0.065em<br>44—120 px</div><p class="sample h1">Автомобиль как<br>объект внимания.</p></div>
+      <div class="type-specimen"><div class="type-code">H2<br>300 · -0.046em<br>36—80 px</div><p class="sample h2">Защита начинается<br>с деталей.</p></div>
+      <div class="type-specimen"><div class="type-code">H3<br>300 · -0.046em<br>24—44 px</div><p class="sample h3">Оклейка кузова</p></div>
+      <div class="type-specimen"><div class="type-code">Body<br>400 · 1.52<br>16—19 px</div><p class="sample body">Подбираем работы под задачу и состояние автомобиля. Вы можете изучить услуги или перейти к интерактивному сценарию выбора и отправить заявку мастеру.</p></div>
+    </section>
+
+    <section class="section" id="grid">
+      <div class="section-head"><div><div class="section-id">03 / LAYOUT</div><h2>Сетка и композиция</h2></div><p class="section-note">Сетка управляет интерфейсными элементами, но не ограничивает фотографию и 3D. Машина может выходить за видимую область, типографика — пересекать объект.</p></div>
+      <div class="grid-demo" aria-label="Демонстрация двенадцати колонок"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+      <div class="spec-list"><div class="spec"><span>Mobile</span><p>320–430 px, поля 16 px, интерфейс без горизонтального скролла.</p></div><div class="spec"><span>Desktop</span><p>1440 / 1536 / 1920 / 2K, поля до 56 px, полноширинные медиа.</p></div><div class="spec"><span>Text</span><p>Секции могут чередовать левую и правую оси. Заголовок не обязан быть над изображением.</p></div><div class="spec"><span>Media</span><p>Full-bleed 100vw, характерные обрезы, overlay без обязательного затемняющего градиента.</p></div></div>
+    </section>
+
+    <section class="section" id="ui">
+      <div class="section-head"><div><div class="section-id">04 / COMPONENTS</div><h2>Интерфейсные элементы</h2></div><p class="section-note">Общие кнопки, табы, поля и состояния для всех страниц и квиза. Компоненты не изобретаются заново в каждой секции.</p></div>
+      <div class="component-wrap">
+        <div class="component-card"><span class="label">Primary / Secondary / Text</span><div class="component-demo">
+          <button class="gg-btn" type="button" data-demo-toast="Главный CTA — демонстрационное состояние">Подобрать услуги <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+          <button class="gg-btn secondary" type="button" data-demo-toast="Вторичная кнопка — демонстрационное состояние">Подробнее <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+          <button class="gg-btn quiet" type="button" data-demo-toast="Текстовая ссылка — демонстрационное состояние">Смотреть работы ↗</button>
+        </div></div>
+        <div class="component-card"><span class="label">Tabs / Single select</span><div class="gg-tabs" role="tablist" aria-label="Демонстрация табов">
+          <button class="gg-tab" type="button" role="tab" aria-selected="true" data-demo-tab>Кузов</button><button class="gg-tab" type="button" role="tab" aria-selected="false" data-demo-tab>Стёкла</button><button class="gg-tab" type="button" role="tab" aria-selected="false" data-demo-tab>Салон</button>
+        </div><p class="demo-description" id="demo-tab-value">Выбран раздел: Кузов</p></div>
+        <div class="component-card"><span class="label">Form / Focus / Error-ready</span><label class="field-label" for="demo-name">Как к вам обращаться?</label><input class="field" id="demo-name" placeholder="Имя" autocomplete="given-name" /><label class="field-label" for="demo-phone" style="margin-top:22px">Телефон</label><input class="field" id="demo-phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel"/><p class="demo-description">В реальном интерфейсе: валидация, согласие на обработку данных, сообщение об ошибке.</p></div>
+        <div class="component-card"><span class="label">Quiz / Selection chips</span><div class="component-demo" id="chip-group"><button class="gg-chip" type="button" data-active="true" aria-pressed="true">Защита ЛКП</button><button class="gg-chip" type="button" data-active="false" aria-pressed="false">Новый цвет</button><button class="gg-chip" type="button" data-active="false" aria-pressed="false">Уход за салоном</button></div><p class="demo-description">Пример состояния выбора; реальная ветвящаяся логика берётся из отдельного продукта.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="section-head"><div><div class="section-id">05 / SERVICE SCENE</div><h2>Секция услуг в логике AVATR</h2></div><p class="section-note">Большая сменяемая медиа-сцена и одна компактная панель. Демонстрация архитектуры; автомобиль ниже — схематичный placeholder, не дизайн Hero. Маркер по умолчанию закрыт, bubble открывается по наведению/фокусу/клику.</p></div>
+      <div class="service-shell">
+        <div class="service-stage" aria-label="Временная иллюстрация для демонстрации компонентов, не финальная 3D-модель">
+          <div class="stage-label">DEMO MEDIA / REPLACE WITH APPROVED 3D OR FOOTAGE</div>
+          <img src="/assets/generic-car-placeholder.svg" alt="Схематичный автомобиль — техническая заглушка" />
+          <div class="hotspot" data-demo-hotspot>
+            <button class="gg-dot" type="button" aria-label="Показать информацию об оклейке кузова" aria-expanded="false" aria-controls="hotspot-info"><span></span></button>
+            <div class="hotspot-info" id="hotspot-info" hidden><strong>Оклейка кузова</strong><span>Защитные и цветные плёнки</span><button type="button" class="hotspot-demo-link" data-demo-toast="Демо UI Kit: в рабочем Hero откроется выбранная услуга">Подробнее ↗</button></div>
+          </div>
+          <span class="stage-legal">PLACEHOLDER ≠ 3D MODEL</span>
+        </div>
+        <div class="service-rail"><h3 id="service-title">Антигравийная плёнка</h3><div class="gg-tabs" id="service-tabs" role="tablist" aria-label="Категории услуг GlossGurus">
+          <button type="button" class="gg-tab" role="tab" aria-selected="true" data-service="ppf">Плёнка</button>
+          <button type="button" class="gg-tab" role="tab" aria-selected="false" data-service="tint">Тонировка</button>
+          <button type="button" class="gg-tab" role="tab" aria-selected="false" data-service="polish">Полировка</button>
+          <button type="button" class="gg-tab" role="tab" aria-selected="false" data-service="interior">Химчистка</button>
+          <button type="button" class="gg-tab" role="tab" aria-selected="false" data-service="dechrome">Антихром</button>
+        </div></div>
+        <div class="service-footer"><span class="service-sub" id="service-sub">01 / Кузов</span><p id="service-description">Защитная оклейка наиболее уязвимых зон кузова или всего автомобиля. Итоговый состав работ определяется после согласования.</p><button class="gg-btn secondary" data-demo-toast="Далее: выбор услуги и интеграция CarKviz" type="button">Перейти к подбору <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
+      </div>
+      <p class="demo-description">Категории проверены по публичной карточке GlossGurus. Формулировки описаний — редакционные заглушки, не подтверждённая дословная копия с текущего сайта.</p>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="section-head"><div><div class="section-id">06 / GALLERIES & MEDIA</div><h2>Галереи и перекрытия</h2></div><p class="section-note">Именно здесь допускается арт-дирекшн: тексты поверх изображений, большие обрезы, плавный зум, стрелочный курсор; взаимодействие на мобильном — свайп и видимые элементы управления.</p></div>
+      <div class="gallery"><div class="gallery-tile" tabindex="0" aria-label="Плейсхолдер галереи: защита кузова"><div class="cursor-demo" aria-hidden="true">↗</div><span class="gallery-word">Защита кузова</span></div><div class="gallery-tile" tabindex="0" aria-label="Плейсхолдер галереи: уход за салоном"><div class="cursor-demo" aria-hidden="true">↗</div><span class="gallery-word">Уход за салоном</span></div></div>
+      <p class="demo-description">Декоративные градиенты — только заглушки. В продакшене должны быть реальные материалы GlossGurus или согласованные лицензированные ассеты.</p>
+    </section>
+
+    <section class="section" id="quiz">
+      <div class="section-head"><div><div class="section-id">07 / QUIZ</div><h2>Единый интерфейс заявки</h2></div><p class="section-note">Слои и токены общие с сайтом. Потоки CarKviz нельзя переписывать без анализа уже работающих экранов, состояния, валидации и переходов.</p></div>
+      <div class="component-wrap">
+        <div class="component-card" style="min-height:360px"><span class="label">Step / Progress / Multi-select</span><div style="display:flex;justify-content:space-between;gap:14px;font-size:13px;color:var(--gg-muted)"><span>Подбор услуги</span><span>02 / 05 — пример, не фактический флоу</span></div><div class="gg-quiz-progress" aria-hidden="true"><span></span></div><h3 style="font-size:clamp(26px,3vw,44px);font-weight:300;letter-spacing:-.05em;line-height:1.1;margin:27px 0">Что хотите сделать<br>с автомобилем?</h3><div class="component-demo" id="quiz-demo"><button type="button" class="gg-chip" data-active="true" aria-pressed="true">Защитить кузов</button><button type="button" class="gg-chip" data-active="false" aria-pressed="false">Изменить цвет</button><button type="button" class="gg-chip" data-active="false" aria-pressed="false">Освежить салон</button></div></div>
+        <div class="component-card" style="background:var(--gg-inverse);color:var(--gg-on-inverse);min-height:360px"><span class="label" style="color:#9cacb9">Inverse / Controls over media</span><h3 style="font-size:clamp(25px,3vw,42px);font-weight:300;letter-spacing:-.05em;line-height:1.1;margin:0 0 28px">Меньше интерфейса.<br>Больше автомобиля.</h3><div class="component-demo"><button class="gg-btn on-dark" type="button" data-demo-toast="Контролируемый обратный CTA">Смотреть результат <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div><p style="color:#9eacb9;font-size:14px;max-width:380px;margin-top:30px">На тёмных медиа-кадрах используем обратную тему компонентов, не создавая отдельную дизайн-систему.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="motion">
+      <div class="section-head"><div><div class="section-id">08 / MOTION</div><h2>Правила движения</h2></div><p class="section-note">Motion-токены для интерфейса отдельно от scroll-сцены. Не блокировать чтение контента и переход в квиз.</p></div>
+      <div class="motion-row"><div class="motion-card">UI / 180–280 ms</div><div class="motion-card">Reveal / 700 ms</div><div class="motion-card">Scroll / progress</div><div class="motion-card">Reduced motion / 0</div></div>
+      <div class="spec-list"><div class="spec"><span>Hero</span><p>Первый экран — отдельная live scene, не статичный PNG. Движение 3D, изменение камеры и контентные состояния — по проверенному сценарию.</p></div><div class="spec"><span>Mobile</span><p>Не навязывать длинный pinned-scroll; оставить короткую последовательность, явный CTA и доступный skip.</p></div><div class="spec"><span>Hover</span><p>Эффекты усиливают affordance; их альтернативы должны работать на touch и клавиатуре.</p></div><div class="spec"><span>Perf</span><p>Измеряем реальную загрузку и FPS на целевых устройствах. Не включаем тяжёлый 3D до проверки качества модели и fallback.</p></div></div>
+    </section>
+  </main>
+  <footer class="kit-footer"><strong>GLOSSGURUS / UI KIT CANDIDATE</strong><p>Служебная библиотека компонентов. До утверждения Art Direction запрещено считать типографику, цветовую палитру и медиа-композицию финальными. Оригинальный SVG логотип из файла клиента подключён локально; окончательные тексты, UI-цвета и motion требуют проверки в живом Hero.</p><span style="font-size:12px;color:#8492a2">v0.7 · Local HTML demo · Original client SVG bundled · Prototype GLB only</span></footer>
+  <div id="toast" role="status" aria-live="polite" style="position:fixed;z-index:150;bottom:20px;left:50%;transform:translateX(-50%);background:#14191f;color:white;padding:12px 18px;font-size:13px;max-width:min(90vw,450px);display:none"></div>
+  <script src="/scripts/kit.js" defer></script>
+</body>
+</html>
