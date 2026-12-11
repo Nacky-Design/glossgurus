@@ -1,5 +1,6 @@
 export function initWorksVideo() {
   const works = document.querySelector('#works');
+  const intro = document.querySelector('.intro');
   const stage = works.querySelector('.works-stage');
   const film = works.querySelector('#works-film');
   const video = film.querySelector('video');
@@ -32,7 +33,7 @@ export function initWorksVideo() {
   }
 
   function syncPlayback() {
-    if (!inView || document.hidden) video.pause();
+    if (!inView || document.hidden || !intro.hidden) video.pause();
     else if (!pausedByUser && video.paused) play();
   }
 
@@ -128,6 +129,7 @@ export function initWorksVideo() {
   window.addEventListener('scroll', scheduleViewportSync, { passive: true });
   window.addEventListener('resize', scheduleViewportSync);
   document.addEventListener('visibilitychange', syncPlayback);
+  intro.addEventListener('introcomplete', syncPlayback, { once: true });
   document.fonts.ready.then(scheduleViewportSync);
   switcher.hidden = false;
   show('video');

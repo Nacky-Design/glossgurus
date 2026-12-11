@@ -17,6 +17,7 @@ export function completeIntro() {
   intro.hidden = true;
   intro.removeAttribute('data-opening');
   try { sessionStorage.setItem('gg-intro-seen', '1'); } catch { /* Session storage can be disabled. */ }
+  intro.dispatchEvent(new Event('introcomplete'));
 }
 
 function revealIntro() {
@@ -45,7 +46,9 @@ function requestIntroReveal() {
 function beginIntro() {
   let seen = false;
   try { seen = sessionStorage.getItem('gg-intro-seen') === '1'; } catch { /* Optional persistence. */ }
-  if (reduceMotion.matches || seen || (location.hash && location.hash !== '#top')) return;
+  const reloaded = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+  const deepLink = location.hash && location.hash !== '#top';
+  if (reduceMotion.matches || (!reloaded && (seen || deepLink))) return;
   intro.hidden = false;
   introStarted = performance.now();
   readyTimer = setTimeout(requestIntroReveal, 1250);
