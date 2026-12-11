@@ -1,5 +1,6 @@
 import '../styles/site.css';
 import './works-gallery.js';
+import { initWorksVideo } from './works-video.js';
 import { initReveals } from './reveal.js';
 import { initQuote } from './quote.js';
 import { directionOptions } from './direction-options.js';
@@ -323,4 +324,5 @@ if (typeof mapDialog.showModal === 'function') {
 }
 
 syncHeader();
+initWorksVideo();
 initReveals();

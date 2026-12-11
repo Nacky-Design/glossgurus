@@ -248,6 +248,10 @@ track.addEventListener('click', (event) => {
 }, true);
 
 new ResizeObserver(() => {
+  if (!track.clientWidth) {
+    cursor.removeAttribute('data-visible');
+    return;
+  }
   moveTo(positions[active] + 1, true);
   updateFrameTones();
 }).observe(track);
