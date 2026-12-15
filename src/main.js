@@ -63,7 +63,6 @@ const desktopHeader = matchMedia('(min-width: 701px)');
 const hero = $('.hero');
 const heroTitle = $('#hero-title');
 const heroActions = $('.hero-bottom');
-const heroFilmToggle = hero.querySelector('.hero-film-toggle');
 const serviceSummary = servicePanel.querySelector('.service-summary');
 let headerFrame;
 
@@ -102,7 +101,6 @@ function syncHeader() {
   hero.style.setProperty('--section-handoff', heroFade);
   hero.style.setProperty('--hero-actions-opacity', actionsOpacity);
   heroActions.inert = actionsOpacity === 0;
-  heroFilmToggle.inert = actionsOpacity === 0;
   servicePanel.style.setProperty('--section-handoff', panelFade);
   serviceSummary.inert = panelFade >= .5;
 }
