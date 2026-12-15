@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GG — Commercial MVP v0.5 review</title>
+<style>
+:root{font-family:Inter,system-ui,-apple-system,sans-serif;color:#222;background:#f4f4f1}*{box-sizing:border-box}body{margin:0}main{max-width:1240px;margin:auto;padding:36px 22px 80px}h1{font-size:clamp(30px,4vw,50px);line-height:1.07;letter-spacing:-.045em;margin:20px 0}p{line-height:1.55}.muted,small{color:#676765}.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase}.status{display:inline-block;border:1px solid #dfbf7a;border-radius:20px;padding:5px 10px;font-size:12px}h2{font-size:23px;margin-top:36px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}.card{border:1px solid #d7d7d1;border-radius:16px;padding:20px;background:white;text-align:left;cursor:pointer;font:inherit;min-height:225px}.card strong{font-size:19px;display:block;margin-bottom:8px}.card.active{border:2px solid #bf382a;background:#fffdfb;padding:19px}.card:focus-visible,a:focus-visible{outline:3px solid #bf382a;outline-offset:3px}.detail{background:#fff;border:1px solid #ddd;border-radius:16px;padding:20px;min-height:150px}.detail h3{margin:0 0 10px}.detail p{margin:0}.cols{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.box{background:white;padding:22px;border-radius:16px;border:1px solid #ddd}.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.step{background:#e9e9e5;border-radius:10px;padding:13px;min-height:90px}.step b{display:block;margin-bottom:5px}.links a{display:block;margin:10px 0;color:#a12c21}.footer{border-top:1px solid #d1d1cc;padding-top:18px;font-size:14px;margin-top:40px}@media(max-width:800px){.cards{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.card{min-height:auto}}@media(max-width:420px){main{padding:24px 16px 60px}.steps{grid-template-columns:1fr}h1{font-size:34px}}
+</style></head>
+<body><main><span class="eyebrow">GlossGurus / GG-02.0.1 / Commercial MVP</span><div><span class="status">CANDIDATE · НЕ УТВЕРЖДЁНО</span></div>
+<h1>Как будем рассчитывать<br>стоимость детейлинга?</h1><p class="muted">Три коммерческие модели для десяти услуг. Никаких утверждений о готовности тарифного движка или CRM.</p>
+<div class="cards" role="group" aria-label="Выбор модели для просмотра">
+<button class="card" data-mode="A" aria-pressed="false"><strong>A · Ручной расчёт</strong><p>Сайт собирает выбранные работы, мастер готовит предложение. Самый простой честный старт.</p><small>Цена не появляется автоматически.</small></button>
+<button class="card" data-mode="B" aria-pressed="false"><strong>B · Частичная автоматизация</strong><p>Часть тарифов считается, остальные требуют оценки. Есть риск принять частичный итог за полный.</p><small>Нужны подтверждённые тарифы.</small></button>
+<button class="card active" data-mode="C" aria-pressed="true"><strong>C · Гибридная система</strong><p>Один заказ, построчные статусы, контроль получения и оценка мастера. Автоматизация включается постепенно.</p><small>Предлагаемый архитектурный вариант.</small></button>
+</div>
+<h2>Что это означает на практике</h2><section class="detail" id="selected" role="status" aria-live="polite"><h3>C · Гибридная система</h3><p>В первой версии расчёт полностью ручной, но структура заказа уже поддерживает разные статусы. Проверенные тарифы можно включать по одной процедуре, без смены UX.</p></section>
+<h2>Единый пользовательский маршрут</h2><div class="steps"><div class="step"><b>01 · Выбор</b>Hero или встроенный инструмент страницы услуги</div><div class="step"><b>02 · Черновик</b>Один OrderDraft и исключение дублей</div><div class="step"><b>03 · Заявка</b>Реальное подтверждение получения, не mailto-клик</div><div class="step"><b>04 · Мастер</b>Проверка, предложение, согласование</div></div>
+<h2>Что показываем при смешанном расчёте</h2><div class="cols"><div class="box"><h3>Некоторые работы можно оценить</h3><p><b>Ориентир по рассчитанным работам: X ₽</b></p><p class="muted">Ещё N работ требуют оценки мастера. Это не полная стоимость заказа.</p></div><div class="box"><h3>Нет подтверждённых тарифов</h3><p><b>Стоимость уточнит мастер</b></p><p class="muted">Никаких «0 ₽» и искусственной общей суммы. Выбранные работы остаются в заказе.</p></div></div>
+<h2>Документы</h2><div class="links">
+<a href="./07_RU_EXECUTIVE_SUMMARY.md">Рекомендация на русском и вопросы к решению</a>
+<a href="./01_THREE_MODELS_DECISION_MATRIX.md">Подробное сравнение моделей A/B/C</a>
+<a href="./02_END_TO_END_UX_AND_MOBILE.md">Сквозные UX-сценарии и mobile-first</a>
+<a href="./03_PRICE_TRUST_ENGINE.md">Правила ценовой достоверности</a>
+<a href="./04_MASTER_CASE_AND_RECEIPTS.md">Получение заявки и работа мастера</a>
+<a href="./05_DATA_CONTRACT_AND_PHASES.md">OrderDraft и фазы коммерческого MVP</a>
+<a href="./06_CRITICAL_AUDIT_AND_GATE.md">Критическая проверка и DIS Gate</a>
+</div>
+<div class="footer">Только проектная документация · GG-02.0.1 OPEN · Codex / main / Stage Exit не затронуты. Источник коммерческой политики: <a href="https://glossgurus.ru/" rel="noopener">glossgurus.ru</a></div>
+</main><script>
+const texts={
+A:{head:"A · Ручной расчёт",desc:"Все десять услуг переходят на персональную оценку мастером. Если система лишь открывает мессенджер или почту, нельзя писать «Заявка получена» без подтверждения."},
+B:{head:"B · Частичная автоматизация",desc:"Числовой ориентир допускается только по подтверждённым тарифным процедурам. Остальные работы остаются ручными; частичную сумму нельзя назвать «Итого»."},
+C:{head:"C · Гибридная система",desc:"В первой версии расчёт полностью ручной, но структура заказа уже поддерживает разные статусы. Проверенные тарифы можно включать по одной процедуре, без смены UX."}
+};
+document.querySelectorAll("[data-mode]").forEach(btn=>btn.addEventListener("click",()=>{
+document.querySelectorAll("[data-mode]").forEach(b=>{const a=b===btn;b.classList.toggle("active",a);b.setAttribute("aria-pressed",String(a))});
+const t=texts[btn.dataset.mode];document.querySelector("#selected").innerHTML="<h3>"+t.head+"</h3><p>"+t.desc+"</p>";
+}));
+</script></body></html>

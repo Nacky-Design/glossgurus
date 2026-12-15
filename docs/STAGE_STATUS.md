@@ -39,3 +39,7 @@
 ## 2026-12-15 — ограниченная приёмка GG-02.0.1 и подготовка GG-02.1
 
 **USER_APPROVED_LIMITED_PROTOTYPE_READINESS / NOT COMMERCIAL APPROVAL.** Пользователь прямо разрешил завершение GG-02.0.1 в пределах готовности к инженерному прототипу и подготовку GG-02.1. Тарифы, backend, AI и UX/кодовые интеграции остаются неподтверждёнными зависимостями. **DIS Runtime read-only не является независимым источником приёмки.** [Решение](./decisions/GG-DEC-2026-12-15-GG0201-LIMITED-ACCEPTANCE.md) · [Stage Start GG-02.1](./stages/GG-02.1/GG02_1_STAGE_START_PACKET_v1_1.md) · [Canonical Codex prompt](./stages/GG-02.1/CODEX_GG02_1_CANONICAL_PROMPT.md). GG-02.1 пока не выполнен. Main / auto-merge / deploy запрещены.
+
+## 2026-12-15 — финальный handoff GG-02.1 для Codex
+
+**FINAL_HANDOFF_PREPARED / IMPLEMENTATION_NOT_STARTED / USER_REVIEW_REQUIRED.** Документационный комплект связан в единую точку входа: [GG02_1_FINAL_HANDOFF.md](./stages/GG-02.1/GG02_1_FINAL_HANDOFF.md). Канонический Codex prompt повышен до v1.2 и включает обязательный **Sitemap Preflight до любых изменений кода** с отчётом; только затем foundation UI Kit, пилот 1 CTA + 1 selector + 1 field и isolated OrderDraft + tests. Восстановлены оригинальные коммерческие документы v0.4/v0.5 из Git history. **Ветку main не изменяли; реализации Codex, merge/deploy, автоматической приёмки GG-02.1 нет.**

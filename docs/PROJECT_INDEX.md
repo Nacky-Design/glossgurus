@@ -5,6 +5,19 @@
 **Текущая контрольная точка:** GG-02.0.1 — **APPROVED FOR ENGINEERING PROTOTYPE ONLY**; GG-02.1 — **STAGE START READY, NOT IMPLEMENTED**.  
 **Репозиторий публичный:** содержимое этой ветки общедоступно.
 
+## GG-02.1 — ЕДИНЫЙ FINAL HANDOFF ДЛЯ CODEX (АКТУАЛЬНО)
+
+- **[Начать здесь — GG02_1_FINAL_HANDOFF.md](./stages/GG-02.1/GG02_1_FINAL_HANDOFF.md)**.
+- **[Единственный исполняемый промпт Codex v1.2](./stages/GG-02.1/CODEX_GG02_1_CANONICAL_PROMPT.md)**.
+- **[Первый обязательный контроль: Sitemap Preflight v1](./stages/GG-02.1/GG02_1_SITEMAP_PREFLIGHT_v1.md)**.
+- **[Stage Start Packet v1.1](./stages/GG-02.1/GG02_1_STAGE_START_PACKET_v1_1.md)** и **[приёмка](./stages/GG-02.1/GG02_1_ACCEPTANCE_MATRIX.md)**.
+
+**Исполняемый объём:** проверить существующую карту сайта v0.3 и реальные 10 service IDs, затем *только* production UI Kit tokens/primitives + пилот 1 CTA/1 selector/1 field + изолированный тестируемый OrderDraft. **Никакой реализации 10 страниц / квиза / backend / AI / тарифов.** Main без изменений, никакого merge/deploy; остановиться для приёмки GG-02.1.
+
+**Восстановление:** обнаруженный разрыв в предыдущей ветке (ссылки в индексе на отсутствующие commercial-v0.4 и commercial-mvp-v0.5) устранён в финальном Git-дереве переносом оригинальных 16 blobs из коммита \`7f787119f49582b96f5ea9788a920a6aa9089515\`. Сохранена история, содержимое не переписано.
+
+---
+
 ## ТЕКУЩЕЕ РЕШЕНИЕ И АКТИВНЫЙ GG-02.1 (15.12.2026)
 
 **[Пользовательская ограниченная приёмка GG-02.0.1](./decisions/GG-DEC-2026-12-15-GG0201-LIMITED-ACCEPTANCE.md)**: достаточная архитектурная готовность **к инженерному прототипу**, при неподтверждённых тарифах, backend и AI. Запись документальная, не независимая сертификация DIS Runtime.
