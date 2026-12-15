@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f2f4f7" />
+  <title>GlossGurus — Design System v1.0 Candidate</title>
+  <meta name="description" content="Рабочая библиотека визуального языка GlossGurus: Unbounded, типографика, отступы, кнопки, формы, галереи, motion и квиз." />
+  <!-- Standalone HTML preview only. Production imports @fontsource-variable packages via Vite. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+  <script src="scripts/demo.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#overview">Перейти к содержанию</a>
+  <div class="kit-shell">
+    <aside class="kit-sidebar" id="kitSidebar" aria-label="Разделы библиотеки">
+      <a class="kit-side-brand" href="#overview"><img src="assets/Logo.svg" alt="GlossGurus" /><span>DESIGN SYSTEM<br />v1.0 CANDIDATE</span></a>
+      <div class="kit-side-meta">GLOSSGURUS / GG-02<br />DESIGN CONTRACT / DRAFT</div>
+      <nav class="kit-nav" aria-label="Навигация по UI Kit">
+        <a href="#overview">00 <span>Обзор</span></a>
+        <a href="#typography">01 <span>Типографика</span></a>
+        <a href="#spacing">02 <span>Отступы и сетка</span></a>
+        <a href="#colors">03 <span>Цвет и поверхности</span></a>
+        <a href="#buttons">04 <span>Кнопки и состояния</span></a>
+        <a href="#inputs">05 <span>Формы и выбор</span></a>
+        <a href="#navigation">06 <span>Навигация и диалоги</span></a>
+        <a href="#services">07 <span>Услуги и карточки</span></a>
+        <a href="#media">08 <span>Галереи и медиа</span></a>
+        <a href="#motion">09 <span>Анимация и сцены</span></a>
+        <a href="#quiz">10 <span>Конфигуратор</span></a>
+        <a href="#rules">11 <span>Правила Codex</span></a>
+      </nav>
+      <div class="kit-side-bottom"><span class="status-dot"></span> Только просмотр — <b>main</b> не менялся</div>
+    </aside>
+    <div class="kit-main">
+      <header class="kit-topbar"><button class="kit-menu" id="kitMenu" type="button" aria-controls="kitSidebar" aria-expanded="false">☰ Меню</button><span>GLOSSGURUS <span class="kit-top-muted">/ DESIGN LANGUAGE</span></span><div class="kit-top-actions"><span class="kit-version">VERSION 1.0 / CANDIDATE</span><a href="#rules" class="kit-top-link">Правила →</a></div></header>
+      <main id="overview">
+        <section class="kit-intro kit-section">
+          <div class="kit-eyeline">DESIGN SYSTEM • 15 DEC 2026 • GG-02</div>
+          <div class="intro-top"><h1 class="display-type">ОДИН ДИЗАЙН.<br /><span>ВСЕ СЦЕНАРИИ.</span></h1><div class="intro-aside"><p>Единый визуальный и компонентный язык для главной страницы, десяти услуг, интерактивов Антона и CarKviz.</p><span>Ключевая гарнитура — UNBOUNDED VARIABLE</span></div></div>
+          <div class="intro-visual"><img src="assets/suv.jpg" alt="Демонстрационная модель Coupe SUV в светлом павильоне" /><div class="intro-visual-copy"><span>GLOSSGURUS / ART DIRECTION</span><strong>ЗАЩИТИМ КУЗОВ.<br />ВЕРНЁМ БЛЕСК.</strong></div></div>
+          <div class="intro-foot"><span>Основа: <b>Nacky-Design/glossgurus</b></span><span>Расширение: <b>webrelevant-dot/glossgurus</b></span><span>Квиз: <b>Nacky-Design/carkviz</b></span></div>
+        </section>
+
+        <section id="typography" class="kit-section">
+          <div class="section-head"><div><div class="section-num">01 / TYPOGRAPHY</div><h2>Шрифтовая система</h2></div><p>Возвращаем характер нашей версии. Unbounded Variable — заголовки и выразительные фразы, Inter — интерфейс, длинный текст, формы и расчёт.</p></div>
+          <div class="font-family-panels">
+            <div class="font-hero"><div class="sample-meta">DISPLAY FAMILY / UNBOUNDED VARIABLE / 670</div><div class="font-title">ЗАЩИТИМ<br />КУЗОВ.</div><p>Тот самый геометричный, плотный шрифт из оригинального Hero.</p></div>
+            <div class="font-body"><div class="sample-meta">INTERFACE FAMILY / INTER VARIABLE</div><div class="font-ab">Aa Бб 01234</div><p>Выберите услугу, настройте параметры и передайте конфигурацию мастеру. Простая и читаемая типографика для пользовательских сценариев.</p></div>
+          </div>
+          <div class="type-list" aria-label="Типографическая шкала">
+            <div class="type-row"><div class="type-spec">D0 / HERO<br /><code>48–120 / 670 / 0.99 / -.047em</code></div><div class="type-demo type-display">ЗАЩИТА КУЗОВА.</div></div>
+            <div class="type-row"><div class="type-spec">H1 / PAGE<br /><code>40–100 / 670 / 1.07</code></div><h3 class="type-demo type-h1">Все услуги</h3></div>
+            <div class="type-row"><div class="type-spec">H2 / SECTION<br /><code>32–67 / 670 / 1.07</code></div><h3 class="type-demo type-h2">Что хотите сделать с автомобилем?</h3></div>
+            <div class="type-row"><div class="type-spec">H3 / CARD<br /><code>24–44 / 650 / 1.07</code></div><h3 class="type-demo type-h3">Оклейка кузова</h3></div>
+            <div class="type-row"><div class="type-spec">H4 / GROUP<br /><code>20–28 / 600 / 1.12</code></div><h3 class="type-demo type-h4">Подберите защиту</h3></div>
+            <div class="type-row"><div class="type-spec">LEAD / 18–24<br /><code>Inter 400 / 1.45</code></div><p class="type-demo type-lead">Плёнки, полировка, уход за кузовом и салоном — под конкретный автомобиль.</p></div>
+            <div class="type-row"><div class="type-spec">BODY / 16–19<br /><code>Inter 400 / 1.52</code></div><p class="type-demo type-body">Выберите зону обработки и материал. Окончательную стоимость мастер согласует после уточнения марки, модели и состояния автомобиля.</p></div>
+            <div class="type-row"><div class="type-spec">UI / 16–18<br /><code>Inter 600 / 1.2</code></div><p class="type-demo type-ui">Подобрать услуги → &nbsp;&nbsp; Смотреть работы ↗</p></div>
+          </div>
+          <div class="guide-columns"><div><h4>Редакционные заголовки</h4><p>Unbounded, чёткая ось, максимум 1–2 смысловые строки где возможно. Без кикеров. Переносы вручную по композиции и адаптиву, висячие предлоги исключаем.</p></div><div><h4>Функциональный интерфейс</h4><p>Inter 16+ px для текста и полей. Подписи второстепенных технических данных могут быть 14 px. Внутри формы не смешиваем шрифты ради декора.</p></div></div>
+        </section>
+
+        <section id="spacing" class="kit-section">
+          <div class="section-head"><div><div class="section-num">02 / SPACING & LAYOUT</div><h2>Отступы и сетка</h2></div><p>Базовый шаг — 4 px. Дальше — семантические уровни: расстояние внутри компонента, между элементами, между блоками и секциями.</p></div>
+          <div class="space-ruler">
+            <div class="ruler-title">4-POINT SCALE <span>Шаги и реальные пиксели</span></div>
+            <div class="space-items">
+              <div><i style="width:4px"></i><b>4</b><small>01</small></div>
+              <div><i style="width:8px"></i><b>8</b><small>02</small></div>
+              <div><i style="width:12px"></i><b>12</b><small>03</small></div>
+              <div><i style="width:16px"></i><b>16</b><small>04</small></div>
+              <div><i style="width:24px"></i><b>24</b><small>06</small></div>
+              <div><i style="width:32px"></i><b>32</b><small>08</small></div>
+              <div><i style="width:48px"></i><b>48</b><small>12</small></div>
+              <div><i style="width:64px"></i><b>64</b><small>16</small></div>
+              <div><i style="width:80px"></i><b>80</b><small>20</small></div>
+              <div><i style="width:96px"></i><b>96</b><small>24</small></div>
+              <div><i style="width:120px"></i><b>120</b><small>30</small></div>
+            </div>
+          </div>
+          <div class="semantic-grid">
+            <div><span>INLINE</span><strong>8 px</strong><p>Текст ↔ иконка, микроэлементы</p></div>
+            <div><span>ELEMENT</span><strong>16 px</strong><p>Между контролами, между карточками</p></div>
+            <div><span>CONTENT</span><strong>24 px</strong><p>Внутри формы, текстовых групп</p></div>
+            <div><span>SECTION</span><strong>64–120 px</strong><p>Между крупными смысловыми секциями</p></div>
+          </div>
+          <div class="grid-anatomy"><div class="grid-meta"><h3>Две оси и full-bleed</h3><p>Текстовые блоки опираются на левую/правую ось; фотография и 3D могут нарушать сетку. Десктоп — 12 колонок; мобильный — 4.</p><div class="viewport-actions"><button class="demo-chip is-selected" type="button" data-grid-mode="desktop" aria-pressed="true">1440+</button><button class="demo-chip" type="button" data-grid-mode="mobile" aria-pressed="false">360</button></div></div><div class="grid-canvas" id="gridCanvas" data-mode="desktop" aria-label="Схема адаптивной сетки"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><div class="grid-demo-label">CONTENT 1440px / MEDIA 100vw</div></div></div>
+          <div class="guide-columns"><div><h4>Mobile 320–430</h4><p>Поля 16 px, тело текста 16 px, интерактивная зона не меньше 44 px, без горизонтального overflow; отдельная постановка Hero.</p></div><div><h4>Desktop 1440–2K</h4><p>Поля до 56 px, ограничения для длинного текста, медиа на всю ширину. Ряд услуговых карточек адаптируется по фактической ширине.</p></div></div>
+        </section>
+
+        <section id="colors" class="kit-section">
+          <div class="section-head"><div><div class="section-num">03 / COLOR SYSTEM</div><h2>Цвет, фон и контраст</h2></div><p>Светлая основа обязательна для всего сайта. Тёмные поверхности допустимы локально, когда это нужно для контраста медиа или форм.</p></div>
+          <div class="color-grid">
+            <div class="color-tile"><i style="background:#fff"></i><span>White / BG</span><b>#FFFFFF</b></div>
+            <div class="color-tile"><i style="background:#FBFCFD"></i><span>Paper</span><b>#FBFCFD</b></div>
+            <div class="color-tile"><i style="background:#F2F4F7"></i><span>Canvas</span><b>#F2F4F7</b></div>
+            <div class="color-tile"><i style="background:#E7EBF0"></i><span>Panel</span><b>#E7EBF0</b></div>
+            <div class="color-tile"><i style="background:#14191F"></i><span>Ink</span><b>#14191F</b></div>
+            <div class="color-tile"><i style="background:#596570"></i><span>Muted</span><b>#596570</b></div>
+            <div class="color-tile"><i style="background:#CBD2DA"></i><span>Border</span><b>#CBD2DA</b></div>
+            <div class="color-tile"><i style="background:#D7301E"></i><span>Brand / logo</span><b>#D7301E</b></div>
+          </div>
+          <div class="color-pair"><div><h3>Светлая поверхность</h3><p>Нормальный режим: основной текст / вторичный / линия. Красный акцент — ограниченно; не превращаем весь UI в красные кнопки.</p></div><div class="color-pair-dark"><h3>Контрастный фрагмент</h3><p>Контекст медиа, расширенного видео и интерактивной автомобильной сцены.</p></div></div>
+        </section>
+
+        <section id="buttons" class="kit-section">
+          <div class="section-head"><div><div class="section-num">04 / ACTIONS & STATES</div><h2>Кнопки и ссылки</h2></div><p>Все действия собираем из одного набора. В таблице ниже переключаются состояния для ВСЕХ вариантов одновременно — проверяется не только форма, но и поведение.</p></div>
+          <div class="state-toolbar"><div><b>Проверить состояние:</b><div class="segmented" role="group" aria-label="Демонстрация состояния кнопок"><button type="button" data-ui-state="default" aria-pressed="true">Default</button><button type="button" data-ui-state="hover" aria-pressed="false">Hover</button><button type="button" data-ui-state="pressed" aria-pressed="false">Pressed</button><button type="button" data-ui-state="focus" aria-pressed="false">Focus</button><button type="button" data-ui-state="disabled" aria-pressed="false">Disabled</button><button type="button" data-ui-state="loading" aria-pressed="false">Loading</button></div></div><span class="state-hint" id="buttonStateHint">Также попробуй реальное наведение и Tab</span></div>
+          <div class="button-matrix" id="buttonMatrix" data-visual-state="default">
+            <div class="button-row"><div class="button-name"><b>Primary</b><span>Главное действие</span></div><button class="gg-button gg-button-primary demo-action" type="button"><span class="button-content">Подобрать услуги <span class="arr">→</span></span></button><code>gg-button-primary</code></div>
+            <div class="button-row"><div class="button-name"><b>Secondary</b><span>Сопутствующее</span></div><button class="gg-button gg-button-outline demo-action" type="button"><span class="button-content">Смотреть работы <span class="arr">↗</span></span></button><code>gg-button-outline</code></div>
+            <div class="button-row"><div class="button-name"><b>Text link</b><span>Вторичный переход</span></div><button class="gg-button gg-button-text demo-action" type="button"><span class="button-content">Подробнее об услуге <span class="arr">↗</span></span></button><code>gg-button-text</code></div>
+            <div class="button-row"><div class="button-name"><b>Icon</b><span>Галерея, панель</span></div><button class="gg-button gg-button-icon demo-action" type="button" aria-label="Следующий слайд"><span class="button-content">→</span></button><code>gg-button-icon</code></div>
+          </div>
+          <div class="button-sizes"><div><span>SM / 44</span><button class="gg-button gg-button-outline gg-button-sm demo-action">Детали ↗</button></div><div><span>MD / 52</span><button class="gg-button gg-button-primary demo-action">Рассчитать стоимость →</button></div><div><span>LG / 60</span><button class="gg-button gg-button-primary gg-button-lg demo-action">Записаться на детейлинг →</button></div></div>
+          <div class="guide-columns"><div><h4>Анимация кнопки</h4><p>Hover 160–260 ms, движение стрелки на 4 px, без скачков лейаута. Pressed — уменьшение масштаба на 0.99 без смещения соседей. Focus виден с клавиатуры.</p></div><div><h4>Использование</h4><p>Одна главная CTA на смысловой участок. Не дублировать действия в виде кнопки и ссылки с разным названием. На touch нет зависимого от hover поведения.</p></div></div>
+        </section>
+
+        <section id="inputs" class="kit-section">
+          <div class="section-head"><div><div class="section-num">05 / INPUTS & SELECTION</div><h2>Формы и выбор</h2></div><p>Единые поля для страниц услуг и конфигуратора, состояния валидации, переключатели, чекбоксы и выбор зон обработки.</p></div>
+          <div class="form-grid">
+            <form class="kit-form" id="kitForm" novalidate>
+              <h3>Заявка на расчёт</h3><p>Это демонстрационная форма, данные никуда не отправляются.</p>
+              <label class="gg-field"><span>Имя</span><input name="name" type="text" placeholder="Как к вам обращаться" autocomplete="off" required minlength="2" /><small class="gg-help">Обязательное поле</small></label>
+              <label class="gg-field"><span>Телефон</span><input name="phone" type="tel" placeholder="+7 (___) ___-__-__" required autocomplete="off" inputmode="tel" /><small class="gg-help">Для связи с мастером</small></label>
+              <label class="gg-field"><span>Автомобиль</span><select name="car"><option value="">Выберите категорию</option><option value="sedan">Седан</option><option value="suv">Кроссовер / SUV</option><option value="other">Другой</option></select></label>
+              <label class="gg-field"><span>Комментарий</span><textarea name="comment" rows="2" placeholder="Какие работы интересуют"></textarea></label>
+              <div class="form-check"><label><input type="checkbox" required name="agree" /><span>Согласен на обработку данных (демо)</span></label></div>
+              <button class="gg-button gg-button-primary" type="submit">Проверить форму →</button><div class="form-status" role="status" aria-live="polite" id="formStatus"></div>
+            </form>
+            <div class="control-showcase">
+              <div><h3>Выбор параметров</h3><p>Состояния выбора должны быть одинаковыми во всех услугах.</p></div>
+              <div class="demo-group"><div class="control-head">Single select <span>aria-pressed</span></div><div class="segmented gg-select-group" role="group" aria-label="Вид плёнки"><button type="button" aria-pressed="true">Прозрачная</button><button type="button" aria-pressed="false">Матовая</button><button type="button" aria-pressed="false">Цветная</button></div></div>
+              <div class="demo-group"><div class="control-head">Selection cards</div><div class="choice-grid" role="group" aria-label="Зона покрытия"><button class="choice-card" type="button" aria-pressed="true"><span class="choice-car">◫</span><b>Зоны риска</b><small>Капот и передняя часть</small></button><button class="choice-card" type="button" aria-pressed="false"><span class="choice-car">▰</span><b>Весь кузов</b><small>Полная защита</small></button></div></div>
+              <div class="demo-group"><div class="control-head">Range / tint preview <strong id="tintPercent">20%</strong></div><input class="gg-range" id="tintRange" type="range" min="5" max="70" value="20" step="5" aria-label="Процент светопропускания"/><div class="range-label"><span>5% тёмная</span><span>70% светлая</span></div></div>
+              <div class="demo-group"><div class="control-head">Switch</div><label class="switch-row"><span>Предупреждения и подсказки</span><input class="gg-switch" type="checkbox" role="switch" checked aria-label="Предупреждения и подсказки" /></label></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="navigation" class="kit-section">
+          <div class="section-head"><div><div class="section-num">06 / NAVIGATION</div><h2>Навигация и слои</h2></div><p>Единый header и меню для всех десяти услуг. На внутренних страницах — хлебные крошки, согласованные разделы и одна логика CTA.</p></div>
+          <div class="header-sample"><a href="#overview"><img src="assets/Logo.svg" alt="GlossGurus" /></a><nav aria-label="Пример навигации"><button type="button" id="servicesMenu" aria-expanded="false" aria-controls="servicesDrop">Услуги ⌄</button><span>Работы</span><span>О студии</span></nav><button type="button" class="gg-button gg-button-primary demo-action">Записаться →</button><div class="dropdown" id="servicesDrop" hidden><a href="#services">Оклейка кузова</a><a href="#services">Тонировка стёкол</a><a href="#services">Полировка</a><a href="#services">Все услуги</a></div></div>
+          <div class="two-examples"><div class="example-block"><div class="sample-meta">BREADCRUMBS</div><div class="crumb-sample"><span>Главная</span><span>/</span><span>Услуги</span><span>/</span><b>Тонировка стёкол</b></div><p>Шрифт интерфейса, без декоративных кикеров.</p></div><div class="example-block"><div class="sample-meta">DIALOG</div><button class="gg-button gg-button-outline" id="openDialog" type="button">Открыть диалог заявки ↗</button><p>Фокус, Escape, возврат фокуса и блокировка фонового содержимого.</p></div></div>
+        </section>
+
+        <section id="services" class="kit-section">
+          <div class="section-head"><div><div class="section-num">07 / SERVICE SYSTEM</div><h2>Каталог услуг</h2></div><p>Карточки и фильтры из одной системы. На Full HD — плотная сетка, без повторения эффектов Hero и галереи работ.</p></div>
+          <div class="services-head"><div><h3 class="type-h2">ВСЕ УСЛУГИ</h3></div><button class="gg-button gg-button-text demo-action" type="button">Подобрать услугу ↗</button></div>
+          <div class="service-filters" role="group" aria-label="Фильтр услуг"><button type="button" data-filter="all" aria-pressed="true">Все</button><button type="button" data-filter="protect" aria-pressed="false">Защита</button><button type="button" data-filter="body" aria-pressed="false">Кузов</button><button type="button" data-filter="interior" aria-pressed="false">Салон</button></div>
+          <div class="catalogue-grid" id="catalogueGrid">
+            <button class="catalogue-card" type="button" data-category="protect"><img src="assets/film.jpg" alt="Нанесение защитной плёнки" /><span>Оклейка кузова <b>↗</b></span></button>
+            <button class="catalogue-card" type="button" data-category="body"><img src="assets/headlight.jpg" alt="Деталь кузова" /><span>Изменение цвета <b>↗</b></span></button>
+            <button class="catalogue-card" type="button" data-category="protect"><img src="assets/tint.jpg" alt="Стёкла автомобиля" /><span>Тонировка стёкол <b>↗</b></span></button>
+            <button class="catalogue-card" type="button" data-category="interior"><img src="assets/technician.jpg" alt="Работа специалиста по детейлингу" /><span>Химчистка салона <b>↗</b></span></button>
+            <button class="catalogue-card" type="button" data-category="body"><img src="assets/polish.jpg" alt="Полировка автомобиля" /><span>Полировка <b>↗</b></span></button>
+            <button class="catalogue-card" type="button" data-category="protect"><img src="assets/water.jpg" alt="Защитная поверхность с каплями воды" /><span>Бронирование стёкол <b>↗</b></span></button>
+          </div>
+          <p class="kit-caption">Демонстрация шести категорий на тестовых фотографиях, не портфолио клиента. В проекте сохраняются все 10 направлений официального каталога.</p>
+        </section>
+
+        <section id="media" class="kit-section">
+          <div class="section-head"><div><div class="section-num">08 / MEDIA & GALLERY</div><h2>Галерея и курсор</h2></div><p>Референс по характеру — Hispano Suiza. Нативный scroll не перехватываем; перетаскивание дублируется кнопками и клавиатурой.</p></div>
+          <div class="gallery-demo" id="galleryDemo" tabindex="0" aria-label="Демонстрационная галерея работ. Используйте стрелки влево и вправо."><div class="gallery-frame"><img id="galleryImage" src="assets/suv.jpg" alt="Графитовый автомобиль в светлом павильоне"/><div class="gallery-cursor" id="galleryCursor" aria-hidden="true">DRAG</div><div class="gallery-caption"><span id="galleryTag">01 / АВТОМОБИЛЬ</span><strong id="galleryTitle">Защита и чистота линий</strong></div></div></div>
+          <div class="gallery-controls"><span id="galleryCount">01 / 04</span><div class="gallery-line"><span id="galleryProgress"></span></div><div class="gallery-actions"><button class="gg-button gg-button-icon" type="button" id="galleryPrev" aria-label="Предыдущий кадр">←</button><button class="gg-button gg-button-icon" type="button" id="galleryNext" aria-label="Следующий кадр">→</button></div></div>
+          <div class="two-examples"><div class="example-block"><div class="sample-meta">BEFORE / AFTER</div><div class="compare-preview" id="comparePreview" style="--split:50%"><img src="assets/suv.jpg" alt="Автомобиль до изменения отделки"/><div class="compare-after"><img src="assets/suv.jpg" alt="Тот же автомобиль после изменения"/></div><input type="range" min="0" max="100" value="50" aria-label="Сравнение до и после" id="compareRange" /><span class="compare-handle">↔</span></div><p>Здесь демонстрация движка разделителя на одном изображении. В проекте подключаем реальные кадры до/после.</p></div><div class="example-block"><div class="sample-meta">MEDIA RULES</div><h4>Фотография — первична</h4><p>Полноширинный кадр, качественные обрезы, сохранение контраста текста. На hover масштаб не больше 1.035 и не сдвигает сетку.</p><p>Текст поверх кадра — только при гарантированном контрасте, иначе подпись выносим за изображение. На мобильных курсор DRAG заменяется свайпом и кнопками.</p></div></div>
+        </section>
+
+        <section id="motion" class="kit-section">
+          <div class="section-head"><div><div class="section-num">09 / MOTION LANGUAGE</div><h2>Принципы анимации</h2></div><p>Не «анимировать всё», а разделить движение на три уровня: реакция UI, переходы контента и редкие постановочные сцены.</p></div>
+          <div class="motion-tokens"><div><span>FAST</span><b>160 ms</b><small>Hover / press</small></div><div><span>UI</span><b>260 ms</b><small>Tabs / selection</small></div><div><span>MEDIUM</span><b>420 ms</b><small>Swap / modal</small></div><div><span>REVEAL</span><b>700 ms</b><small>Section enter</small></div><div><span>SCENE</span><b>950 ms</b><small>Editorial sequence</small></div></div>
+          <div class="motion-preview"><div><div class="sample-meta">REVEAL / STAGGER</div><h3>Каждое движение<br />имеет причину.</h3><p>Переход не должен мешать чтению и заказу.</p><button class="gg-button gg-button-primary" id="replayMotion" type="button">Повторить анимацию ↗</button></div><div class="motion-stage" id="motionStage"><span class="motion-layer">01 / ПОЯВЛЕНИЕ</span><span class="motion-layer">02 / СМЕНА КАДРА</span><span class="motion-layer">03 / ДЕЙСТВИЕ</span></div></div>
+          <div class="motion-rules"><div><h4>Компоненты</h4><p>Кнопка и таб быстро реагируют, курсор не скачет, disabled не анимируем.</p></div><div><h4>Контент</h4><p>Появления однократные; no-scroll-hijack для длинных информационных страниц.</p></div><div><h4>3D / Hero</h4><p>Лишь при наличии смысла. После первой прокрутки текст уходит, кнопки остаются; hotspots закрыты до взаимодействия.</p></div><div><h4>Доступность</h4><p>`prefers-reduced-motion`: без самовращения и длительных перемещений. Медиа не должно блокировать переход к услугам.</p></div></div>
+          <div class="hotspot-scene"><img src="assets/suv.jpg" alt="Автомобиль для демонстрации интерактивной точки" /><button class="hotspot" id="hotspotBtn" type="button" aria-expanded="false" aria-controls="hotspotDetail" aria-label="Показать услугу защиты кузова"><i></i></button><div class="hotspot-detail" id="hotspotDetail" hidden><b>Защита кузова</b><p>Плёнка на зоны риска и переднюю часть.</p><a href="#services">Подробнее ↗</a></div></div>
+        </section>
+
+        <section id="quiz" class="kit-section">
+          <div class="section-head"><div><div class="section-num">10 / QUIZ COMPONENTS</div><h2>Система конфигуратора</h2></div><p>Один сквозной продукт, не второй независимый расчёт. Страницы услуг передают контекст выбора и открывают интерфейс по CTA.</p></div>
+          <div class="quiz-demo"><div class="quiz-top"><div><span class="sample-meta">GLOSSGURUS / ПОДБОР</span><h3 id="quizHeading">Выберите услугу</h3></div><span id="quizStepLabel">Шаг 1 из 4</span></div><div class="quiz-progress" aria-hidden="true"><span id="quizProgress"></span></div>
+            <div class="quiz-area" id="quizArea"><button class="choice-card" type="button" data-quiz="ppf" aria-pressed="true"><span class="choice-car">◇</span><b>Защита кузова</b><small>Зоны и материалы</small></button><button class="choice-card" type="button" data-quiz="tint" aria-pressed="false"><span class="choice-car">◧</span><b>Тонировка</b><small>Стёкла и оттенок</small></button><button class="choice-card" type="button" data-quiz="polish" aria-pressed="false"><span class="choice-car">✧</span><b>Полировка</b><small>Восстановление блеска</small></button></div>
+            <div class="quiz-bottom"><button class="gg-button gg-button-outline" id="quizBack" disabled type="button">← Назад</button><p id="quizSummary">Выбрано: защита кузова</p><button class="gg-button gg-button-primary" id="quizNext" type="button">Продолжить →</button></div>
+          </div>
+          <div class="guide-columns"><div><h4>Источники функций</h4><p>CarKviz: шаги, выбор, состояние и итог. Антон: наглядные демонстрации тонировки и зон обработки. Объединять через единую модель выбора, не через копирование CSS.</p></div><div><h4>Финальное решение отложено</h4><p>Форма открытия (overlay или самостоятельный маршрут) уточняется после ответа Антона. В UI Kit предусмотрены состояния, шаги, прогресс, ошибки и результат.</p></div></div>
+        </section>
+
+        <section id="rules" class="kit-section kit-last">
+          <div class="section-head"><div><div class="section-num">11 / DESIGN CONTRACT</div><h2>Правила для Codex</h2></div><p>Дизайн-система считается действительной только когда реальный сайт использует те же токены и классы, что и витрина.</p></div>
+          <div class="contract-grid"><div><span class="contract-icon">01</span><h3>Не менять начертание</h3><p>Unbounded в крупных заголовках, Inter для UI. Никаких новых гарнитур и кикеров без отдельного решения.</p></div><div><span class="contract-icon">02</span><h3>Без произвольных значений</h3><p>Цвета, размеры, радиусы, интервалы, переходы — из `tokens.css`; новые значения сначала регистрируем.</p></div><div><span class="contract-icon">03</span><h3>Один компонент</h3><p>Один набор кнопок, табов, полей, диалогов и форм во всех услугах. Нет параллельных `.button` и `.gg-btn`.</p></div><div><span class="contract-icon">04</span><h3>QA по состояниям</h3><p>320 / 375 / 430 / 768 / 1440 / 1920, touch и клавиатура, hover/focus/loading/disabled, reduced-motion.</p></div></div>
+          <div class="contract-footer"><div><b>GG-02 / CANDIDATE</b><span>Готово к согласованию. Не означает внедрение в main.</span></div><a href="docs/CODEX_INTEGRATION.md">Технический контракт →</a></div>
+        </section>
+      </main>
+      <footer class="kit-footer"><span>GLOSSGURUS · SYSTEM DESIGN / GG-02</span><span>Unbounded + Inter / 4px grid / motion roles / single source of truth</span></footer>
+    </div>
+  </div>
+  <dialog id="kitDialog" class="gg-dialog" aria-labelledby="dialogTitle"><button class="dialog-close" id="closeDialog" aria-label="Закрыть диалог" type="button">✕</button><h3 id="dialogTitle">Рассчитать стоимость</h3><p>Демо единого диалога. После интеграции он будет открывать согласованный сценарий CarKviz, сохраняя выбранную услугу.</p><div class="dialog-actions"><button class="gg-button gg-button-outline" id="cancelDialog" type="button">Закрыть</button><button class="gg-button gg-button-primary" id="confirmDialog" type="button">Продолжить →</button></div></dialog>
+  <div class="gg-toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

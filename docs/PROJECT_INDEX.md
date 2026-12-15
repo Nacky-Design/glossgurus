@@ -1,0 +1,55 @@
+# GlossGurus — индекс архива документов
+
+**Дата снимка:** 2026-12-15  
+**Ветка:** `docs/gg-architecture` (отдельно от рабочего `main`)  
+**Текущий архитектурный этап:** GG-02.0.1 — **CANDIDATE / NOT APPROVED**.  
+**Репозиторий публичный:** содержимое этой ветки общедоступно.
+
+## Важно перед использованием
+
+1. **Начинать здесь**, затем [матрица статусов](./STAGE_STATUS.md), затем [последняя архитектура v0.3](./archives/GG-02/corrected-architecture-v0.3/00_START_HERE.md).
+2. **Коммит не означает согласование DIS / Stage Exit.** GG-02.0.1 не утверждён; переход в GG-02.1 и запуск Codex не разрешены данным архивом.
+3. Папка `archives/` содержит **исторические исходные документы**; в них могут быть более ранние гипотезы, несовместимые с v0.3. Не исполнять старые промпты Codex автоматически.
+4. Коммерческие условия и тарифы проверять по актуальным подтверждённым источникам. Реальная загрузка фотографии, AI-визуализация и backend отправки заявки не подтверждены как реализованные в CarKviz.
+5. Две отдельные страницы услуг реализованы в версии Антона, остальные восемь описаны в архитектуре; «реализовано» не равно «интегрировано с общим OrderDraft».
+6. Публичный репозиторий — **не место для клиентских персональных данных, приватных вложений, токенов, секретов и сырой внутренней переписки**.
+
+## Исследования и этапы
+
+| Пакет | Статус артефакта | Открыть |
+|---|---|---|
+| GG-00 · Stage Start и конфликты | DRAFT · прежний исследовательский этап | [GG-00](./archives/GG-00/v1/GG-00_STAGE_START_PACKET.md) |
+| GG-01 · Сравнение двух репозиториев | DRAFT · проверка источников, не Stage Exit | [GG-01 master](./archives/GG-01/v0.1/GG01_MASTER_v0_1.md) |
+| GG-02 · Подготовка UI Kit | CANDIDATE · не внедрён в код сайта | [GG-02 пакет](./archives/GG-02/preparation-v0.1/GG02_START_PACKET.md) |
+| GG-02 · UI Kit v1 | CANDIDATE · визуальная витрина | [UI Kit HTML](./archives/GG-02/ui-kit-v1-candidate/index.html) · [standalone preview](./archives/GG-02/ui-kit-v1-candidate/standalone-preview.html) |
+| GG-UX-02 · Виниловая оклейка | CANDIDATE · UX-спецификация | [Vinyl spec](./archives/GG-02/vinyl-ux-v0.1/GG_UX_02_Vinyl_Configurator_v0.1.md) |
+| GG-02.0 · Sitemap v0.1 | DRAFT · история версии | [Карта](./archives/GG-02/IA-v0.1/SITEMAP_OVERVIEW.html) |
+| GG-02.0.1 · Sitemap v0.2 | DRAFT · история версии | [Карта v0.2](./archives/GG-02/IA-v0.2/SITEMAP_REVIEW.html) |
+| GG-02.0.1 · Критический UX-аудит | DRAFT · доказательная база | [Аудит](./archives/GG-02/critical-ux-audit-v0.3/05_CRITICAL_REGISTER_AND_GATE.md) · [review](./archives/GG-02/critical-ux-audit-v0.3/REVIEW_BOARD.html) |
+| **GG-02.0.1 · Исправленная архитектура v0.3** | **CANDIDATE · НЕ УТВЕРЖДЕНА** | [Обзор](./archives/GG-02/corrected-architecture-v0.3/ARCHITECTURE_REVIEW.html) · [аудит](./archives/GG-02/corrected-architecture-v0.3/09_REPEAT_CRITICAL_AUDIT.md) |
+| Исторический Master Handoff | ARCHIVE · частично сохранён; старый план Codex неактивен | [README](./archives/GG-02/master-handoff-2026-12-15/README_START_HERE.md) |
+
+## Актуальные ключевые документы v0.3
+
+- [Карта и шаблоны](./archives/GG-02/corrected-architecture-v0.3/02_SITEMAP_AND_TEMPLATES.md)
+- [10 услуг](./archives/GG-02/corrected-architecture-v0.3/07_TEN_SERVICE_BLUEPRINTS.md)
+- [Единый OrderDraft](./archives/GG-02/corrected-architecture-v0.3/03_ORDER_DRAFT_V03.md)
+- [Дедупликация](./archives/GG-02/corrected-architecture-v0.3/04_PROCEDURES_AND_DEDUPE.md)
+- [Смешанный расчёт](./archives/GG-02/corrected-architecture-v0.3/05_PRICING_AND_MIXED_ORDERS.md)
+- [Сквозные сценарии](./archives/GG-02/corrected-architecture-v0.3/06_CROSS_PAGE_FLOWS.md)
+- [Mobile-first](./archives/GG-02/corrected-architecture-v0.3/08_MOBILE_AND_STATE_MATRIX.md)
+- [Клиентские вопросы](./archives/GG-02/corrected-architecture-v0.3/14_CLIENT_CONFIRMATION_MATRIX.md)
+- [Stage Gate](./archives/GG-02/corrected-architecture-v0.3/10_DIS_STAGE_GATE.md)
+
+## Источники, которые не подменяются архивом
+
+- [Наш сайт / код](https://github.com/Nacky-Design/glossgurus) — источник арт-дирекшна.
+- [Версия Антона](https://github.com/webrelevant-dot/glossgurus) — источник дополнительных функциональных прототипов; доступ зависит от GitHub-пермишенов.
+- [CarKviz](https://github.com/Nacky-Design/carkviz) — отдельная реализация React/TypeScript.
+- https://glossgurus.ru/ — исходный официальный источник сведений о компании и услугах; актуальные цены дополнительно подтверждать.
+
+## Границы полноты
+
+В этот публичный GitHub-архив сохранены **оригиналы доступных текстовых/HTML-документов и standalone UI Kit**, но **не все бинарные вложения из прежних ZIP** (снимки экрана, GLB, фотографии, вложенные архивы, изображения и ресурсы многофайлового UI Kit). Исходные ZIP-файлы остались отдельно в чате; этот архив не объявляется побайтовой копией всех прежних ZIP. Из документов GG-00 исключён файл переписки `ANTON_QUESTIONS.md`, GG-01 — `ANTON_TWO_QUESTIONS.txt`. Полная документация Master Handoff из внутреннего ZIP здесь также не полностью перенесена: опубликованы только доступные как отдельные файлы материалы.
+
+**Режим на следующем шаге:** обсуждение коммерческой матрицы процедур и уточнение GG-02.0.1; без Codex, деплоя и Stage Exit до отдельного разрешения.
