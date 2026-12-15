@@ -1,6 +1,7 @@
 import '../styles/site.css';
 import './works-gallery.js';
 import { initWorksVideo } from './works-video.js';
+import { initHeroFilm } from './hero-film.js';
 import { initReveals } from './reveal.js';
 import { initQuote } from './quote.js';
 import { directionOptions } from './direction-options.js';
@@ -62,6 +63,7 @@ const desktopHeader = matchMedia('(min-width: 701px)');
 const hero = $('.hero');
 const heroTitle = $('#hero-title');
 const heroActions = $('.hero-bottom');
+const heroFilmToggle = hero.querySelector('.hero-film-toggle');
 const serviceSummary = servicePanel.querySelector('.service-summary');
 let headerFrame;
 
@@ -100,6 +102,7 @@ function syncHeader() {
   hero.style.setProperty('--section-handoff', heroFade);
   hero.style.setProperty('--hero-actions-opacity', actionsOpacity);
   heroActions.inert = actionsOpacity === 0;
+  heroFilmToggle.inert = actionsOpacity === 0;
   servicePanel.style.setProperty('--section-handoff', panelFade);
   serviceSummary.inert = panelFade >= .5;
 }
@@ -272,22 +275,6 @@ window.addEventListener('keydown', (event) => {
   }
 });
 
-const gloss = $('.hero-gloss');
-const glossEnabled = matchMedia('(min-width: 701px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-hero.addEventListener('pointermove', (event) => {
-  if (event.pointerType !== 'mouse' || !glossEnabled.matches) return;
-  const rect = gloss.getBoundingClientRect();
-  const x = (event.clientX - rect.x) / rect.width;
-  const y = (event.clientY - rect.y) / rect.height;
-  const active = x >= .22 && x <= .81 && y >= .52 && y <= .84;
-  hero.toggleAttribute('data-gloss', active);
-  if (!active) return;
-  gloss.style.setProperty('--gloss-x', (x * 100).toFixed(2) + '%');
-  gloss.style.setProperty('--gloss-y', (y * 100).toFixed(2) + '%');
-}, { passive: true });
-hero.addEventListener('pointerleave', () => hero.removeAttribute('data-gloss'));
-glossEnabled.addEventListener('change', () => hero.removeAttribute('data-gloss'));
-
 const addressLink = $('.hero-address');
 const addressUrl = new URL(addressLink.href);
 const address = addressUrl.searchParams.get('text');
@@ -324,5 +311,6 @@ if (typeof mapDialog.showModal === 'function') {
 }
 
 syncHeader();
+initHeroFilm(hero);
 initWorksVideo();
 initReveals();

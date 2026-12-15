@@ -28,11 +28,10 @@
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-visual" aria-hidden="true">
-        <picture class="hero-photo">
-          <source media="(max-width: 700px)" srcset="/assets/photos/hero-mobile.webp">
-          <img src="/assets/photos/hero.webp" width="1672" height="941" alt="" fetchpriority="high">
-        </picture>
-        <div class="hero-gloss"></div>
+        <div class="hero-frame">
+          <img class="hero-poster" src="/assets/hero/m4-film.jpg" width="1280" height="720" alt="" fetchpriority="high">
+          <video class="hero-film" id="hero-film" width="1280" height="720" muted playsinline loop preload="none" disablepictureinpicture></video>
+        </div>
       </div>
       <div class="hero-inner" data-reveal="hero">
         <h1 id="hero-title"><span>Защитим кузов.</span><span>Вернём блеск.</span><span>Преобразим салон.</span></h1>
@@ -53,6 +52,12 @@
           </div>
         </div>
       </div>
+      <button class="hero-film-toggle" type="button" aria-controls="hero-film" aria-label="Воспроизвести видео" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <path class="hero-film-play" d="M9 5v14l11-7z" fill="currentColor"/>
+          <path class="hero-film-pause" d="M9 5v14m6-14v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
     </section>
 
     <section id="services" class="service-showcase" aria-labelledby="services-title">
