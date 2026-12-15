@@ -98,3 +98,7 @@
 [Открыть HTML-референс](./stages/GG-02.1/UX_REFERENCE_CANDIDATE/index.html) · [инструкция и сценарии](./stages/GG-02.1/UX_REFERENCE_CANDIDATE/README.md) · [локальный QA](./stages/GG-02.1/UX_REFERENCE_CANDIDATE/QA.md).
 
 **Статус:** необязательный визуальный/click-through референс, не production, не Stage Exit и не новое задание Codex. Показывает переход Hero → общий квиз, встроенный винил, PPF, тонировку, shared order draft и подготовку текста заявки. Текущее задание GG-02.1 ограничено фундаментальными компонентами и изолированной моделью OrderDraft: **не копировать/интегрировать весь HTML в продукт**. Документационный вариант использует фото из уже публичного исходного репозитория по фиксированному коммиту; полный автономный HTML и исходные изображения доступны в ZIP текущего чата.
+
+## GG-02.1 UX Reference — критическая визуальная и UX-проверка (15.12.2026)
+
+**[Аудит прототипа](./stages/GG-02.1/UX_REFERENCE_REVIEW_v0_1.md)** — REVIEWED / CORRECTIONS REQUIRED / NOT APPROVED AS BEHAVIORAL GOLD STANDARD. Выявлены ошибки глобального квиза и сохранённых настроек, проблемы mobile CTA и keyboard focus. К исполнению по GG-02.1 применяется Stage Start Packet и OrderDraft v0.3, **не копировать** JS справочного HTML. Код и main не изменены.
