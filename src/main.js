@@ -3,6 +3,7 @@ import './works-gallery.js';
 import { initWorksVideo } from './works-video.js';
 import { initReveals } from './reveal.js';
 import { initQuote } from './quote.js';
+import { bindFieldValidation, selectTab } from './ui-primitives.js';
 import { directionOptions } from './direction-options.js';
 import catalogue from '../content/services-candidate.json';
 
@@ -120,7 +121,7 @@ document.fonts.ready.then(scheduleHeaderSync);
 for (const { id, title, icon } of directions) {
   const tab = document.createElement('button');
   tab.type = 'button';
-  tab.className = 'button button-outline';
+  tab.className = 'gg-choice';
   tab.id = 'tab-' + id;
   tab.dataset.direction = id;
   tab.setAttribute('role', 'tab');
@@ -167,11 +168,7 @@ function selectDirection(id) {
   const direction = featured ?? (isGlass ? directions[0] : directions.find(({ need }) => groups[need].includes(id)));
   if (!direction) return;
 
-  for (const tab of serviceTabs.children) {
-    const selected = tab.dataset.direction === direction.id;
-    tab.setAttribute('aria-selected', String(selected));
-    tab.tabIndex = selected ? 0 : -1;
-  }
+  selectTab(serviceTabs, document.getElementById('tab-' + direction.id));
   servicePanel.setAttribute('aria-labelledby', 'tab-' + direction.id);
   servicePanel.toggleAttribute('data-featured', Boolean(featured));
   serviceImage.src = featured ? featured.photo : imageFiles[id];
@@ -220,6 +217,8 @@ function restoreDirection() {
 window.addEventListener('hashchange', restoreDirection);
 selectDirection('body-wrap');
 restoreDirection();
+
+bindFieldValidation($('#quote-car'), $('#quote-car-error'));
 
 servicePick.addEventListener('click', () => {
   const serviceId = servicePick.dataset.service;

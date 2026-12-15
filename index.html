@@ -70,7 +70,7 @@
         <div class="service-summary" data-reveal>
           <span class="direction-step" id="direction-step" aria-hidden="true">01 <span>/ 04</span></span>
           <div class="service-summary-copy"><h3 id="service-title">Защитить кузов</h3><p id="service-description">Плёнка защищает лакокрасочное покрытие от сколов, царапин и дорожных воздействий.</p></div>
-          <button class="button button-light" id="service-pick" type="button" aria-haspopup="dialog" aria-controls="quote">Подробнее <span aria-hidden="true">→</span></button>
+          <button class="gg-button gg-button--light" id="service-pick" type="button" aria-haspopup="dialog" aria-controls="quote">Подробнее <span aria-hidden="true">→</span></button>
         </div>
       </div>
     </section>
@@ -194,7 +194,11 @@
         </fieldset>
         <div class="quote-contact">
           <h3 class="quote-contact-title" hidden>Автомобиль и контакты</h3>
-          <label>Марка и модель<input name="car" required maxlength="90" placeholder="Например, BMW X5"></label>
+          <div class="gg-field">
+            <label for="quote-car">Марка и модель</label>
+            <input class="gg-field__control" id="quote-car" name="car" required maxlength="90" placeholder="Например, BMW X5">
+            <p class="gg-feedback gg-feedback--error" id="quote-car-error" hidden>Укажите марку и модель автомобиля.</p>
+          </div>
           <label class="quote-service-field">Услуга<select name="service"><option value="">Нужна консультация</option></select></label>
           <label>Как с вами связаться?<input name="contact" required maxlength="100" placeholder="Телефон или электронная почта"></label>
           <label>Комментарий <span>(необязательно)</span><textarea name="comment" maxlength="500" rows="3"></textarea></label>

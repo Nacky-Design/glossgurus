@@ -1,43 +1,39 @@
 @import '@fontsource-variable/inter';
-/* GLOSSGURUS / DESIGN TOKENS — CANDIDATE v0.7
-   DRAFT: values pending Art Direction / Hero approval.
-   No new color, typography, spacing or motion values inside page sections.
-*/
+@import '@fontsource-variable/unbounded';
+
 :root {
   color-scheme: light;
-  --gg-bg: #f2f4f7;
-  --gg-paper: #fbfcfd;
-  --gg-panel: #e7ebf0;
-  --gg-ink: #14191f;
+
+  --gg-paper: #fff;
+  --gg-canvas: #f1f2f5;
+  --gg-mist: #f3f4f5;
+  --gg-ink: #131519;
   --gg-ink-2: #333c45;
   --gg-muted: #5a6570;
-  --gg-border: #ccd2d9;
-  --gg-border-strong: #8b959f;
-  --gg-inverse: #111820;
-  --gg-on-inverse: #f6f8fb;
-  --gg-brand-red: #D7301E; /* exact fill from client-provided Logo.svg; UI usage still candidate */
-  --gg-hotspot-target: 44px;
+  --gg-border: #d7d9dc;
+  --gg-border-strong: #858d98;
+  --gg-outline-border: #bdc2ca;
+  --gg-field-border: #aeb2b7;
+  --gg-control-light: #f7f8fa;
+  --gg-brand-red: #D7301E;
+  --gg-action: #bf2617;
   --gg-focus: #2158b8;
-  --gg-success: #226d51;
   --gg-danger: #af3940;
-  --gg-font: 'Inter', 'Helvetica Neue', 'Arial', sans-serif;
-  --gg-weight-regular: 400;
-  --gg-weight-medium: 500;
-  --gg-weight-display: 300;
+
+  --gg-font-body: 'Inter Variable', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --gg-font-display: 'Unbounded Variable', var(--gg-font-body);
+  --gg-weight-display: 670;
+  --gg-tracking-display: -.047em;
+  --gg-weight-control: 600;
+  --gg-fs-section: clamp(29px, 3.48vw, 67px);
   --gg-fs-body: clamp(16px, 1.1vw, 19px);
   --gg-fs-small: 14px;
-  --gg-fs-display: clamp(44px, 6.15vw, 120px);
-  --gg-fs-h1: clamp(42px, 5.2vw, 100px);
-  --gg-fs-h2: clamp(36px, 4vw, 80px);
-  --gg-fs-h3: clamp(24px, 2.4vw, 44px);
-  --gg-fs-h4: clamp(20px, 1.55vw, 28px);
-  --gg-lh-display: 0.97;
-  --gg-lh-heading: 1.04;
-  --gg-lh-body: 1.52;
-  --gg-tracking-display: -.065em;
-  --gg-tracking-heading: -.046em;
-  --gg-tracking-text: -.015em;
-  --gg-unit: 4px;
+  --gg-fs-input: 16px;
+  --gg-lh-body: 1.5;
+  --gg-lh-section: 1.06;
+  --gg-lh-control: 1.2;
+
+  --gg-gutter: max(clamp(20px, 6vw, 120px), calc((100vw - 1860px) / 2));
   --gg-s1: 4px;
   --gg-s2: 8px;
   --gg-s3: 12px;
@@ -45,46 +41,33 @@
   --gg-s5: 20px;
   --gg-s6: 24px;
   --gg-s8: 32px;
-  --gg-s10: 40px;
   --gg-s12: 48px;
   --gg-s16: 64px;
-  --gg-s20: 80px;
-  --gg-s24: 96px;
-  --gg-radius-xs: 2px;
-  --gg-radius-sm: 4px;
   --gg-radius-md: 8px;
   --gg-radius-pill: 999px;
-  --gg-page-gutter: clamp(16px, 3vw, 56px);
-  --gg-content-max: 1920px;
-  --gg-ui-max: 1440px;
-  --gg-z-header: 30;
-  --gg-z-overlay: 100;
+  --gg-target: 44px;
+  --gg-control-height: clamp(46px, 3vw, 56px);
+  --gg-control-gutter: clamp(14px, 1.35vw, 26px);
+  --gg-control-gap: clamp(7px, .75vw, 14px);
+  --gg-fs-control: clamp(16px, .92vw, 18px);
+  --gg-font-control: var(--gg-weight-control) var(--gg-fs-control)/var(--gg-lh-control) var(--gg-font-body);
+  --gg-choice-gutter: clamp(var(--gg-s1), 1vw, var(--gg-s5));
+  --gg-choice-gap: clamp(var(--gg-s2), 1vw, var(--gg-s4));
+  --gg-choice-icon-size: clamp(17px, 1.4vw, 27px);
+
   --gg-t-fast: 180ms;
-  --gg-t-ui: 280ms;
-  --gg-t-reveal: 700ms;
   --gg-ease-ui: cubic-bezier(.22,1,.36,1);
   --gg-ease-scene: cubic-bezier(.76,0,.24,1);
-}
-@media (max-width: 767px) {
-  :root {
-    --gg-fs-display: clamp(42px, 11.5vw, 64px);
-    --gg-fs-h1: clamp(40px, 10vw, 60px);
-    --gg-fs-h2: clamp(34px, 9vw, 48px);
-    --gg-fs-h3: clamp(24px, 6vw, 32px);
-    --gg-fs-h4: 20px;
-    --gg-fs-body: 16px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    --gg-t-fast: 0ms;
-    --gg-t-ui: 0ms;
-    --gg-t-reveal: 0ms;
-  }
-}
+  --gg-focus-width: 2px;
+  --gg-focus-offset: var(--gg-s1);
+  --gg-feedback-opacity: .65;
+  --gg-z-header: 30;
+  --gg-z-overlay: 100;
 
-:root {
-  --gg-font: 'Inter Variable', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  /* Values used by the existing site during the pilot. */
+  --gg-font: var(--gg-font-body);
+  --gg-fs-legacy-control: clamp(14px, .92vw, 18px);
+  --gg-legacy-font-control: var(--gg-weight-control) var(--gg-fs-legacy-control)/var(--gg-lh-control) var(--gg-font-body);
   --gg-header-height: 76px;
   --gg-hero-copy-size: clamp(42px, 5.4vw, 105px);
   --gg-hero-runway: 310svh;
@@ -93,8 +76,13 @@
   --gg-hairline: rgb(20 25 31 / .14);
   --gg-overlay-paper: rgb(251 252 253 / .96);
   --gg-shadow: 0 12px 40px rgb(23 31 42 / .14);
-  --gg-focus-offset: 4px;
   --gg-hero-safe-bottom: max(25px, env(safe-area-inset-bottom));
+}
+@media (max-width: 767px) {
+  :root { --gg-fs-body: 16px; }
+}
+@media (max-width: 700px) {
+  :root { --gg-fs-section: clamp(24px, 6.4vw, 40px); }
 }
 @media (max-width: 700px), (pointer: coarse) {
   :root {
@@ -102,4 +90,7 @@
     --gg-hero-copy-size: clamp(34px, 9.3vw, 62px);
     --gg-hero-runway: 146svh;
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --gg-t-fast: 0ms; }
 }

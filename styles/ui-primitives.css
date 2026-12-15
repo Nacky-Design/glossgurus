@@ -1,0 +1,106 @@
+@import './design-tokens.css';
+
+:is(.gg-heading, .section-title) {
+  font: var(--gg-weight-display) var(--section-title-size, var(--gg-fs-section))/var(--gg-lh-section) var(--gg-font-display);
+  letter-spacing: var(--gg-tracking-display);
+  text-transform: uppercase;
+}
+
+:is(.button, .gg-button, .gg-choice) {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--control-gap, var(--gg-control-gap));
+  min-height: var(--gg-control-height);
+  border: 1px solid transparent;
+  padding: var(--gg-s2) var(--control-padding, var(--gg-control-gutter));
+  border-radius: var(--gg-radius-pill);
+  background: transparent;
+  font: var(--gg-font-control);
+  transition: background var(--gg-t-fast), color var(--gg-t-fast), border-color var(--gg-t-fast);
+}
+:is(.button, .gg-button, .gg-choice) svg {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+}
+:is(.gg-button, .gg-choice) {
+  color: var(--gg-ink);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.gg-button--primary { background: var(--gg-ink); color: var(--gg-paper); }
+.gg-button--secondary, .gg-choice { border-color: var(--gg-border-strong); }
+.gg-button--light { background: var(--gg-control-light); }
+.gg-button--text { padding-inline: var(--gg-s2); }
+.gg-button--icon { inline-size: var(--gg-control-height); padding-inline: 0; }
+
+.gg-choice {
+  min-inline-size: 0;
+  padding-inline: var(--gg-choice-gutter);
+  overflow-wrap: anywhere;
+}
+.gg-choice svg { inline-size: var(--gg-choice-icon-size); block-size: var(--gg-choice-icon-size); }
+.gg-choice:is([aria-selected="true"], [aria-pressed="true"]) {
+  background: var(--gg-action);
+  border-color: var(--gg-action);
+  color: var(--gg-paper);
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.gg-button, .gg-choice):not(:disabled, [aria-busy="true"]):hover {
+    background: var(--gg-action);
+    border-color: var(--gg-action);
+    color: var(--gg-paper);
+    transition-duration: 0ms;
+  }
+}
+:is(.gg-button, .gg-choice):not(:disabled, [aria-busy="true"]):is(:active, :focus-visible) {
+  background: var(--gg-action);
+  border-color: var(--gg-action);
+  color: var(--gg-paper);
+  transition-duration: 0ms;
+}
+:is(.gg-button, .gg-choice):is(:disabled, [aria-busy="true"]) {
+  opacity: var(--gg-feedback-opacity);
+  cursor: default;
+}
+.gg-button[aria-busy="true"] { cursor: progress; }
+
+:is(.text-link, .gg-link) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gg-control-gap);
+  min-height: var(--gg-target);
+  font: var(--gg-font-control);
+}
+.gg-link { color: var(--gg-ink); text-underline-offset: var(--gg-s1); }
+.gg-link:is(:hover, :active) { color: var(--gg-action); }
+.icon-diagonal { position: relative; display: inline-block; flex: 0 0 11px; width: 11px; height: 11px; }
+.icon-diagonal::before { position: absolute; content: ''; right: 1px; top: 1px; width: 7px; height: 7px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; }
+.icon-diagonal::after { position: absolute; content: ''; top: 5px; left: 0; width: 11px; height: 1px; rotate: -45deg; background: currentColor; }
+
+:focus-visible { outline: var(--gg-focus-width) solid var(--gg-focus); outline-offset: var(--gg-focus-offset); }
+
+.gg-field { display: grid; gap: var(--gg-s1); min-inline-size: 0; }
+.gg-field label { font: var(--gg-weight-control) var(--gg-fs-small)/var(--gg-lh-body) var(--gg-font-body); }
+.gg-field__control {
+  min-inline-size: 0;
+  inline-size: 100%;
+  min-block-size: var(--gg-target);
+  padding: var(--gg-s2) var(--gg-s3);
+  border: 1px solid var(--gg-border-strong);
+  border-radius: var(--gg-radius-md);
+  background: var(--gg-paper);
+  color: var(--gg-ink);
+  font: 400 var(--gg-fs-input)/var(--gg-lh-body) var(--gg-font-body);
+}
+.gg-field__control:disabled { background: var(--gg-mist); color: var(--gg-muted); }
+.gg-field__control[aria-invalid="true"] { border-color: var(--gg-danger); }
+.gg-feedback {
+  margin: 0;
+  color: var(--gg-muted);
+  font: 400 var(--gg-fs-small)/var(--gg-lh-body) var(--gg-font-body);
+  overflow-wrap: anywhere;
+}
+.gg-feedback--error { color: var(--gg-danger); }
