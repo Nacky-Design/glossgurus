@@ -5,20 +5,21 @@ const cursor = gallery.querySelector('.works-cursor');
 const tabs = gallery.querySelector('.works-tabs');
 const count = gallery.querySelector('#work-count');
 
+const photoPath = import.meta.env.BASE_URL + 'assets/photos/';
 const slides = [
   {
     title: 'Защита кузова',
-    src: '/assets/photos/gallery-car.webp',
+    src: photoPath + 'gallery-car.webp',
     alt: 'Профиль графитового автомобиля в детейлинг-мастерской',
   },
   {
     title: 'Полировка кузова',
-    src: '/assets/photos/polish.webp',
+    src: photoPath + 'polish.webp',
     alt: 'Полировальная машинка на переднем крыле автомобиля',
   },
   {
     title: 'Химчистка салона',
-    src: '/assets/photos/interior-clean.webp',
+    src: photoPath + 'interior-clean.webp',
     alt: 'Чистка обивки сиденья экстрактором',
   },
 ];

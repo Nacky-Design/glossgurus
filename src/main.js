@@ -1,7 +1,10 @@
 import '../styles/site.css';
+import '../styles/navigation.css';
+import '../styles/closing.css';
 import './works-gallery.js';
 import { initWorksVideo } from './works-video.js';
 import { initHeroFilm } from './hero-film.js';
+import { desktopNavigation, initNavigation } from './navigation.js';
 import { initReveals } from './reveal.js';
 import { initQuote } from './quote.js';
 import { directionOptions } from './direction-options.js';
@@ -9,17 +12,18 @@ import catalogue from '../content/services-candidate.json';
 
 const $ = (selector) => document.querySelector(selector);
 const services = new Map(catalogue.services.map((service) => [service.id, service]));
+const photoPath = import.meta.env.BASE_URL + 'assets/photos/';
 const imageFiles = {
-  'body-wrap': '/assets/photos/body-wrap.webp',
-  restyle: '/assets/photos/restyle.webp',
-  tint: '/assets/photos/tint.webp',
-  'glass-protection': '/assets/photos/glass-protection.webp',
-  wash: '/assets/photos/wash.webp',
-  'interior-clean': '/assets/photos/interior-clean.webp',
-  polish: '/assets/photos/polish.webp',
-  'interior-film': '/assets/photos/interior-film.webp',
-  dechrome: '/assets/photos/dechrome.webp',
-  care: '/assets/photos/care.webp',
+  'body-wrap': photoPath + 'body-wrap.webp',
+  restyle: photoPath + 'restyle.webp',
+  tint: photoPath + 'tint.webp',
+  'glass-protection': photoPath + 'glass-protection.webp',
+  wash: photoPath + 'wash.webp',
+  'interior-clean': photoPath + 'interior-clean.webp',
+  polish: photoPath + 'polish.webp',
+  'interior-film': photoPath + 'interior-film.webp',
+  dechrome: photoPath + 'dechrome.webp',
+  care: photoPath + 'care.webp',
 };
 const subject = {
   'body-wrap': 'Нанесение прозрачной защитной плёнки на капот',
@@ -42,10 +46,10 @@ const groups = {
   care: ['wash', 'interior-clean', 'polish', 'interior-film', 'care'],
 };
 const directions = [
-  { id: 'body-wrap', need: 'protect', title: 'Защитить кузов', photo: '/assets/photos/direction-protect.webp', description: 'Плёнка защищает лакокрасочное покрытие от сколов, царапин и дорожных воздействий.', icon: '<path d="M12 3c2.6 2 5.3 2.8 8 3v5.2c0 4.5-3 7.6-8 9.8-5-2.2-8-5.3-8-9.8V6c2.7-.2 5.4-1 8-3Z"/><path d="M12 7.5v8"/>' },
-  { id: 'restyle', need: 'color', title: 'Изменить цвет', photo: '/assets/photos/direction-color.webp', description: 'Цветные и матовые плёнки для кузова. Подберём оттенок и финиш под ваш автомобиль.', icon: '<path d="m12 3 9 5-9 5-9-5 9-5Zm9 9-9 5-9-5m18 4-9 5-9-5"/>' },
-  { id: 'polish', need: 'shine', title: 'Вернуть блеск', photo: '/assets/photos/direction-shine.webp', description: 'Полировка помогает восстановить блеск кузова. Подберём уход по состоянию покрытия.', icon: '<path d="M9 2c0 4-2 6-6 6 4 0 6 2 6 6 0-4 2-6 6-6-4 0-6-2-6-6Zm8 9c0 3-1.5 4.5-4.5 4.5 3 0 4.5 1.5 4.5 4.5 0-3 1.5-4.5 4.5-4.5-3 0-4.5-1.5-4.5-4.5ZM5 16v5m-2.5-2.5h5"/>' },
-  { id: 'interior-clean', need: 'interior', title: 'Освежить салон', photo: '/assets/photos/direction-interior.webp', description: 'Глубокая очистка обивки и уход за поверхностями салона с учётом материалов.', icon: '<path d="M10 6a2 2 0 1 1 4 0v1h-4V6Zm2 3c2 0 3 1.6 3 4v2h2a2 2 0 0 1 2 2v3H5v-3a2 2 0 0 1 2-2h2v-2c0-2.4 1-4 3-4Zm-3 6v5m6-5v5"/>' },
+  { id: 'body-wrap', need: 'protect', title: 'Защитить кузов', photo: photoPath + 'direction-protect.webp', description: 'Плёнка защищает лакокрасочное покрытие от сколов, царапин и дорожных воздействий.', icon: '<path d="M12 3c2.6 2 5.3 2.8 8 3v5.2c0 4.5-3 7.6-8 9.8-5-2.2-8-5.3-8-9.8V6c2.7-.2 5.4-1 8-3Z"/><path d="M12 7.5v8"/>' },
+  { id: 'restyle', need: 'color', title: 'Изменить цвет', photo: photoPath + 'direction-color.webp', description: 'Цветные и матовые плёнки для кузова. Подберём оттенок и финиш под ваш автомобиль.', icon: '<path d="m12 3 9 5-9 5-9-5 9-5Zm9 9-9 5-9-5m18 4-9 5-9-5"/>' },
+  { id: 'polish', need: 'shine', title: 'Вернуть блеск', photo: photoPath + 'direction-shine.webp', description: 'Полировка помогает восстановить блеск кузова. Подберём уход по состоянию покрытия.', icon: '<path d="M9 2c0 4-2 6-6 6 4 0 6 2 6 6 0-4 2-6 6-6-4 0-6-2-6-6Zm8 9c0 3-1.5 4.5-4.5 4.5 3 0 4.5 1.5 4.5 4.5 0-3 1.5-4.5 4.5-4.5-3 0-4.5-1.5-4.5-4.5ZM5 16v5m-2.5-2.5h5"/>' },
+  { id: 'interior-clean', need: 'interior', title: 'Освежить салон', photo: photoPath + 'direction-interior.webp', description: 'Глубокая очистка обивки и уход за поверхностями салона с учётом материалов.', icon: '<path d="M10 6a2 2 0 1 1 4 0v1h-4V6Zm2 3c2 0 3 1.6 3 4v2h2a2 2 0 0 1 2 2v3H5v-3a2 2 0 0 1 2-2h2v-2c0-2.4 1-4 3-4Zm-3 6v5m6-5v5"/>' },
 ];
 
 const serviceTabs = $('.service-tabs');
@@ -55,15 +59,14 @@ const servicePanel = $('#service-panel');
 const servicePick = $('#service-pick');
 const openQuote = initQuote(services, imageFiles);
 const nav = $('.site-nav');
-const menu = $('.menu-button');
 const header = $('.site-header');
 const headerLogo = header.querySelector('.wordmark');
 const headerBooking = header.querySelector('.header-booking');
-const desktopHeader = matchMedia('(min-width: 701px)');
 const hero = $('.hero');
 const heroTitle = $('#hero-title');
 const heroActions = $('.hero-bottom');
 const serviceSummary = servicePanel.querySelector('.service-summary');
+const resetDesktopNavigation = initNavigation(services, imageFiles, openServiceFromMenu);
 let headerFrame;
 
 function easedProgress(value) {
@@ -72,7 +75,7 @@ function easedProgress(value) {
 }
 
 function syncHeader() {
-  const desktop = desktopHeader.matches;
+  const desktop = desktopNavigation.matches;
   const headerHeight = header.offsetHeight;
   const headerEnd = header.offsetTop + headerHeight;
   const clearance = headerEnd + 8;
@@ -90,8 +93,9 @@ function syncHeader() {
   const showNav = navOpacity > 0;
   const logoScroll = desktop && !showNav ? window.scrollY : 0;
 
-  if (!showNav && header.hasAttribute('data-scrolled') && desktop && nav.contains(document.activeElement)) {
-    headerBooking.focus({ preventScroll: true });
+  if (!showNav && header.hasAttribute('data-scrolled') && desktop) {
+    if (nav.contains(document.activeElement)) headerBooking.focus({ preventScroll: true });
+    resetDesktopNavigation();
   }
   header.toggleAttribute('data-scrolled', showNav);
   header.style.setProperty('--navigation-opacity', navOpacity);
@@ -257,21 +261,11 @@ document.querySelectorAll('[data-direction-filter]').forEach((link) => {
   link.addEventListener('click', () => filterServices(link.dataset.directionFilter));
 });
 
-function setMenu(open) {
-  nav.toggleAttribute('data-open', open);
-  menu.setAttribute('aria-expanded', String(open));
-  menu.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+function openServiceFromMenu(id) {
+  showDirection(id);
+  $('#services').scrollIntoView();
+  servicePanel.focus({ preventScroll: true });
 }
-menu.addEventListener('click', () => setMenu(!nav.hasAttribute('data-open')));
-nav.addEventListener('click', (event) => {
-  if (event.target.closest('a')) setMenu(false);
-});
-window.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && nav.hasAttribute('data-open')) {
-    setMenu(false);
-    menu.focus();
-  }
-});
 
 const addressLink = $('.hero-address');
 const addressUrl = new URL(addressLink.href);

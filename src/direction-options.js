@@ -1,4 +1,5 @@
 // Service options from the GlossGurus content map and the service catalogue.
+const photoPath = import.meta.env.BASE_URL + 'assets/photos/';
 export const directionOptions = {
   protect: {
     description: 'Выберите зону оклейки. Бронирование стёкол можно добавить отдельно.',
@@ -10,12 +11,12 @@ export const directionOptions = {
       {
         id: 'front', service: 'body-wrap', group: 'coverage', title: 'Передняя часть',
         description: 'Оклейка капота и согласованных элементов передней части.',
-        photo: '/assets/photos/direction-protect.webp',
+        photo: photoPath + 'direction-protect.webp',
       },
       {
         id: 'full-body', service: 'body-wrap', group: 'coverage', title: 'Весь кузов',
         description: 'Антигравийная плёнка на весь кузов автомобиля.',
-        photo: '/assets/photos/gallery-car.webp',
+        photo: photoPath + 'gallery-car.webp',
       },
       {
         id: 'glass', service: 'glass-protection', title: 'Бронирование стёкол',
@@ -33,7 +34,7 @@ export const directionOptions = {
       {
         id: 'matte-finish', service: 'restyle', title: 'Матовый финиш',
         description: 'Подбор матовой плёнки для выбранного оттенка.',
-        photo: '/assets/photos/direction-color.webp',
+        photo: photoPath + 'direction-color.webp',
       },
       {
         id: 'dechrome', service: 'dechrome', title: 'Антихром',
@@ -55,12 +56,12 @@ export const directionOptions = {
       {
         id: 'ceramic', service: 'polish', title: 'Керамическое покрытие',
         description: 'Керамическая защита лакокрасочного покрытия.',
-        photo: '/assets/photos/direction-shine.webp',
+        photo: photoPath + 'direction-shine.webp',
       },
       {
         id: 'rain-treatment', service: 'care', title: 'Антидождь',
         description: 'Водоотталкивающий состав для автомобильных стёкол.',
-        photo: '/assets/photos/glass-protection.webp',
+        photo: photoPath + 'glass-protection.webp',
       },
     ],
   },
@@ -74,7 +75,7 @@ export const directionOptions = {
       {
         id: 'ozone', service: 'interior-clean', title: 'Озонирование',
         description: 'Обработка салона для устранения неприятных запахов.',
-        photo: '/assets/photos/direction-interior.webp',
+        photo: photoPath + 'direction-interior.webp',
       },
       {
         id: 'leather-care', service: 'care', title: 'Уход за кожей',

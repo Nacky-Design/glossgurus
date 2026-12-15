@@ -23,7 +23,7 @@ export function initHeroFilm(hero) {
     const name = compact.matches ? 'm4-film-small' : 'm4-film';
     for (const [extension, type] of [['webm', 'video/webm; codecs="vp9"'], ['mp4', 'video/mp4']]) {
       const source = document.createElement('source');
-      source.src = `/assets/hero/${name}.${extension}`;
+      source.src = `${import.meta.env.BASE_URL}assets/hero/${name}.${extension}`;
       source.type = type;
       sources.push(source);
     }

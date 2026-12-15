@@ -52,7 +52,7 @@ function beginIntro() {
   intro.hidden = false;
   introStarted = performance.now();
   readyTimer = setTimeout(requestIntroReveal, 1250);
-  fetch('/assets/brand/glossgurus-animation-layers.svg').then((response) => {
+  fetch(import.meta.env.BASE_URL + 'assets/brand/glossgurus-animation-layers.svg').then((response) => {
     if (!response.ok) return '';
     return response.text();
   }).then((svg) => {
