@@ -13,7 +13,8 @@ export function savedSelection(serviceId) {
 
 export function returnToPicker() {
   const origin = document.referrer && new URL(document.referrer);
-  if (origin?.origin === location.origin && origin.pathname === pickerPath && history.length > 1) history.back();
+  const fromSitePicker = origin?.pathname.startsWith(import.meta.env.BASE_URL) && origin.searchParams.has('podbor');
+  if (origin?.origin === location.origin && (origin.pathname === pickerPath || fromSitePicker) && history.length > 1) history.back();
   else location.assign(pickerPath + '#review');
 }
 

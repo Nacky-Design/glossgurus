@@ -1,5 +1,6 @@
 import { readOrder } from './order-store.js';
 import { fromPicker, pickerPath, returnToPicker } from './selection-entry.js';
+import { initPickerDialog } from './picker-dialog.js';
 
 export function initQuote(services, imageFiles, { beforeOpen, defaultService = '' } = {}) {
   const dialog = document.querySelector('#quote');
@@ -108,7 +109,10 @@ export function initQuote(services, imageFiles, { beforeOpen, defaultService = '
     }
   });
 
+  initPickerDialog(openQuote, beforeOpen);
+
   document.addEventListener('click', (event) => {
+    if (event.defaultPrevented) return;
     const picker = event.target.closest('[data-picker-origin]');
     if (picker && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
       history.replaceState({ ...history.state, pickerOrigin: picker.id }, '');
@@ -129,7 +133,7 @@ export function initQuote(services, imageFiles, { beforeOpen, defaultService = '
   });
 
   function restoreQuote() {
-    if (location.hash === '#quote') openQuote();
+    if (location.hash === '#quote' && !document.querySelector('.picker-dialog[open]')) openQuote();
   }
   window.addEventListener('hashchange', restoreQuote);
   restoreQuote();

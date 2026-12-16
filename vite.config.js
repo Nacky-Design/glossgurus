@@ -18,7 +18,8 @@ export default defineConfig({
       handler(html, { filename }) {
         const homePrefix = filename === home ? '' : '%BASE_URL%';
         return html.replace(/<!-- shared:(header|footer|quote) -->/g, (_, part) =>
-          readFileSync(resolve(root, 'templates', part + '.html'), 'utf8').trimStart().replaceAll('%%HOME%%', homePrefix));
+          readFileSync(resolve(root, 'templates', part + '.html'), 'utf8').trimStart().replaceAll('%%HOME%%', homePrefix))
+          .replaceAll('<!-- shared:picker -->', () => readFileSync(resolve(root, 'templates/picker.html'), 'utf8').trimStart());
       },
     },
   }],

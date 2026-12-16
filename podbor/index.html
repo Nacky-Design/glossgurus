@@ -9,78 +9,9 @@
   <script type="module" src="/src/podbor.js"></script>
 </head>
 <body class="selection-page">
-  <header class="picker-header">
-    <a href="%BASE_URL%" aria-label="GlossGurus — на главную"><img src="/assets/brand/glossgurus-original.svg" alt="GlossGurus" width="153" height="47"></a>
-    <a class="button button-outline picker-close" href="%BASE_URL%">На главную</a>
-  </header>
-
-  <main class="picker-main">
-    <h1 class="section-title">Подбор услуг</h1>
-    <nav class="picker-steps" aria-label="Шаги подбора">
-      <a href="#goal" data-step="goal" aria-current="step">Задача</a>
-      <a href="#vehicle" data-step="vehicle">Автомобиль</a>
-      <a href="#services" data-step="services">Услуги</a>
-      <a href="#review" data-step="review">Расчёт</a>
-    </nav>
-
-    <div class="picker-layout">
-      <div class="picker-content">
-        <section class="picker-stage" data-stage="goal" aria-labelledby="picker-goal-title">
-          <h2 id="picker-goal-title" tabindex="-1">Что хотите сделать?</h2>
-          <div class="picker-goals"></div>
-          <button class="button button-outline picker-all" type="button" data-goal="all">Посмотреть все услуги <span aria-hidden="true">→</span></button>
-        </section>
-
-        <section class="picker-stage" data-stage="vehicle" aria-labelledby="picker-vehicle-title" hidden>
-          <h2 id="picker-vehicle-title" tabindex="-1">Ваш автомобиль</h2>
-          <form id="picker-vehicle">
-            <div class="picker-vehicle-fields">
-              <label>Марка<input name="brand" maxlength="32" placeholder="BMW" autocomplete="off"></label>
-              <label>Модель<input name="model" maxlength="44" placeholder="X5" autocomplete="off"></label>
-              <label>Год выпуска<input name="year" type="number" min="1886" placeholder="2024" inputmode="numeric" autocomplete="off"></label>
-            </div>
-            <p class="picker-hint">Если пока не знаете параметры автомобиля, их можно уточнить с мастером.</p>
-            <div class="picker-actions">
-              <a class="button button-outline" href="#goal" data-step="goal">Назад</a>
-              <button class="button picker-primary" type="submit">Перейти к услугам <span aria-hidden="true">→</span></button>
-            </div>
-          </form>
-        </section>
-
-        <section class="picker-stage" data-stage="services" aria-labelledby="picker-services-title" hidden>
-          <div class="picker-service-header">
-            <h2 id="picker-services-title" tabindex="-1">Выберите услуги</h2>
-            <button class="button button-outline picker-show-all" type="button" hidden>Все услуги</button>
-          </div>
-          <div class="picker-service-list"></div>
-          <div class="picker-actions"><a class="button button-outline" href="#vehicle" data-step="vehicle">К автомобилю</a></div>
-        </section>
-
-        <section class="picker-stage" data-stage="review" aria-labelledby="picker-review-title" hidden>
-          <h2 id="picker-review-title" tabindex="-1">Проверьте расчёт</h2>
-          <p class="picker-empty">Выберите услуги, чтобы подготовить запрос на расчёт.</p>
-          <ul class="picker-review-list"></ul>
-          <div class="picker-notice">
-            <p class="picker-status" role="status"></p>
-            <button class="picker-undo" type="button" hidden>Вернуть услугу</button>
-          </div>
-          <div class="picker-actions"><a class="button button-outline" href="#services" data-step="services">Добавить услугу <span aria-hidden="true">→</span></a></div>
-        </section>
-      </div>
-
-      <aside class="picker-summary" aria-labelledby="picker-summary-title">
-        <h2 id="picker-summary-title">Ваш выбор</h2>
-        <div class="picker-summary-car">
-          <p>Автомобиль <strong id="picker-car">Уточнить с мастером</strong></p>
-          <a href="#vehicle" data-step="vehicle">Изменить<span class="sr-only"> автомобиль</span></a>
-        </div>
-        <p class="picker-summary-empty">Услуги появятся здесь после сохранения.</p>
-        <ul class="picker-summary-list"></ul>
-        <p class="picker-hint picker-price" hidden>Мастер проверит выбранные работы и подтвердит стоимость.</p>
-        <a class="button picker-primary picker-review-link" href="#review" data-step="review" hidden>Проверить выбор <span aria-hidden="true">→</span></a>
-        <button class="button picker-primary picker-send" type="button" hidden>Запросить расчёт <span aria-hidden="true">→</span></button>
-      </aside>
-    </div>
+  <main aria-labelledby="picker-page-title">
+    <h1 class="sr-only" id="picker-page-title">Подбор услуг</h1>
+    <!-- shared:picker -->
     <noscript><p><a href="mailto:tinting-msk@yandex.ru">Запросить расчёт по почте</a></p></noscript>
   </main>
   <!-- shared:quote -->
