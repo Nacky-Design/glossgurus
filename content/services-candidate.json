@@ -75,7 +75,7 @@
       "description_editorial": "Глубокая очистка интерьера и озонирование; стоимость зависит от категории автомобиля.",
       "region_hint": "interior",
       "planned_path": "/uslugi/himchistka-salona/",
-      "path_is_live": false,
+      "path_is_live": true,
       "source": "https://glossgurus.ru/",
       "source_type": "OFFICIAL_SITE",
       "source_verified_date": "2026-12-11",
