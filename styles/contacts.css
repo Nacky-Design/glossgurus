@@ -1,0 +1,157 @@
+.contacts-page main { padding-block-start: var(--anchor-offset); }
+.contacts-container {
+  width: min(calc(100% - 2 * var(--page-edge)), var(--gg-ui-max));
+  margin-inline: auto;
+}
+.contacts-hero {
+  padding-block: clamp(24px, 3vw, 46px) clamp(28px, 4.2vw, 68px);
+  background: var(--showcase-surface);
+}
+.contacts-hero .crumbs { margin-block-end: clamp(16px, 1.9vw, 30px); }
+.contacts-location {
+  display: grid;
+  grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+}
+.contacts-heading { min-inline-size: 0; }
+.contacts-heading h1 { --section-title-size: clamp(39px, 5.65vw, 88px); }
+.contacts-address {
+  margin-block: clamp(18px, 2.35vw, 34px) 10px;
+  color: var(--ink);
+  font: 620 clamp(22px, 2.58vw, 41px)/1.17 var(--gg-font);
+  letter-spacing: -.04em;
+}
+.contacts-address .contacts-city {
+  margin-block-end: 8px;
+  color: var(--gg-muted);
+  font: 550 var(--gg-fs-body)/1.3 var(--gg-font);
+  letter-spacing: 0;
+}
+.contacts-hours {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+  color: var(--gg-muted);
+  font-size: var(--gg-fs-body);
+}
+.contacts-hours span {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+.contacts-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-start: clamp(19px, 2.25vw, 34px);
+}
+.contacts-actions .button { justify-content: center; }
+.contacts-actions .button-outline { background: var(--paper); }
+.contacts-actions .button-outline:is(:hover, :focus-visible) { background: var(--action-red); }
+.contacts-route { background: var(--action-red); color: var(--paper); }
+.contacts-route:is(:hover, :focus-visible) { background: #9f1d12; border-color: #9f1d12; }
+.contacts-photo {
+  aspect-ratio: 1.48;
+  overflow: clip;
+  border-radius: var(--gg-radius-md);
+  background: var(--mist);
+}
+.contacts-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 52%; }
+
+.contacts-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 64px);
+  padding-block: clamp(36px, 5vw, 78px);
+}
+.contacts-details h2 {
+  --section-title-size: clamp(24px, 2.5vw, 42px);
+  margin-block-end: clamp(15px, 1.6vw, 24px);
+}
+.contacts-links {
+  display: grid;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.contacts-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--gg-s3);
+  align-items: center;
+  min-height: 72px;
+  padding: 11px 0;
+  border-block-start: 1px solid var(--rule);
+}
+.contacts-directions .contacts-link:last-child,
+.contacts-channels li:last-child .contacts-link { border-block-end: 1px solid var(--rule); }
+.contacts-link strong {
+  display: block;
+  font-size: clamp(16px, 1.32vw, 21px);
+  font-weight: 650;
+  line-height: 1.26;
+}
+.contacts-link strong + span {
+  display: block;
+  margin-block-start: 3px;
+  color: var(--gg-muted);
+  font-size: var(--gg-fs-small);
+  overflow-wrap: anywhere;
+}
+.contacts-link-arrow {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--rule);
+  border-radius: var(--gg-radius-pill);
+  transition: background-color var(--gg-t-fast), border-color var(--gg-t-fast), color var(--gg-t-fast);
+}
+.contacts-link:is(:hover, :focus-visible) .contacts-link-arrow {
+  background: var(--action-red);
+  border-color: var(--action-red);
+  color: var(--paper);
+}
+.contacts-channel { grid-template-columns: 26px minmax(0, 1fr) auto; }
+.contacts-channel img { object-fit: contain; }
+.contacts-mail-icon {
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 14px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+}
+.contacts-mail-icon::before {
+  position: absolute;
+  inset: 0 auto auto 4px;
+  width: 10px;
+  height: 7px;
+  content: '';
+  transform: rotate(-45deg) skew(7deg, 7deg);
+  border-inline-start: 1.5px solid currentColor;
+  border-block-end: 1.5px solid currentColor;
+}
+.contacts-map { margin-block-start: 14px; }
+.contacts-map summary { width: fit-content; cursor: pointer; list-style: none; }
+.contacts-map summary::-webkit-details-marker { display: none; }
+.contacts-map[open] .nav-chevron { transform: rotate(180deg); }
+.contacts-map iframe {
+  display: block;
+  width: 100%;
+  height: clamp(240px, 42vw, 348px);
+  margin-block-start: 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--gg-radius-md);
+  background: var(--mist);
+}
+
+@media (max-width: 800px) {
+  .contacts-location, .contacts-details { grid-template-columns: minmax(0, 1fr); }
+  .contacts-photo { aspect-ratio: 1.65; }
+}
+@media (max-width: 400px) {
+  .contacts-actions .button { width: 100%; }
+}

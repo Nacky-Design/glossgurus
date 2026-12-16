@@ -23,7 +23,7 @@
   font: var(--control-font);
   white-space: nowrap;
 }
-.site-nav > a:is(:hover, [aria-current="location"]), .services-trigger:is(:hover, [aria-expanded="true"]) { color: var(--action-red); }
+.site-nav > a:is(:hover, [aria-current="location"], [aria-current="page"]), .services-trigger:is(:hover, [aria-expanded="true"]) { color: var(--action-red); }
 .service-count { color: var(--action-red); }
 .services-trigger { gap: var(--gg-s2); padding: 0; background: none; border: 0; }
 .nav-chevron {

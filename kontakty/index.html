@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Контакты GlossGurus — адрес, телефон и маршрут</title>
+  <meta name="description" content="Студия детейлинга GlossGurus. %%STUDIO_city%%, %%STUDIO_street%%, %%STUDIO_building%%. %%STUDIO_days%%, %%STUDIO_hours%%. Телефон %%STUDIO_phoneLabel%%.">
+  <link rel="icon" href="/assets/brand/glossgurus-original.svg" type="image/svg+xml">
+  <script type="module" src="/src/contacts.js"></script>
+</head>
+<body class="contacts-page">
+  <!-- shared:header -->
+  <main id="top">
+    <section class="contacts-hero" aria-labelledby="contacts-title">
+      <div class="contacts-container">
+        <nav class="crumbs" aria-label="Хлебные крошки">
+          <a href="%BASE_URL%">Главная</a>
+          <span aria-current="page">Контакты</span>
+        </nav>
+        <div class="contacts-location">
+          <div class="contacts-heading">
+            <h1 id="contacts-title" class="section-title">Контакты</h1>
+            <address class="contacts-address">
+              <p class="contacts-city">%%STUDIO_city%%</p>
+              <p>%%STUDIO_street%%,<br>%%STUDIO_building%%</p>
+            </address>
+            <p class="contacts-hours">%%STUDIO_days%% <span>%%STUDIO_hours%%</span></p>
+            <div class="contacts-actions">
+              <a class="button contacts-route" href="%%STUDIO_routeCar%%" target="_blank" rel="noopener noreferrer">
+                Построить маршрут <span class="icon-diagonal" aria-hidden="true"></span>
+              </a>
+              <a class="button button-outline" href="tel:%%STUDIO_phone%%">%%STUDIO_phoneLabel%%</a>
+            </div>
+          </div>
+          <figure class="contacts-photo">
+            <img src="/assets/photos/studio.webp" alt="Автомобиль в светлом боксе для детейлинга" width="621" height="621" fetchpriority="high">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="contacts-container contacts-details" aria-label="Проезд и способы связи">
+      <div class="contacts-directions">
+        <h2 class="section-title">Как добраться</h2>
+        <div class="contacts-links">
+          <a class="contacts-link" href="%%STUDIO_routeTransit%%" target="_blank" rel="noopener noreferrer">
+            <span><strong>На общественном транспорте</strong><span>Маршрут в Яндекс Картах</span></span>
+            <span class="contacts-link-arrow" aria-hidden="true"><span class="icon-diagonal"></span></span>
+          </a>
+          <a class="contacts-link" href="%%STUDIO_maps%%" target="_blank" rel="noopener noreferrer">
+            <span><strong>Студия на Яндекс Картах</strong><span>Точка на карте и отзывы</span></span>
+            <span class="contacts-link-arrow" aria-hidden="true"><span class="icon-diagonal"></span></span>
+          </a>
+        </div>
+        <details class="contacts-map" hidden>
+          <summary class="button button-outline">Карта на странице <span class="nav-chevron" aria-hidden="true"></span></summary>
+          <iframe title="Студия GlossGurus на Яндекс Картах" data-src="%%STUDIO_mapWidget%%" referrerpolicy="no-referrer"></iframe>
+        </details>
+      </div>
+
+      <div class="contacts-channels">
+        <h2 class="section-title">Написать в студию</h2>
+        <ul class="contacts-links">
+          <li>
+            <a class="contacts-link contacts-channel" href="%%STUDIO_telegramLink%%" target="_blank" rel="noopener noreferrer">
+              <img src="/assets/brand/telegram-pixel.svg" width="20" height="20" alt="">
+              <span><strong>Telegram</strong><span>@%%STUDIO_telegram%%</span></span>
+              <span class="contacts-link-arrow" aria-hidden="true"><span class="icon-diagonal"></span></span>
+            </a>
+          </li>
+          <li>
+            <a class="contacts-link contacts-channel" href="%%STUDIO_whatsappLink%%" target="_blank" rel="noopener noreferrer">
+              <img src="/assets/brand/whatsapp-pixel.svg" width="20" height="20" alt="">
+              <span><strong>WhatsApp</strong><span>%%STUDIO_phoneLabel%%</span></span>
+              <span class="contacts-link-arrow" aria-hidden="true"><span class="icon-diagonal"></span></span>
+            </a>
+          </li>
+          <li>
+            <a class="contacts-link contacts-channel" href="mailto:%%STUDIO_email%%">
+              <span class="contacts-mail-icon" aria-hidden="true"></span>
+              <span><strong>Почта</strong><span>%%STUDIO_email%%</span></span>
+              <span class="contacts-link-arrow" aria-hidden="true"><span class="icon-diagonal"></span></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <!-- shared:footer -->
+  <!-- shared:quote -->
+</body>
+</html>

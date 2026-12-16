@@ -4,6 +4,22 @@ import { defineConfig } from 'vite';
 
 const root = import.meta.dirname;
 const home = resolve(root, 'index.html');
+const contacts = resolve(root, 'kontakty/index.html');
+const studio = JSON.parse(readFileSync(resolve(root, 'content/studio.json'), 'utf8'));
+const address = [studio.city, studio.street, studio.building].join(', ');
+const routeLink = mode => 'https://yandex.ru/maps/?' + new URLSearchParams({ mode: 'routes', rtext: '~' + address, rtt: mode });
+const mapWidget = 'https://yandex.ru/map-widget/v1/?' + new URLSearchParams({ mode: 'search', text: address, z: '17', scroll: 'false' });
+const studioFields = {
+  ...studio,
+  telegramLink: 'https://t.me/' + studio.telegram,
+  whatsappLink: 'https://wa.me/' + studio.phone.slice(1),
+  routeCar: routeLink('auto'),
+  routeTransit: routeLink('mt'),
+  mapSearch: 'https://yandex.ru/maps/?' + new URLSearchParams({ text: address }),
+  mapWidget,
+};
+const htmlEntities = { '&': '&amp;', '"': '&quot;', '<': '&lt;', '>': '&gt;' };
+
 const { services } = JSON.parse(readFileSync(resolve(root, 'content/services-candidate.json'), 'utf8'));
 const servicePages = services
   .filter(service => service.path_is_live)
@@ -31,7 +47,12 @@ export default defineConfig({
         const homePrefix = filename === home ? '' : '%BASE_URL%';
         return html.replace(/<!-- shared:(header|footer|quote) -->/g, (_, part) =>
           readFileSync(resolve(root, 'templates', part + '.html'), 'utf8').trimStart().replaceAll('%%HOME%%', homePrefix))
-          .replaceAll('<!-- shared:picker -->', () => readFileSync(resolve(root, 'templates/picker.html'), 'utf8').trimStart());
+          .replaceAll('<!-- shared:picker -->', () => readFileSync(resolve(root, 'templates/picker.html'), 'utf8').trimStart())
+          .replaceAll('%%CONTACTS_CURRENT%%', filename === contacts ? ' aria-current="page"' : '')
+          .replace(/%%STUDIO_(\w+)%%/g, (_, field) => {
+            if (!Object.hasOwn(studioFields, field)) throw new Error('Unknown studio field ' + field);
+            return studioFields[field].replace(/[&"<>]/g, char => htmlEntities[char]);
+          });
       },
     },
   }],
@@ -39,6 +60,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         home,
+        contacts,
         kit: resolve(root, 'ui-kit/index.html'),
         picker: resolve(root, 'podbor/index.html'),
         editor: resolve(root, 'podbor/editor.html'),

@@ -8,7 +8,7 @@ for (const file of pages) {
   const path = 'dist/' + file;
   const html = readFileSync(path, 'utf8');
   writeFileSync(path, html.replace('</head>', `<meta name="glossgurus-revision" content="${revision}">\n</head>`));
-  if (file.startsWith('ui-kit/')) continue;
+  if (file !== 'index.html' && file !== 'podbor/index.html' && !file.startsWith('uslugi/')) continue;
   const url = '/glossgurus/' + file.slice(0, -'index.html'.length);
   const legacy = 'dist/preview/' + file;
   mkdirSync(dirname(legacy), { recursive: true });
