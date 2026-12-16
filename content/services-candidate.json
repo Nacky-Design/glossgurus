@@ -62,7 +62,7 @@
       "description_editorial": "Детейлинг-мойка, комплексная мойка, очистка дисков, мойка двигателя и уход за кузовом.",
       "region_hint": "body-wheels",
       "planned_path": "/uslugi/detejling-mojka/",
-      "path_is_live": false,
+      "path_is_live": true,
       "source": "https://glossgurus.ru/",
       "source_type": "OFFICIAL_SITE",
       "source_verified_date": "2026-12-11",

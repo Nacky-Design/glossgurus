@@ -63,6 +63,8 @@
 .gg-answers details[open] summary, .gg-answers summary:hover { color: var(--action-red); }
 .gg-answers details[open] summary::after { background-size: 100% 1.5px, 0 0; }
 .gg-answers p { margin: 0 0 var(--gg-s6); padding-inline-end: var(--gg-s6); }
+.gg-answers a { text-decoration: underline; text-underline-offset: .2em; }
+.gg-answers a:hover { color: var(--action-red); }
 
 .gg-invite, .gg-closing { padding-inline: var(--page-edge); background: var(--ink); color: var(--paper); }
 .gg-invite :focus-visible, .gg-closing :focus-visible { outline-color: var(--paper); }
