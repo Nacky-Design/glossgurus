@@ -12,9 +12,11 @@ const n=`<section class="vinyl" id="vinyl" aria-labelledby="vinyl-title">
         </figure>
         <details class="vinyl-reference" hidden>
           <summary>Посмотреть рядом своё фото</summary>
-          <label for="vinyl-photo">Выбрать JPG, PNG или WebP до 15 МБ</label>
-          <input type="file" id="vinyl-photo" accept="image/jpeg,image/png,image/webp" aria-describedby="vinyl-photo-help">
-          <p id="vinyl-photo-help">Фото видно только вам в этой вкладке. Если хотите показать его мастеру, приложите его к письму.</p>
+          <label class="button button-outline photo-upload">
+            <input class="sr-only" type="file" id="vinyl-photo" accept="image/jpeg,image/png,image/webp" aria-describedby="vinyl-photo-help">
+            <span aria-hidden="true">＋</span><span class="vinyl-photo-label">Добавить фото</span>
+          </label>
+          <p id="vinyl-photo-help">JPG, PNG или WebP до 15 МБ. Фото видно только в этой вкладке.</p>
           <p class="vinyl-photo-message" role="status"></p>
           <img class="vinyl-photo" alt="Ваш автомобиль для сравнения с демонстрацией" hidden>
           <button type="button" class="button button-outline vinyl-remove-photo" hidden>Убрать фото</button>
