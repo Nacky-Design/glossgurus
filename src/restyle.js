@@ -1,19 +1,11 @@
-import '../styles/site.css';
-import '../styles/navigation.css';
-import '../styles/closing.css';
-import '../styles/landing.css';
+import { initServicePage } from './service-page.js';
 import '../styles/restyle.css';
-import { services, imageFiles } from './services.js';
-import { initNavigation } from './navigation.js';
-import { initQuote } from './quote.js';
 import { actionLabel, finishSelection, fromPicker, savedSelection } from './selection-entry.js';
 import { dechromeOrderSelection, describeDechrome, readDechrome } from './dechrome-selection.js';
-import { setOrderItems } from './order-store.js';
+import { editorSession, setOrderItems } from './order-store.js';
 
 const serviceId = document.body.dataset.service;
-const openQuote = initQuote(services, imageFiles, { defaultService: serviceId });
-document.querySelector('.site-header').setAttribute('data-scrolled', '');
-initNavigation();
+const openQuote = initServicePage(serviceId);
 
 const vinyl = document.querySelector('#vinyl');
 const form = vinyl.querySelector('.vinyl-config');
@@ -167,6 +159,13 @@ const removePhoto = reference.querySelector('.vinyl-remove-photo');
 const acceptedPhotos = new Set(['image/jpeg', 'image/png', 'image/webp']);
 let photoUrl;
 let photoAttempt = 0;
+
+if (editorSession?.photoUrl) {
+  photo.src = editorSession.photoUrl;
+  photo.hidden = false;
+  reference.open = true;
+  photoMessage.textContent = 'Фото из шага «Автомобиль».';
+}
 
 photoInput.addEventListener('change', async () => {
   const file = photoInput.files[0];

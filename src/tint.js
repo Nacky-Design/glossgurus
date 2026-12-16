@@ -1,18 +1,11 @@
-import '../styles/site.css';
-import '../styles/navigation.css';
-import '../styles/closing.css';
-import '../styles/landing.css';
+import { initServicePage } from './service-page.js';
+import { services, servicePageHref } from './services.js';
 import '../styles/tint.css';
 import { createCarZonePreview } from './car-zone-preview.js';
-import { services, imageFiles } from './services.js';
-import { initNavigation } from './navigation.js';
-import { initQuote } from './quote.js';
 import { actionLabel, confirmService, savedSelection } from './selection-entry.js';
 
 const serviceId = document.body.dataset.service;
-const openQuote = initQuote(services, imageFiles, { defaultService: serviceId });
-document.querySelector('.site-header').setAttribute('data-scrolled', '');
-initNavigation();
+const openQuote = initServicePage(serviceId);
 
 const simulator = document.querySelector('#simulator');
 const find = selector => simulator.querySelector(selector);
@@ -188,7 +181,7 @@ quote.addEventListener('click', () => {
   }, { front: state.front, rear: state.rear, windshield: state.windshield }, parts.length ? parts : undefined);
 });
 share.addEventListener('click', async () => {
-  const link = new URL(location.pathname, location.origin);
+  const link = new URL(servicePageHref(services.get(serviceId)), location.origin);
   link.search = new URLSearchParams({
     front: state.front, rear: state.rear, windshield: state.windshield, view: state.view, time: state.light,
     split: state.compare ? String(state.split) : 'off',

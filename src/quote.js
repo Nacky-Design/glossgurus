@@ -86,7 +86,8 @@ export function initQuote(services, imageFiles, { beforeOpen, defaultService = '
     dialog.toggleAttribute('data-direction-form', hasDetail);
     title.textContent = detail?.title ?? 'Запросить расчёт';
     description.hidden = !hasDetail && !activeSelection && !activeOrder;
-    description.textContent = detail?.description ?? selection?.summary ?? (order ? 'Мастер оценит выбранные работы и согласует стоимость.' : '');
+    description.textContent = (detail?.description ?? selection?.summary ?? (order ? 'Мастер оценит выбранные работы и согласует стоимость.' : ''))
+      + (order?.hasPhoto ? ' При отправке прикрепите фото к письму.' : '');
     contactTitle.hidden = !hasDetail;
     options.hidden = !hasDetail;
     optionList.replaceChildren(...(detail?.options ?? []).map(renderOption));

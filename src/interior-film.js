@@ -1,18 +1,10 @@
-import '../styles/site.css';
-import '../styles/navigation.css';
-import '../styles/closing.css';
-import '../styles/landing.css';
+import { initServicePage } from './service-page.js';
 import '../styles/service-selection.css';
 import '../styles/interior-film.css';
-import { services, imageFiles } from './services.js';
-import { initNavigation } from './navigation.js';
-import { initQuote } from './quote.js';
 import { actionLabel, confirmService, savedSelection } from './selection-entry.js';
 
 const serviceId = document.body.dataset.service;
-const openQuote = initQuote(services, imageFiles, { defaultService: serviceId });
-document.querySelector('.site-header').setAttribute('data-scrolled', '');
-initNavigation();
+const openQuote = initServicePage(serviceId);
 
 const form = document.querySelector('#interior-film-config');
 const options = [...form.querySelectorAll('[name="part"]')];

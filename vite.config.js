@@ -12,6 +12,18 @@ const servicePages = services
 export default defineConfig({
   appType: 'mpa',
   plugins: [{
+    name: 'glossgurus-service-editor',
+    enforce: 'pre',
+    load(id) {
+      const suffix = '?picker-section';
+      if (!id.endsWith(suffix)) return;
+      const file = id.slice(0, -suffix.length);
+      const html = readFileSync(file, 'utf8');
+      const section = html.match(/<main\b[^>]*>[\s\S]*?(<section\b[\s\S]*?<\/section>)/i)?.[1];
+      if (!section) this.error('Missing service editor section in ' + file);
+      return 'export default ' + JSON.stringify(section);
+    },
+  }, {
     name: 'glossgurus-layout',
     transformIndexHtml: {
       order: 'pre',
@@ -29,6 +41,7 @@ export default defineConfig({
         home,
         kit: resolve(root, 'ui-kit/index.html'),
         picker: resolve(root, 'podbor/index.html'),
+        editor: resolve(root, 'podbor/editor.html'),
         ...Object.fromEntries(servicePages),
       },
     },

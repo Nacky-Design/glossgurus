@@ -24,6 +24,7 @@
   white-space: nowrap;
 }
 .site-nav > a:is(:hover, [aria-current="location"]), .services-trigger:is(:hover, [aria-expanded="true"]) { color: var(--action-red); }
+.service-count { color: var(--action-red); }
 .services-trigger { gap: var(--gg-s2); padding: 0; background: none; border: 0; }
 .nav-chevron {
   width: .52em;
@@ -105,7 +106,7 @@
     border-radius: 19px;
     background: transparent;
     isolation: isolate;
-    pointer-events: none;
+    transition: transform var(--gg-t-ui) var(--gg-ease-ui);
   }
   .site-header::before {
     position: absolute;
@@ -115,27 +116,23 @@
     border-radius: inherit;
     background: linear-gradient(142deg, #fbfcfd, #edf0f3);
     box-shadow: 0 6px 22px rgb(24 31 42 / .1);
-    opacity: var(--navigation-opacity, 0);
-    translate: 0 calc(-6px * (1 - var(--navigation-opacity, 0)));
     content: '';
   }
-  .site-header[data-scrolled] { pointer-events: auto; }
+  .site-header[data-scroll-hidden] {
+    transform: translateY(calc(-100% - var(--header-inset) - 24px));
+    pointer-events: none;
+  }
+  .site-header:focus-within { transition: none; }
   .header-inner { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(8px, 1.2vw, 23px); padding-inline: var(--header-padding); }
-  .site-header .wordmark { justify-self: start; pointer-events: auto; opacity: var(--logo-opacity, 1); translate: 0 var(--logo-scroll, 0px); }
+  .site-header .wordmark { justify-self: start; }
   .site-header .wordmark img { width: clamp(115px, 10.4vw, 164px); }
   .site-nav {
     display: flex;
     justify-self: center;
     align-items: center;
     gap: clamp(12px, 1.35vw, 27px);
-    visibility: hidden;
-    opacity: var(--navigation-opacity, 0);
-    translate: 0 calc(-6px * (1 - var(--navigation-opacity, 0)));
-    transition: opacity var(--gg-t-fast), translate var(--gg-t-fast);
   }
-  .site-header[data-scrolled] .site-nav { visibility: visible; }
-  .site-header[data-scroll-hidden] .site-nav { opacity: 0; pointer-events: none; translate: 0 -6px; }
-  .header-actions { margin: 0; justify-self: end; pointer-events: auto; }
+  .header-actions { margin: 0; justify-self: end; }
 
   .nav-service-links {
     position: absolute;
@@ -148,8 +145,6 @@
     border-radius: 19px;
     box-shadow: var(--gg-shadow);
   }
-  /* The disclosure aligns with the fixed header even during its transition. */
-  .site-header[data-services-open] .site-nav { translate: none; opacity: 1; }
 }
 @media (min-width: 1400px) {
   .header-actions .messenger-button { display: inline-flex; }

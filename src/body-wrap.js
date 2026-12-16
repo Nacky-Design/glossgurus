@@ -1,19 +1,11 @@
-import '../styles/site.css';
-import '../styles/navigation.css';
-import '../styles/closing.css';
-import '../styles/landing.css';
+import { initServicePage } from './service-page.js';
 import '../styles/coverage.css';
 import { createCarZonePreview } from './car-zone-preview.js';
-import { services, imageFiles } from './services.js';
-import { initNavigation } from './navigation.js';
-import { initQuote } from './quote.js';
 import { actionLabel, finishSelection } from './selection-entry.js';
 import { bodyProtectionZones, coverageVariants as variants, describeGlassZones, protectionCoverage, protectionPackage, protectionQuote, readProtection, saveProtection } from './protection-selection.js';
 
 const serviceId = document.body.dataset.service;
-const openQuote = initQuote(services, imageFiles, { defaultService: serviceId });
-document.querySelector('.site-header').setAttribute('data-scrolled', '');
-initNavigation();
+const openQuote = initServicePage(serviceId);
 
 const section = document.querySelector('#coverage');
 const controls = section.querySelector('.coverage-options');

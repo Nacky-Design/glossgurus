@@ -46,15 +46,11 @@ const serviceImage = $('#service-image');
 const servicePanel = $('#service-panel');
 const servicePick = $('#service-pick');
 const openQuote = initQuote(services, imageFiles, { beforeOpen: completeIntro });
-const nav = $('.site-nav');
 const header = $('.site-header');
-const headerLogo = header.querySelector('.wordmark');
-const headerBooking = header.querySelector('.header-booking');
 const hero = $('.hero');
-const heroTitle = $('#hero-title');
 const heroActions = $('.hero-bottom');
 const serviceSummary = servicePanel.querySelector('.service-summary');
-const resetDesktopNavigation = initNavigation(openServiceFromMenu);
+initNavigation(openServiceFromMenu);
 let headerFrame;
 
 function easedProgress(value) {
@@ -63,8 +59,8 @@ function easedProgress(value) {
 }
 
 function syncHeader() {
-  const desktop = desktopNavigation.matches;
-  const { height: headerHeight, bottom: headerEnd } = header.getBoundingClientRect();
+  const headerHeight = header.offsetHeight;
+  const headerEnd = headerHeight + (desktopNavigation.matches ? header.offsetTop : 0);
   const clearance = headerEnd + 8;
   const fadeDistance = headerHeight * 2.4;
   const fadeEnd = clearance + headerHeight + 34;
@@ -73,22 +69,6 @@ function syncHeader() {
   const heroFade = easedProgress((fadeStart - heroBottom) / fadeDistance);
   const panelFade = easedProgress((fadeStart - servicePanel.getBoundingClientRect().bottom) / fadeDistance);
   const actionsOpacity = Math.min(easedProgress((heroActions.getBoundingClientRect().top - clearance) / 40), 1 - easedProgress(heroFade * 1.8));
-  // The menu and the returning hero photo use separate, reversible scroll ranges.
-  const navOpacity = desktop && heroTitle.getBoundingClientRect().bottom <= 0
-    ? easedProgress((fadeEnd - heroBottom) / (headerHeight * .65))
-    : 0;
-  const showNav = navOpacity > 0;
-  const logoScroll = desktop && !showNav ? window.scrollY : 0;
-
-  if (!showNav && header.hasAttribute('data-scrolled') && desktop) {
-    if (nav.contains(document.activeElement)) headerBooking.focus({ preventScroll: true });
-    resetDesktopNavigation();
-  }
-  header.toggleAttribute('data-scrolled', showNav);
-  header.style.setProperty('--navigation-opacity', navOpacity);
-  headerLogo.style.setProperty('--logo-scroll', `${-logoScroll}px`);
-  headerLogo.style.setProperty('--logo-opacity', showNav ? navOpacity : 1);
-  headerLogo.inert = logoScroll >= headerEnd;
   hero.style.setProperty('--section-handoff', heroFade);
   hero.style.setProperty('--hero-actions-opacity', actionsOpacity);
   heroActions.inert = actionsOpacity === 0;

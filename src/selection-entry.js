@@ -1,24 +1,7 @@
 import { editorSession, existingSelection, setOrderItems } from './order-store.js';
 
 export const pickerPath = import.meta.env.BASE_URL + 'podbor/';
-export const fromPicker = new URLSearchParams(location.search).get('from') === 'podbor';
-
-if (editorSession) {
-  document.body.classList.add('embedded-service');
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !event.defaultPrevented) {
-      event.preventDefault();
-      editorSession.cancel();
-    }
-  });
-  document.addEventListener('DOMContentLoaded', () => {
-    for (const button of document.querySelectorAll('main button[aria-controls="quote"]')) {
-      button.removeAttribute('aria-haspopup');
-      button.removeAttribute('aria-controls');
-    }
-    editorSession.ready();
-  }, { once: true });
-}
+export const fromPicker = Boolean(editorSession) || new URLSearchParams(location.search).get('from') === 'podbor';
 
 export function actionLabel(label) {
   return fromPicker ? 'Сохранить в расчёте' : label;

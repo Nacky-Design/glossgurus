@@ -197,30 +197,3 @@
   .tint-compare { width: 100%; }
   .tint-view .button { justify-content: center; }
 }
-@media (max-width: 900px) and (min-height: 430px) {
-  .embedded-service:has(.tint) main { padding-block: 0; }
-  .embedded-service .tint {
-    box-sizing: border-box;
-    grid-template: "preview" auto "form" minmax(0, 1fr) / minmax(0, 1fr);
-    align-items: stretch;
-    height: 100dvh;
-    padding-block-start: 10px;
-    gap: 12px;
-  }
-  .embedded-service .tint-visual {
-    width: min(100%, 49dvh);
-    margin-inline: auto;
-  }
-  .embedded-service .tint-toolbar { margin-block-end: 8px; }
-  .embedded-service .tint-form {
-    grid-area: form;
-    min-width: 0;
-    display: block;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-gutter: stable;
-    border-block-start: 1px solid var(--rule);
-    padding: 10px 8px 18px 0;
-  }
-  .embedded-service .tint-request { margin-block-start: 14px; }
-}

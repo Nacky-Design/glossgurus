@@ -1,50 +1,56 @@
 import { readOrder, writeOrder } from './order-store.js';
 import { OrderDraft } from './domain/order-draft.js';
-import { servicePageHref } from './services.js';
 
-// Isolate service-specific styles and preview state while sharing the same
-// configurator code with the standalone landing page.
-export function openEditor(service, onSave) {
-  const dialog = document.createElement('dialog');
-  dialog.className = 'picker-dialog picker-editor';
-  dialog.setAttribute('aria-labelledby', 'editor-title');
-  dialog.innerHTML = `
+const editorUrl = import.meta.env.BASE_URL + 'podbor/editor.html';
+
+export function mountEditor(host, service, { save, cancel, photoUrl }) {
+  const panel = document.createElement('section');
+  panel.className = 'picker-editor';
+  panel.id = 'picker-editor';
+  panel.setAttribute('aria-labelledby', 'editor-title');
+  panel.innerHTML = `
     <header>
-      <h2 id="editor-title"></h2>
-      <button type="button" class="button button-outline" autofocus>Отмена</button>
+      <h3 id="editor-title" tabindex="-1"></h3>
+      <button type="button" class="button button-outline">Отмена</button>
     </header>
-    <p role="status">Загружаем настройки…</p>
+    <p role="status">Открываем настройки…</p>
     <iframe></iframe>`;
-  dialog.querySelector('h2').textContent = service.title;
-  const frame = dialog.querySelector('iframe');
-  const status = dialog.querySelector('[role=status]');
+  const title = panel.querySelector('h3');
+  title.textContent = service.title;
+  const frame = panel.querySelector('iframe');
+  const status = panel.querySelector('[role=status]');
   frame.title = service.title;
-  frame.src = servicePageHref(service) + '?from=podbor';
-  const cancel = () => dialog.close();
+
   const session = {
+    serviceId: service.id,
     draft: readOrder().draft,
+    photoUrl,
     save() {
-      if (!dialog.open) return;
+      if (!panel.isConnected) return;
       const persisted = writeOrder(OrderDraft.restore(structuredClone(session.draft)));
-      dialog.close();
-      onSave(persisted);
+      save(persisted);
     },
     cancel,
+    resize(height) {
+      frame.style.height = height + 'px';
+    },
     ready() {
       status.hidden = true;
-      frame.style.visibility = 'visible';
+    },
+    fail() {
+      status.textContent = 'Настройки не загрузились. Закройте редактор и откройте его снова.';
     },
   };
   frame.pickerSession = session;
+  // Keep the frame measurable while the editor starts. Its height is set by the editor content.
+  frame.style.height = '0px';
   frame.addEventListener('load', () => {
-    if (!status.hidden) status.textContent = 'Не удалось открыть настройки. Закройте окно и попробуйте снова.';
+    if (!frame.contentDocument?.querySelector('main')) session.fail();
   });
-  dialog.querySelector('button').addEventListener('click', cancel);
-  dialog.addEventListener('close', () => {
-    window.removeEventListener('popstate', cancel);
-    dialog.remove();
-  }, { once: true });
-  window.addEventListener('popstate', cancel);
-  document.body.append(dialog);
-  dialog.showModal();
+  frame.src = editorUrl;
+  panel.querySelector('button').addEventListener('click', cancel);
+  host.append(panel);
+  title.focus({ preventScroll: true });
+  panel.scrollIntoView({ block: matchMedia('(max-width: 989px)').matches ? 'start' : 'nearest' });
+  return panel;
 }

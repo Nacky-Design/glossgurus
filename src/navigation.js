@@ -11,7 +11,7 @@ export function initNavigation(openService) {
   const servicesPanel = nav.querySelector('#service-links');
   const grid = servicesPanel.querySelector('.service-menu-grid');
   const directory = document.querySelector('.gg-service-links');
-  const hero = document.querySelector('.hero');
+  servicesTrigger.querySelector('.service-count').textContent = '(' + services.size + ')';
 
   for (const [id, service] of services) {
     const page = servicePageHref(service);
@@ -64,15 +64,14 @@ export function initNavigation(openService) {
 
   function onScroll() {
     const y = scrollPosition();
-    const atHero = y <= (hero?.offsetHeight ?? 0) + header.offsetHeight;
-    if (!desktopNavigation.matches || atHero || !header.hasAttribute('data-scrolled') || !servicesPanel.hidden) {
+    if (!desktopNavigation.matches || y <= 6 || !servicesPanel.hidden) {
       showHeader();
     } else if (header.hasAttribute('data-scroll-hidden')) {
       pivot = Math.max(pivot, y);
       if (pivot - y >= 6) showHeader();
     } else {
       pivot = Math.min(pivot, y);
-      if (y - pivot >= 16 && !nav.querySelector(':focus-visible')) {
+      if (y >= 24 && y - pivot >= 16 && !header.querySelector(':focus-visible')) {
         header.setAttribute('data-scroll-hidden', '');
         pivot = y;
       }
@@ -82,7 +81,6 @@ export function initNavigation(openService) {
   function setServicesOpen(open) {
     if (open) showHeader();
     servicesPanel.hidden = !open;
-    header.toggleAttribute('data-services-open', open);
     servicesTrigger.setAttribute('aria-expanded', String(open));
     if (open && desktopNavigation.matches) servicesPanel.scrollTop = 0;
   }
@@ -150,9 +148,4 @@ export function initNavigation(openService) {
     }
   });
 
-  return () => {
-    if (!desktopNavigation.matches) return;
-    setServicesOpen(false);
-    showHeader();
-  };
 }
