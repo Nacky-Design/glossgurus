@@ -123,11 +123,11 @@
     },
     {
       "id": "care",
-      "title": "Детейлинг уход",
+      "title": "Детейлинг-уход",
       "description_editorial": "Защитный уход за кожей, антидождь, устранение небольших вмятин без покраски.",
       "region_hint": "finish",
       "planned_path": "/uslugi/detejling-uhod/",
-      "path_is_live": false,
+      "path_is_live": true,
       "source": "https://glossgurus.ru/",
       "source_type": "OFFICIAL_SITE",
       "source_verified_date": "2026-12-11",

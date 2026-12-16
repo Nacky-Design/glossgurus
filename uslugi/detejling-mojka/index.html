@@ -44,6 +44,13 @@
             <span><strong id="wash-consultation">Помогите подобрать</strong><small id="wash-consultation-note">Мастер предложит работы по состоянию автомобиля</small></span>
           </label>
         </fieldset>
+        <div class="maintenance-summary">
+          <p class="maintenance-related" aria-live="polite" hidden></p>
+          <p class="maintenance-review" hidden></p>
+          <a href="%BASE_URL%uslugi/detejling-uhod/#care-procedures">Подобрать детейлинг-уход</a>
+          <button class="maintenance-remove" type="button" hidden>Убрать уход</button>
+        </div>
+        <p class="maintenance-status" role="status"></p>
         <p class="service-selection-note">Состав и стоимость мойки мастер подтвердит по модели и состоянию автомобиля.</p>
         <button class="button service-selection-request" type="submit" aria-haspopup="dialog" aria-controls="quote"><span>Запросить консультацию</span><span aria-hidden="true">→</span></button>
       </form>
