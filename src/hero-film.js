@@ -1,53 +1,92 @@
 const compact = matchMedia('(max-width: 700px), (max-width: 1000px) and (pointer: coarse)');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const formats = { mp4: 'video/mp4', webm: 'video/webm; codecs="vp9"' };
 
 export function initHeroFilm(hero) {
   const video = hero.querySelector('.hero-film');
+  const playButton = hero.querySelector('.hero-play');
   const intro = document.querySelector('.intro');
   const connection = navigator.connection;
   let inView = false;
-  let failed = false;
+  let startedByUser = false;
+  let waitingForTap = false;
+  let reloadRequired = false;
+  let playButtonTimer;
 
-  function showPoster() {
-    hero.removeAttribute('data-film-visible');
+  function offerPlay() {
+    clearTimeout(playButtonTimer);
+    playButton.hidden = false;
   }
 
   function mediaFailed() {
-    failed = true;
+    reloadRequired = true;
+    waitingForTap = true;
     video.pause();
-    showPoster();
+    hero.removeAttribute('data-film-visible');
+    playButton.textContent = 'Повторить запуск';
+    offerPlay();
   }
 
   function loadFilm() {
-    const sources = [];
     const name = compact.matches ? 'm4-film-mobile' : 'm4-film';
-    for (const [extension, type] of [['webm', 'video/webm; codecs="vp9"'], ['mp4', 'video/mp4']]) {
+    const extensions = compact.matches ? ['mp4', 'webm'] : ['webm', 'mp4'];
+    const sources = extensions.map(extension => {
       const source = document.createElement('source');
       source.src = `${import.meta.env.BASE_URL}assets/hero/${name}.${extension}`;
-      source.type = type;
-      sources.push(source);
-    }
+      source.type = formats[extension];
+      return source;
+    });
     sources.at(-1).addEventListener('error', mediaFailed, { once: true });
     if (compact.matches) video.preload = 'auto';
-    video.append(...sources);
+    video.replaceChildren(...sources);
+    video.load();
+  }
+
+  function playFilm() {
+    video.muted = true;
+    clearTimeout(playButtonTimer);
+    playButtonTimer = setTimeout(offerPlay, 3000);
+    video.play().catch(error => {
+      if (error.name === 'AbortError') return;
+      if (error.name === 'NotAllowedError') {
+        waitingForTap = true;
+        offerPlay();
+      } else {
+        mediaFailed();
+      }
+    });
   }
 
   function syncPlayback() {
-    const allowMotion = !reducedMotion.matches && !connection?.saveData;
-    if (!allowMotion) showPoster();
-    if (!allowMotion || failed || !inView || document.hidden) {
+    const allowMotion = startedByUser || (!reducedMotion.matches && !connection?.saveData);
+    if (!allowMotion) {
+      hero.removeAttribute('data-film-visible');
+      offerPlay();
+    }
+    if (!allowMotion || waitingForTap || !inView || document.hidden) {
+      clearTimeout(playButtonTimer);
       video.pause();
       return;
     }
 
     if (video.childElementCount === 0 && (compact.matches || intro.hidden)) loadFilm();
-    if (!intro.hidden || !video.paused) return;
-    video.play().catch(error => {
-      if (error.name !== 'AbortError') mediaFailed();
-    });
+    if (intro.hidden && video.paused) playFilm();
   }
 
-  video.addEventListener('playing', () => hero.setAttribute('data-film-visible', ''));
+  playButton.addEventListener('click', () => {
+    startedByUser = true;
+    waitingForTap = false;
+    if (reloadRequired || video.childElementCount === 0) {
+      reloadRequired = false;
+      loadFilm();
+    }
+    playFilm();
+  });
+  video.addEventListener('playing', () => {
+    clearTimeout(playButtonTimer);
+    playButton.hidden = true;
+    hero.setAttribute('data-film-visible', '');
+  });
   video.addEventListener('error', mediaFailed);
   intro.addEventListener('introcomplete', syncPlayback);
   window.addEventListener('pageshow', syncPlayback);
@@ -59,7 +98,7 @@ export function initHeroFilm(hero) {
     new IntersectionObserver(([entry]) => {
       inView = entry.intersectionRatio >= .15;
       syncPlayback();
-    }, { threshold: .15 }).observe(video);
+    }, { threshold: .15 }).observe(hero.querySelector('.hero-frame'));
   } else {
     inView = true;
     syncPlayback();
