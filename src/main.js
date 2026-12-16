@@ -13,7 +13,7 @@ import { formatRussianText } from './typography.js';
 import { directionOptions } from './direction-options.js';
 
 const $ = (selector) => document.querySelector(selector);
-const compactHome = matchMedia('(max-width: 700px)');
+const compactHome = matchMedia('(max-width: 700px), (max-width: 1000px) and (orientation: landscape) and (pointer: coarse)');
 const photoPath = import.meta.env.BASE_URL + 'assets/photos/';
 const subject = {
   'body-wrap': 'Нанесение прозрачной защитной плёнки на капот',
@@ -61,6 +61,7 @@ function easedProgress(value) {
 }
 
 function syncHeader() {
+  const compact = compactHome.matches;
   const headerHeight = header.offsetHeight;
   const headerEnd = headerHeight + (desktopNavigation.matches ? header.offsetTop : 0);
   const clearance = headerEnd + 8;
@@ -68,9 +69,9 @@ function syncHeader() {
   const fadeEnd = clearance + headerHeight + 34;
   const fadeStart = fadeEnd + fadeDistance;
   const heroBottom = hero.getBoundingClientRect().bottom;
-  const heroFade = easedProgress((fadeStart - heroBottom) / fadeDistance);
-  const panelFade = compactHome.matches ? 0 : easedProgress((fadeStart - servicePanel.getBoundingClientRect().bottom) / fadeDistance);
-  const actionsOpacity = Math.min(easedProgress((heroActions.getBoundingClientRect().top - clearance) / 40), 1 - easedProgress(heroFade * 1.8));
+  const heroFade = compact ? 0 : easedProgress((fadeStart - heroBottom) / fadeDistance);
+  const panelFade = compact ? 0 : easedProgress((fadeStart - servicePanel.getBoundingClientRect().bottom) / fadeDistance);
+  const actionsOpacity = compact ? 1 : Math.min(easedProgress((heroActions.getBoundingClientRect().top - clearance) / 40), 1 - easedProgress(heroFade * 1.8));
   hero.style.setProperty('--section-handoff', heroFade);
   hero.style.setProperty('--hero-actions-opacity', actionsOpacity);
   heroActions.inert = actionsOpacity === 0;

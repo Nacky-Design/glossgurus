@@ -59,7 +59,7 @@ export function initHeroFilm(hero) {
     new IntersectionObserver(([entry]) => {
       inView = entry.intersectionRatio >= .15;
       syncPlayback();
-    }, { threshold: .15 }).observe(hero);
+    }, { threshold: .15 }).observe(video);
   } else {
     inView = true;
     syncPlayback();

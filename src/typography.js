@@ -12,6 +12,7 @@ export function formatRussianText(text) {
     .replace(/(\S)[ \t]+(?=[—–][ \t])/g, '$1' + nbsp)
     .replace(shortWords, joinAtWordBoundary)
     .replace(addressAbbreviations, joinAtWordBoundary)
+    .replace(/строение[ \t]+(?=\d)/giu, joinAtWordBoundary)
     .replace(/(\d)[ \t]+(?=(?:%|₽|°C|(?:руб\.?|км|см|мм|МБ|ГБ|мин\.?|сек\.?|дней|часов)(?!\p{L})))/giu, '$1' + nbsp)
     .replace(/(BMW|Mercedes)[ \t]+(?=[A-Z][\d‑-]|GL[A-Z])/g, '$1' + nbsp)
     .replace(/(M4)[ \t]+(?=CSL\b)/g, '$1' + nbsp);
