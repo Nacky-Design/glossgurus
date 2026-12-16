@@ -64,8 +64,7 @@ function easedProgress(value) {
 
 function syncHeader() {
   const desktop = desktopNavigation.matches;
-  const headerHeight = header.offsetHeight;
-  const headerEnd = header.offsetTop + headerHeight;
+  const { height: headerHeight, bottom: headerEnd } = header.getBoundingClientRect();
   const clearance = headerEnd + 8;
   const fadeDistance = headerHeight * 2.4;
   const fadeEnd = clearance + headerHeight + 34;
