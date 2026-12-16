@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Виниловая оклейка автомобиля в Москве — GlossGurus</title>
+  <meta name="description" content="Примерьте новый цвет кузова на BMW M4. Выберите оттенок, финиш и объём виниловой оклейки и запросите расчёт в GlossGurus.">
+  <link rel="icon" href="/assets/brand/glossgurus-original.svg" type="image/svg+xml">
+  <script type="module" src="/src/restyle.js"></script>
+</head>
+<body class="service-page" data-service="restyle">
+  <!-- shared:header -->
+  <main id="top">
+    <div class="landing-intro">
+      <nav class="crumbs" aria-label="Хлебные крошки">
+        <a href="%BASE_URL%">Главная</a>
+        <a href="%BASE_URL%#selection">Услуги</a>
+        <span aria-current="page">Виниловая оклейка</span>
+      </nav>
+      <h1 class="section-title">Виниловая оклейка</h1>
+      <p>Примерьте новый цвет кузова. Выберите глянец, сатин или мат и решите, какие детали хотите оклеить.</p>
+    </div>
+
+    <section class="vinyl" id="vinyl" aria-labelledby="vinyl-title">
+      <div class="vinyl-preview">
+        <figure class="vinyl-demo">
+          <div class="vinyl-frame">
+            <img src="/assets/hero/m4-film.jpg" alt="Белый BMW M4 в студии GlossGurus" width="1280" height="720" fetchpriority="high">
+            <span class="vinyl-paint" aria-hidden="true"></span>
+          </div>
+          <figcaption>
+            <span>Демонстрация на BMW M4</span>
+            <button class="vinyl-original" type="button" aria-pressed="false" disabled hidden>Исходный цвет</button>
+          </figcaption>
+        </figure>
+        <details class="vinyl-reference" hidden>
+          <summary>Посмотреть рядом своё фото</summary>
+          <label for="vinyl-photo">Выбрать JPG, PNG или WebP до 15 МБ</label>
+          <input type="file" id="vinyl-photo" accept="image/jpeg,image/png,image/webp" aria-describedby="vinyl-photo-help">
+          <p id="vinyl-photo-help">Фото видно только вам в этой вкладке. Если хотите показать его мастеру, приложите его к письму.</p>
+          <p class="vinyl-photo-message" role="status"></p>
+          <img class="vinyl-photo" alt="Ваш автомобиль для сравнения с демонстрацией" hidden>
+          <button type="button" class="button button-outline vinyl-remove-photo" hidden>Убрать фото</button>
+        </details>
+      </div>
+
+      <form class="vinyl-config" aria-labelledby="vinyl-title" hidden>
+        <h2 id="vinyl-title">Цвет и&nbsp;финиш</h2>
+
+        <fieldset class="vinyl-colors">
+          <legend>Цвет кузова</legend>
+          <div class="vinyl-palette">
+            <label><input type="radio" name="color" value="#e0e0db"><span>Жемчуг</span></label>
+            <label><input type="radio" name="color" value="#4b5056"><span>Графит</span></label>
+            <label><input type="radio" name="color" value="#254b43"><span>Хвоя</span></label>
+            <label><input type="radio" name="color" value="#4f425c"><span>Слива</span></label>
+            <label><input type="radio" name="color" value="#782f44"><span>Бордо</span></label>
+            <label><input type="radio" name="color" value="#254765"><span>Индиго</span></label>
+          </div>
+          <div class="vinyl-custom">
+            <label><input type="radio" name="color" value="custom"><span>Свой оттенок</span></label>
+            <input type="color" name="custom" value="#ac684f" aria-label="Выбрать свой оттенок" disabled>
+            <span data-custom-value hidden></span>
+          </div>
+        </fieldset>
+
+        <fieldset class="vinyl-finishes">
+          <legend>Финиш плёнки</legend>
+          <div class="vinyl-finish-options">
+            <label><input type="radio" name="finish" value="gloss"><span>Глянец</span></label>
+            <label><input type="radio" name="finish" value="satin"><span>Сатин</span></label>
+            <label><input type="radio" name="finish" value="matte"><span>Мат</span></label>
+          </div>
+        </fieldset>
+
+        <div class="vinyl-scope">
+          <label for="vinyl-coverage">Объём оклейки</label>
+          <select class="vinyl-select" id="vinyl-coverage" name="coverage">
+            <option value="">Помогите подобрать объём</option>
+            <option value="full-body">Весь кузов</option>
+            <option value="particular-parts">Отдельные детали</option>
+          </select>
+          <label class="vinyl-parts" hidden>Какие детали?
+            <input type="text" name="parts" maxlength="160" placeholder="Например, крыша и корпуса зеркал">
+          </label>
+          <label class="vinyl-extra"><input type="checkbox" name="dechrome"><span>Обсудить антихром</span></label>
+        </div>
+
+        <div class="vinyl-result" aria-live="polite"><span class="vinyl-sample" aria-hidden="true"></span><p>Цвет и финиш можно сверить на образцах в студии.</p></div>
+        <div class="vinyl-actions">
+          <button type="submit" class="button vinyl-quote" aria-haspopup="dialog" aria-controls="quote"><span>Запросить консультацию</span><span aria-hidden="true">→</span></button>
+          <button type="button" class="vinyl-reset" disabled>Сбросить</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="process" class="gg-workshop landing-steps" aria-labelledby="steps-title">
+      <div class="gg-workshop-media">
+        <img src="/assets/photos/restyle.webp" alt="Мастер разглаживает цветную виниловую плёнку на двери автомобиля" loading="lazy" width="762" height="506">
+      </div>
+      <div class="gg-workshop-copy">
+        <h2 class="section-title" id="steps-title">Как меняем цвет</h2>
+        <ol class="gg-stages">
+          <li><h3>Смотрим образцы</h3><p>Сравниваем оттенки и финиши при разном освещении. Согласуем, какие детали оклеить.</p></li>
+          <li><h3>Готовим кузов</h3><p>Осматриваем покрытие и очищаем детали. Решаем, где для доступа понадобится снять накладки.</p></li>
+          <li><h3>Оклеиваем детали</h3><p>Укладываем плёнку и проверяем стыки и края. При выдаче рассказываем, как ухаживать за покрытием.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="faq" class="gg-questions" aria-labelledby="questions-title">
+      <h2 class="section-title" id="questions-title">Частые вопросы</h2>
+      <div class="gg-answers">
+        <details><summary>Можно оклеить только крышу или зеркала?</summary><p>Да. Выберите «Отдельные детали» и перечислите нужные элементы. Мастер уточнит объём и проверит состояние покрытия.</p></details>
+        <details><summary>Чем отличаются глянец, сатин и мат?</summary><p>Глянец даёт чёткие отражения. Сатин смягчает блики, а мат рассеивает свет. Финальный вариант лучше выбрать по образцам.</p></details>
+        <details><summary>Можно подобрать оттенок по фотографии?</summary><p>Да. Фото поможет объяснить, какой оттенок вам нравится. Мастер предложит близкие варианты из доступных плёнок.</p></details>
+        <details><summary>От чего зависит стоимость?</summary><p>Мастер учитывает модель автомобиля, состояние покрытия, материал и количество деталей. Эти же условия влияют на срок работы.</p></details>
+      </div>
+    </section>
+
+    <section id="quote-section" class="gg-invite" aria-labelledby="invite-title">
+      <h2 class="section-title" id="invite-title">Обсудим ваш<br>автомобиль?</h2>
+      <div>
+        <p>Покажите, какой цвет вам нравится. Подберём плёнку и уточним объём работ после осмотра.</p>
+        <a class="button gg-request" href="mailto:tinting-msk@yandex.ru" data-quote>Запросить консультацию <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+  <!-- shared:footer -->
+  <!-- shared:quote -->
+</body>
+</html>
