@@ -1,5 +1,5 @@
 import { editorSession } from './order-store.js';
-import { services } from './services.js';
+import { servicePageHref, services } from './services.js';
 
 const pages = import.meta.glob('../uslugi/*/index.html', { query: '?picker-section', import: 'default' });
 const modules = import.meta.glob('./{body-wrap,care,dechrome,glass-protection,interior-clean,interior-film,polish,restyle,tint,wash}.js');
@@ -20,6 +20,19 @@ async function mount() {
     .replace(/(["'\s,])\/assets\//g, '$1' + import.meta.env.BASE_URL + 'assets/');
 
   await modules['./' + serviceId + '.js']();
+
+  const destinations = new Map([...services.values()].map(service => [servicePageHref(service), service.id]));
+  for (const link of main.querySelectorAll('a[href]')) {
+    const destination = new URL(link.href);
+    const related = destinations.get(destination.pathname);
+    if (destination.origin === location.origin && related && related !== serviceId) link.dataset.pickerRelated = related;
+  }
+  main.addEventListener('click', event => {
+    const link = event.target.closest('a[data-picker-related]');
+    if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    editorSession.openRelated(link.dataset.pickerRelated);
+  });
 
   for (const button of main.querySelectorAll('[aria-controls="quote"]')) {
     button.removeAttribute('aria-haspopup');

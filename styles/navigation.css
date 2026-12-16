@@ -166,7 +166,9 @@
   .phone-number { display: none; }
 }
 @media (max-width: 1100px) {
-  .site-header { position: sticky; inset: 0 0 auto; }
+  .site-header { position: sticky; inset: 0 0 auto; transition: transform var(--gg-t-ui) var(--gg-ease-ui); }
+  .site-header[data-scroll-hidden] { transform: translateY(-100%); pointer-events: none; }
+  .site-header:focus-within { transition: none; }
   /* The hero and service layouts already include space under the header. */
   body:not(.embedded-service) > .site-header ~ main { margin-block-start: calc(-1 * var(--gg-header-height)); }
   .wordmark img { width: clamp(80px, 28vw, 116px); }

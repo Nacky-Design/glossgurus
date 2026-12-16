@@ -12,6 +12,9 @@
   font: 620 clamp(23px, 2.15vw, 39px)/1.18 var(--display-font);
   letter-spacing: var(--display-tracking);
 }
+@media (max-width: 360px) {
+  .tint-settings h2 { font-size: clamp(18px, 6.4vw, 23px); }
+}
 .tint-settings > p { margin-top: var(--gg-s2); font-size: var(--gg-fs-body); }
 .tint-shades {
   min-inline-size: 0;

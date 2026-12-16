@@ -1,5 +1,6 @@
 import '../styles/podbor.css';
 import { mountEditor } from './picker-editor.js';
+import { initPhotoPreview } from './photo-preview.js';
 import { services } from './services.js';
 import { readOrder, writeOrder } from './order-store.js';
 import { describeGlassZones, protectionCoverage, readProtection } from './protection-selection.js';
@@ -8,7 +9,7 @@ import { readDechrome } from './dechrome-selection.js';
 import { formatRussianText } from './typography.js';
 
 const base = import.meta.env.BASE_URL;
-const steps = ['goal', 'vehicle', 'services', 'review'];
+const steps = ['goal', 'vehicle', 'services', 'review', 'photo'];
 const goals = {
   protect: ['Защитить кузов и стёкла', 'direction-protect.webp', ['body-wrap', 'glass-protection', 'tint']],
   color: ['Изменить внешний вид', 'direction-color.webp', ['restyle', 'dechrome']],
@@ -34,6 +35,13 @@ export function initPicker(shell, {
   const photoImage = find('.picker-photo-image');
   const photoRemove = find('.picker-photo-remove');
   const photoStatus = find('.picker-photo-status');
+  const photoPanel = find('.picker-photo');
+  const photoLink = find('.picker-open-photo');
+  const photoContinue = find('.picker-photo-continue');
+  const setPreviewImage = initPhotoPreview(find('.photo-preview'), color => {
+    photoColor = color;
+    openService('restyle');
+  });
   const reviewList = find('.picker-review-list');
   const summary = find('.picker-summary');
   const reviewLink = find('.picker-review-link');
@@ -47,6 +55,8 @@ export function initPicker(shell, {
   let editingButton;
   let photoUrl;
   let photoAttempt = 0;
+  let renderedStep;
+  let photoColor;
 
   // Import choices that were already saved by the previous service pages.
   readProtection();
@@ -85,6 +95,10 @@ export function initPicker(shell, {
   }
 
   function go(step, triggeringElement) {
+    if (currentStep() === 'vehicle' && step !== 'vehicle') {
+      if (step !== 'goal' && !vehicleForm.reportValidity()) return;
+      if (vehicleForm.checkValidity()) saveVehicle();
+    }
     closeEditor();
     if (step !== currentStep()) {
       if (triggeringElement) rememberFocus(triggeringElement);
@@ -130,6 +144,16 @@ export function initPicker(shell, {
     button.dataset.editor = serviceId;
     button.setAttribute('aria-expanded', 'false');
     return button;
+  }
+
+  function openService(id) {
+    closeEditor();
+    if (currentStep() !== 'services') go('services');
+    if (!find('#choose-' + id)) {
+      selectGoal('all');
+      render();
+    }
+    find('#choose-' + id).click();
   }
 
   function fillServiceList() {
@@ -213,6 +237,11 @@ export function initPicker(shell, {
   function render(focus = false) {
     order = readOrder();
     const step = currentStep();
+    const photoSlot = find(step === 'photo' ? '.picker-visual-photo' : '.picker-vehicle-photo');
+    if (photoPanel.parentElement !== photoSlot) photoSlot.append(photoPanel);
+    const notice = undo.parentElement;
+    const noticeSlot = find(step === 'services' ? '.picker-services-notice' : '.picker-review-notice');
+    if (notice.parentElement !== noticeSlot) noticeSlot.append(notice);
     for (const panel of stepPanels) panel.hidden = panel.dataset.stage !== step;
     for (const link of find('.picker-steps').children) {
       if (link.dataset.step === step) link.setAttribute('aria-current', 'step');
@@ -221,6 +250,7 @@ export function initPicker(shell, {
     for (const button of goalList.children) button.setAttribute('aria-pressed', String(button.dataset.goal === currentGoal()));
     if (step === 'vehicle') {
       for (const field of ['brand', 'model', 'year']) vehicleForm.elements[field].value = order.draft.vehicle[field] ?? '';
+      find('.picker-vehicle-notice').hidden = !order.draft.items.length;
     }
     if (step === 'services') fillServiceList();
     fillSummary(step);
@@ -228,6 +258,7 @@ export function initPicker(shell, {
       resetScroll();
       find(`[data-stage="${step}"] h2`).focus({ preventScroll: true });
     }
+    renderedStep = step;
   }
 
   function write(orderDraft) {
@@ -236,6 +267,20 @@ export function initPicker(shell, {
 
   function selectGoal(id) {
     setView({ ...getView(), pickerGoal: id });
+  }
+
+  function removeItem(itemId) {
+    closeEditor();
+    order = readOrder();
+    const item = order.draft.items.find(item => item.itemId === itemId);
+    if (!item) return;
+    removed = { item, priceContextRevision: order.draft.vehicle.priceContextRevision };
+    order.remove(item.itemId);
+    status.textContent = services.get(item.serviceId).title + ' убрана из расчёта.';
+    write(order);
+    undo.hidden = false;
+    render();
+    undo.focus();
   }
 
   shell.addEventListener('click', event => {
@@ -257,18 +302,30 @@ export function initPicker(shell, {
       target.setAttribute('aria-expanded', 'true');
       target.setAttribute('aria-controls', 'picker-editor');
       const onServicesStep = currentStep() === 'services';
+      const previous = order.draft.items.find(item => item.serviceId === service.id);
+      const priceContextRevision = order.draft.vehicle.priceContextRevision;
       if (onServicesStep) {
         editorSlot.hidden = false;
         workspace.setAttribute('data-editing', '');
       }
       editor = mountEditor(onServicesStep ? editorSlot : target.closest('li'), service, {
         photoUrl,
+        photoColor,
         cancel: () => closeEditor(true),
+        openRelated: openService,
+        remove: removeItem,
         save(persisted) {
           closeEditor();
           removed = undefined;
           undo.hidden = true;
           render();
+          if (previous && !order.draft.items.some(item => item.itemId === previous.itemId)) {
+            removed = { item: previous, priceContextRevision };
+            status.textContent = service.title + ' убрана из расчёта.';
+            undo.hidden = false;
+            undo.focus();
+            return;
+          }
           const message = persisted ? service.title + ' — выбор сохранён.' : 'Выбор доступен до перезагрузки страницы.';
           (onServicesStep ? find('.picker-editor-status') : status).textContent = message;
           const updated = find('#' + CSS.escape(target.id));
@@ -276,18 +333,9 @@ export function initPicker(shell, {
           updated?.scrollIntoView({ block: 'nearest' });
         },
       });
+      photoColor = undefined;
     } else if (target.dataset.remove) {
-      closeEditor();
-      order = readOrder();
-      const item = order.draft.items.find(item => item.itemId === target.dataset.remove);
-      if (!item) return;
-      removed = { item, priceContextRevision: order.draft.vehicle.priceContextRevision };
-      order.remove(item.itemId);
-      status.textContent = services.get(item.serviceId).title + ' убрана из расчёта.';
-      write(order);
-      undo.hidden = false;
-      render();
-      undo.focus();
+      removeItem(target.dataset.remove);
     }
   });
 
@@ -317,8 +365,16 @@ export function initPicker(shell, {
       photoImage.src = url;
       photoImage.hidden = false;
       photoRemove.hidden = false;
+      photoLink.hidden = false;
       photoLabel.textContent = 'Заменить фото';
       photoStatus.textContent = 'Фото добавлено.';
+      photoContinue.textContent = 'Перейти к услугам';
+      setPreviewImage(image);
+      if (currentStep() === 'photo') {
+        const canvas = find('.photo-preview-canvas');
+        canvas.focus({ preventScroll: true });
+        canvas.scrollIntoView({ block: 'nearest' });
+      }
     } catch {
       if (attempt === photoAttempt) photoStatus.textContent = 'Фото не открылось. Попробуйте другой файл.';
     } finally {
@@ -333,8 +389,11 @@ export function initPicker(shell, {
     photoImage.removeAttribute('src');
     photoImage.hidden = true;
     photoRemove.hidden = true;
+    photoLink.hidden = true;
     photoLabel.textContent = 'Добавить фото';
     photoStatus.textContent = 'Фото убрано.';
+    photoContinue.textContent = 'Продолжить без фото';
+    setPreviewImage();
     photoInput.focus();
   });
 
@@ -345,12 +404,15 @@ export function initPicker(shell, {
   });
 
   vehicleForm.elements.year.max = String(new Date().getFullYear() + 1);
-  vehicleForm.addEventListener('submit', event => {
-    event.preventDefault();
+  function saveVehicle() {
     const { brand, model, year } = vehicleForm.elements;
     order = readOrder();
     order.changeVehicle({ brand: brand.value, model: model.value, year: year.value ? Number(year.value) : undefined });
     write(order);
+  }
+
+  vehicleForm.addEventListener('submit', event => {
+    event.preventDefault();
     go('services');
   });
 
@@ -380,11 +442,12 @@ export function initPicker(shell, {
 
   function restorePage() {
     closeEditor();
+    if (renderedStep === 'vehicle' && currentStep() !== 'vehicle' && vehicleForm.checkValidity()) saveVehicle();
     const active = shell.contains(document.activeElement) ? document.activeElement.id : '';
     const { pickerFocus, pickerScroll } = getView();
     const returning = pickerFocus && pickerFocus !== restoredFocus;
     restoredFocus = pickerFocus;
-    render();
+    render(!returning && renderedStep !== currentStep());
     if (returning && pickerScroll !== undefined) scrollRegion.scrollTo(0, pickerScroll);
     const focusId = returning ? pickerFocus : active;
     if (focusId) shell.querySelector('#' + CSS.escape(focusId))?.focus({ preventScroll: true });

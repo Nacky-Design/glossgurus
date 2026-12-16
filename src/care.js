@@ -1,6 +1,7 @@
 import { initServicePage } from './service-page.js';
 import '../styles/service-selection.css';
 import { actionLabel, finishSelection, fromPicker } from './selection-entry.js';
+import { editorSession } from './order-store.js';
 import { describeMaintenance, maintenanceQuote, readMaintenance, saveMaintenance } from './maintenance-selection.js';
 
 const serviceId = document.body.dataset.service;
@@ -43,7 +44,9 @@ function render() {
   remove.hidden = !wash;
   relatedLink.textContent = hasNewCareChoice(procedures) ? 'Добавить мойку к выбранному уходу' : (wash ? 'Изменить мойку' : 'Подобрать мойку');
   const calculate = wash ? 'Рассчитать мойку и уход' : 'Запросить расчёт';
-  request.firstElementChild.textContent = actionLabel(procedures.length ? calculate : 'Запросить консультацию');
+  const clearsProcedures = fromPicker && committed.procedures.length && !procedures.length;
+  request.firstElementChild.textContent = clearsProcedures ? 'Убрать уход из расчёта'
+    : actionLabel(procedures.length ? calculate : 'Запросить консультацию');
 }
 
 function commit(draft, target = serviceId) {
@@ -76,14 +79,20 @@ form.addEventListener('change', () => {
 
 form.addEventListener('submit', event => {
   event.preventDefault();
-  const draft = { ...readMaintenance(), procedures: checkedProcedures(), careConsultation: fromPicker };
+  const draft = { ...readMaintenance(), procedures: checkedProcedures(), careConsultation: fromPicker && !committed.procedures.length };
   finishSelection(openQuote, maintenanceQuote(serviceId, draft), undefined, commit(draft));
 });
 
 relatedLink.addEventListener('click', event => {
   const procedures = checkedProcedures();
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !hasNewCareChoice(procedures)) return;
-  if (commit({ ...readMaintenance(), procedures })) return;
+  if (commit({ ...readMaintenance(), procedures })) {
+    if (editorSession) {
+      event.preventDefault();
+      editorSession.openRelated('wash', true);
+    }
+    return;
+  }
   event.preventDefault();
   status.textContent = 'Не получилось перенести уход. Расчёт можно запросить здесь.';
 });

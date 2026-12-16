@@ -33,6 +33,10 @@ if (saved) {
   fields.parts.value = saved.parts;
   fields.dechrome.checked = saved.dechrome;
 }
+if (editorSession?.photoColor) {
+  fields.color.value = 'custom';
+  fields.custom.value = editorSession.photoColor;
+}
 
 function updatePreview() {
   const color = fields.color.value;

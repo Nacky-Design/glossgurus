@@ -1,6 +1,7 @@
 import { initServicePage } from './service-page.js';
 import '../styles/service-selection.css';
 import { actionLabel, finishSelection, fromPicker } from './selection-entry.js';
+import { editorSession } from './order-store.js';
 import { describeMaintenance, maintenanceQuote, readMaintenance, saveMaintenance } from './maintenance-selection.js';
 
 const serviceId = document.body.dataset.service;
@@ -84,7 +85,13 @@ form.addEventListener('submit', event => {
 
 relatedLink.addEventListener('click', event => {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !hasNewWashChoice()) return;
-  if (commit({ ...readMaintenance(), washType: washType.value })) return;
+  if (commit({ ...readMaintenance(), washType: washType.value })) {
+    if (editorSession) {
+      event.preventDefault();
+      editorSession.openRelated('care', true);
+    }
+    return;
+  }
   event.preventDefault();
   status.textContent = 'Не получилось перенести мойку. Расчёт можно запросить здесь.';
 });

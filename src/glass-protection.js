@@ -42,7 +42,9 @@ function render() {
   packageName.textContent = coverage ? `В расчёте защита кузова · ${coverage.title.toLowerCase()}` : '';
   const { note } = describeGlassZones(['headlights'], coverage);
   headlightsNote.textContent = note || 'Защита наружной поверхности оптики';
-  request.firstElementChild.textContent = actionLabel(checkedZones().length || coverage ? 'Рассчитать выбранное' : 'Запросить консультацию');
+  const clearsZones = fromPicker && committed.zones.length && !checkedZones().length;
+  request.firstElementChild.textContent = clearsZones ? 'Убрать бронирование стёкол'
+    : actionLabel(checkedZones().length || coverage ? 'Рассчитать выбранное' : 'Запросить консультацию');
 }
 
 const preview = history.state?.glassPreview;
@@ -65,7 +67,7 @@ form.addEventListener('change', () => {
 
 form.addEventListener('submit', event => {
   event.preventDefault();
-  const draft = { ...readProtection(), zones: checkedZones(), consultation: fromPicker };
+  const draft = { ...readProtection(), zones: checkedZones(), consultation: fromPicker && !committed.zones.length };
   const saved = saveProtection(draft, serviceId);
   if (saved) {
     committed = draft;

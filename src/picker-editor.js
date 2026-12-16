@@ -3,7 +3,7 @@ import { OrderDraft } from './domain/order-draft.js';
 
 const editorUrl = import.meta.env.BASE_URL + 'podbor/editor.html';
 
-export function mountEditor(host, service, { save, cancel, photoUrl }) {
+export function mountEditor(host, service, { save, cancel, photoUrl, photoColor, openRelated, remove }) {
   const panel = document.createElement('section');
   panel.className = 'picker-editor';
   panel.id = 'picker-editor';
@@ -11,7 +11,10 @@ export function mountEditor(host, service, { save, cancel, photoUrl }) {
   panel.innerHTML = `
     <header>
       <h3 id="editor-title" tabindex="-1"></h3>
-      <button type="button" class="button button-outline">Отмена</button>
+      <div class="picker-editor-actions">
+        <button type="button" class="button button-outline" data-editor-remove hidden>Убрать из расчёта</button>
+        <button type="button" class="button button-outline" data-editor-cancel>Отмена</button>
+      </div>
     </header>
     <p role="status">Открываем настройки…</p>
     <iframe></iframe>`;
@@ -25,12 +28,18 @@ export function mountEditor(host, service, { save, cancel, photoUrl }) {
     serviceId: service.id,
     draft: readOrder().draft,
     photoUrl,
+    photoColor,
     save() {
       if (!panel.isConnected) return;
       const persisted = writeOrder(OrderDraft.restore(structuredClone(session.draft)));
       save(persisted);
     },
     cancel,
+    openRelated(id, keepChanges = false) {
+      if (!panel.isConnected) return;
+      if (keepChanges) writeOrder(OrderDraft.restore(structuredClone(session.draft)));
+      openRelated(id);
+    },
     resize(height) {
       frame.style.height = height + 'px';
     },
@@ -48,7 +57,13 @@ export function mountEditor(host, service, { save, cancel, photoUrl }) {
     if (!frame.contentDocument?.querySelector('main')) session.fail();
   });
   frame.src = editorUrl;
-  panel.querySelector('button').addEventListener('click', cancel);
+  panel.querySelector('[data-editor-cancel]').addEventListener('click', cancel);
+  const item = session.draft.items.find(item => item.serviceId === service.id);
+  if (item) {
+    const button = panel.querySelector('[data-editor-remove]');
+    button.hidden = false;
+    button.addEventListener('click', () => remove(item.itemId));
+  }
   host.append(panel);
   title.focus({ preventScroll: true });
   panel.scrollIntoView({ block: matchMedia('(max-width: 989px)').matches ? 'start' : 'nearest' });

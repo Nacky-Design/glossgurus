@@ -20,28 +20,38 @@ export function initPickerDialog(openQuote, beforeOpen) {
 
   function getView() {
     const current = entry();
-    if (localView?.entry === current) return localView;
-    try {
-      const view = JSON.parse(sessionStorage.getItem(viewKey));
-      if (view?.entry === current) return view;
-    } catch { /* The current page can still use local state. */ }
-    return {};
+    if (localView?.entry !== current) {
+      try {
+        const view = JSON.parse(sessionStorage.getItem(viewKey));
+        if (view?.entry === current) localView = view;
+      } catch { /* The current page can still use local state. */ }
+    }
+    const { pickerFocus, pickerScroll } = history.state ?? {};
+    return { ...(localView?.entry === current ? localView : {}), pickerFocus, pickerScroll };
   }
 
   function setView(view) {
-    localView = { ...view, entry: entry() };
+    const { pickerFocus, pickerScroll, ...selection } = view;
+    localView = { ...selection, entry: entry() };
+    history.replaceState({ ...history.state, pickerFocus, pickerScroll }, '');
     try { sessionStorage.setItem(viewKey, JSON.stringify(localView)); } catch { /* Keep the current page usable. */ }
   }
 
   function setStep(step) {
-    const { pickerFocus, pickerScroll, ...view } = getView();
-    setView({ ...view, step });
+    const url = new URL(location.href);
+    url.searchParams.set(stepParam, step);
+    const { pickerFocus, pickerScroll, ...state } = history.state ?? {};
+    if (state.pickerDialogId) {
+      history.pushState({ ...state, pickerStepDepth: (state.pickerStepDepth ?? 0) + 1 }, '', url);
+    } else {
+      history.replaceState(state, '', url);
+    }
   }
 
   function clearPickerUrl() {
     const url = new URL(location.href);
     url.searchParams.delete(stepParam);
-    const { pickerDialogOrigin, pickerDialogId, pickerReturnEntry, ...state } = history.state ?? {};
+    const { pickerDialogOrigin, pickerDialogId, pickerReturnEntry, pickerStepDepth, pickerFocus, pickerScroll, ...state } = history.state ?? {};
     history.replaceState(state, '', url);
   }
 
@@ -69,7 +79,7 @@ export function initPickerDialog(openQuote, beforeOpen) {
     if (previousEntry && typeof window.navigation?.traverseTo === 'function') {
       window.navigation.traverseTo(previousEntry).finished.catch(() => {});
     } else {
-      history.back();
+      history.go(-1 - (history.state.pickerStepDepth ?? 0));
     }
   }
 
@@ -92,7 +102,7 @@ export function initPickerDialog(openQuote, beforeOpen) {
       if (event.target === dialog) closePicker();
     });
     controller = initPicker(dialog.querySelector('.picker-shell'), {
-      getStep: () => getView().step ?? new URLSearchParams(location.search).get(stepParam),
+      getStep: () => new URLSearchParams(location.search).get(stepParam),
       setStep,
       getView,
       setView,

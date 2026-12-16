@@ -2,7 +2,7 @@ import { initServicePage } from './service-page.js';
 import { services, servicePageHref } from './services.js';
 import '../styles/tint.css';
 import { createCarZonePreview } from './car-zone-preview.js';
-import { actionLabel, confirmService, savedSelection } from './selection-entry.js';
+import { actionLabel, confirmService, finishSelection, fromPicker, savedSelection } from './selection-entry.js';
 
 const serviceId = document.body.dataset.service;
 const openQuote = initServicePage(serviceId);
@@ -76,6 +76,10 @@ function chosenZones() {
   return Object.entries(zones).filter(([zone]) => state[zone] !== 'clear');
 }
 
+function clearsTint() {
+  return fromPicker && !chosenZones().length && Object.keys(zones).some(zone => committed?.[zone] && committed[zone] !== 'clear');
+}
+
 function updateDivider() {
   const position = range.valueAsNumber;
   preview.style.setProperty('--cut', (split.hidden ? 0 : position) + '%');
@@ -112,7 +116,8 @@ function renderPreview() {
   const labels = comparisonZones.filter(zone => state[zone] !== 'clear')
     .map(zone => `${zones[zone].label} ${state[zone]}%`);
   result.textContent = labels.join(' · ') || 'Без плёнки в этом ракурсе';
-  quote.firstElementChild.textContent = actionLabel(chosenZones().length ? 'Рассчитать этот вариант' : 'Запросить консультацию');
+  quote.firstElementChild.textContent = clearsTint() ? 'Убрать тонировку из расчёта'
+    : actionLabel(chosenZones().length ? 'Рассчитать этот вариант' : 'Запросить консультацию');
   message.textContent = '';
   urlField.hidden = true;
   updateDivider();
@@ -173,6 +178,10 @@ range.addEventListener('input', () => {
 range.addEventListener('change', savePreview);
 
 quote.addEventListener('click', () => {
+  if (clearsTint()) {
+    finishSelection(openQuote, { serviceId }, { [serviceId]: null });
+    return;
+  }
   const lines = chosenZones().map(([zone, { label }]) => `${label} — ${shadeByValue.get(state[zone]).label}${zone === 'windshield' ? ' (атермальная плёнка)' : ''}`);
   const parts = chosenZones().map(([, { part }]) => part);
   confirmService(openQuote, {

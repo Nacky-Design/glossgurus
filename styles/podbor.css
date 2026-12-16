@@ -183,13 +183,9 @@
   .picker-workspace[data-editing] .picker-service-list { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 989px) {
-  .picker-workspace[data-editing] .picker-service-list {
-    max-height: 170px;
-    overflow: auto;
-    overscroll-behavior: contain;
-    padding: 5px;
-  }
+  .picker-workspace[data-editing] .picker-service-list { display: none; }
 }
+.picker-shell:has(.picker-editor) .picker-summary { display: none; }
 .picker-review-list h3 { font: var(--display-weight) clamp(17px, 1.6vw, 23px)/1.22 var(--display-font); letter-spacing: var(--display-tracking); }
 .picker-review-list p { color: var(--gg-muted); font-size: clamp(15px, 1.2vw, 17px); }
 .picker-review-list { margin: 0; padding: 0; list-style: none; }
@@ -333,3 +329,21 @@
 }
 
 .picker-dialog .picker-body :is(button, a, input, .picker-editor) { scroll-margin-block: 4px; }
+.photo-preview { display: grid; gap: var(--gg-s4); margin-bottom: var(--gg-s5); }
+.photo-preview-image-area > p { margin-bottom: var(--gg-s2); }
+@media (min-width: 940px) {
+  .photo-preview { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; }
+}
+.photo-preview-tools { display: flex; flex-wrap: wrap; align-items: end; gap: var(--gg-s3); }
+.photo-preview-tools h3 { flex-basis: 100%; }
+.photo-preview-tools label { display: grid; gap: 4px; min-width: 0; font-weight: 600; }
+.photo-preview-tools :is(select, input[type="color"]) { min-height: 44px; padding: 4px 8px; border: 1px solid var(--rule); border-radius: var(--gg-radius-md); background: var(--paper); font: inherit; }
+.photo-preview-tools input[type="range"] { max-width: 100%; min-height: 44px; accent-color: var(--action-red); }
+.photo-preview-actions { display: flex; flex-wrap: wrap; gap: var(--gg-s2); }
+.photo-preview button:disabled { opacity: .5; cursor: default; }
+.photo-preview-apply { white-space: normal; }
+.picker-editor-actions { display: flex; flex-wrap: wrap; gap: var(--gg-s2); }
+.photo-preview-original[aria-pressed="true"] { border-color: var(--action-red); }
+.photo-preview-canvas { display: block; width: min(100%, 820px); height: auto; cursor: crosshair; touch-action: manipulation; border-radius: var(--gg-radius-md); }
+[data-stage="photo"] .picker-photo { margin-top: 0; padding-block: 0; border: 0; }
+[data-stage="photo"] :is(.picker-photo-image, .picker-open-photo) { display: none; }

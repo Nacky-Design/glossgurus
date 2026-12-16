@@ -69,7 +69,7 @@ export function initNavigation(openService) {
       pivot = y;
       return;
     }
-    if (!desktopNavigation.matches || y <= 6 || !servicesPanel.hidden) {
+    if (y <= 6 || !servicesPanel.hidden || nav.hasAttribute('data-open')) {
       showHeader();
     } else if (header.hasAttribute('data-scroll-hidden')) {
       pivot = Math.max(pivot, y);
