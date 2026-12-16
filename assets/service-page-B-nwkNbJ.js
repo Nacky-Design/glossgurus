@@ -1,1 +1,0 @@
-import{i as e}from"./quote-BbAcUKd7.js";import{i as r}from"./navigation-Cc-64JUG.js";import{e as t,i as o,s}from"./order-store-Dl9GfFJ2.js";function f(i){return t?()=>{}:(r(),e(s,o,{defaultService:i}))}export{f as i};

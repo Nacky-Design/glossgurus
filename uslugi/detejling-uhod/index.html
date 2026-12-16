@@ -7,15 +7,15 @@
   <meta name="description" content="Антидождь, уход и керамическая защита кожи, удаление вмятин без покраски в GlossGurus. Выберите нужные процедуры или проконсультируйтесь с мастером.">
   <link rel="icon" href="/glossgurus/assets/brand/glossgurus-original.svg" type="image/svg+xml">
   <script type="module" crossorigin src="/glossgurus/assets/order-store-Dl9GfFJ2.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/quote-BbAcUKd7.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/navigation-Cc-64JUG.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/service-page-B-nwkNbJ.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/care-DSYLhoz7.js"></script>
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/quote-BJQyr4bf.css">
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/navigation-CMlz9fQX.css">
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-page-B8qvV_pm.css">
+  <script type="module" crossorigin src="/glossgurus/assets/quote-CFZW5Oj_.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/navigation-Dy1QHRlR.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/service-page-Ddt7D7k9.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/care-BOgC5eyT.js"></script>
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/quote-fPnaPRQ5.css">
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/navigation-CM_TLVBo.css">
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-page-LzzKAeWV.css">
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-selection-D2YwQ1qb.css">
-<meta name="glossgurus-revision" content="a788297341fa0cb1dd70bf64f74ad3a9e91ef0d8">
+<meta name="glossgurus-revision" content="67444ba0423d9ee4eb74dbff90267a03753bcbea">
 </head>
 <body class="service-page" data-service="care">
   <header class="site-header">
@@ -88,6 +88,7 @@
         <button class="button button-outline picker-all" type="button" data-goal="all">Посмотреть все услуги <span aria-hidden="true">→</span></button>
       </div>
       <div class="picker-goals"></div>
+      <div class="picker-actions"><a class="button button-outline" href="#photo" data-step="photo" id="picker-photo-entry">Примерить на своём фото</a></div>
     </section>
 
     <section class="picker-stage" data-stage="vehicle" aria-labelledby="picker-vehicle-title" hidden>
@@ -95,6 +96,7 @@
         <div>
           <h2 id="picker-vehicle-title" tabindex="-1">Ваш автомобиль</h2>
           <p>Укажите марку, модель и год или перейдите сразу к услугам.</p>
+          <p class="picker-vehicle-notice" hidden>Если смените автомобиль, мастер перепроверит совместимость и стоимость выбранных работ.</p>
         </div>
       </div>
       <form class="picker-vehicle" id="picker-vehicle">
@@ -103,26 +105,62 @@
           <label>Модель<input name="model" maxlength="44" placeholder="Например, X5" autocomplete="off"></label>
           <label>Год выпуска<input name="year" type="number" min="1886" placeholder="2024" inputmode="numeric" autocomplete="off"></label>
         </div>
+        <div class="picker-vehicle-photo">
         <section class="picker-photo" aria-labelledby="picker-photo-title">
           <div class="picker-photo-controls">
             <h3 id="picker-photo-title">Фото автомобиля <span>(необязательно)</span></h3>
-            <p id="picker-photo-help">JPG, PNG или WebP до 15 МБ. Фото видно только в этой вкладке.</p>
+            <p id="picker-photo-help">JPG, PNG или WebP до 15 МБ. Снимок остаётся в браузере до перезагрузки страницы.</p>
             <div class="picker-photo-actions">
               <label class="button button-outline photo-upload">
                 <input class="sr-only" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="picker-photo-help">
                 <span aria-hidden="true">＋</span><span class="picker-photo-label">Добавить фото</span>
               </label>
               <button class="button button-outline picker-photo-remove" type="button" hidden>Убрать фото</button>
+              <a class="button button-outline picker-open-photo" href="#photo" data-step="photo" hidden>Примерить на фото</a>
             </div>
             <p class="picker-photo-status" role="status"></p>
           </div>
           <img class="picker-photo-image" alt="Ваш автомобиль" hidden>
         </section>
+        </div>
         <div class="picker-actions">
           <a class="button button-outline" href="#goal" data-step="goal">Назад</a>
           <button class="button picker-primary" type="submit">Перейти к услугам <span aria-hidden="true">→</span></button>
         </div>
       </form>
+    </section>
+
+    <section class="picker-stage" data-stage="photo" aria-labelledby="picker-visual-title" hidden>
+      <div class="picker-stage-head">
+        <div>
+          <h2 id="picker-visual-title" tabindex="-1">Примерка на своём фото</h2>
+          <p>Загрузите снимок и обведите нужную деталь, чтобы примерить цвет или тонировку.</p>
+        </div>
+      </div>
+      <section class="photo-preview" aria-labelledby="photo-preview-title" hidden>
+        <div class="photo-preview-image-area">
+          <p id="photo-preview-help">Поставьте минимум три точки по контуру детали. Оттенок на фото ориентировочный.</p>
+          <span class="sr-only" id="photo-preview-keys">С клавиатуры перемещайте указатель стрелками. Нажмите Enter, чтобы поставить точку.</span>
+          <canvas class="photo-preview-canvas" tabindex="0" aria-label="Фото автомобиля, выбор области" aria-describedby="photo-preview-help photo-preview-keys"></canvas>
+        </div>
+        <div class="photo-preview-tools">
+          <h3 id="photo-preview-title">Настройте примерку</h3>
+          <label>Область <select class="photo-preview-zone"><option value="body">Кузов</option><option value="glass">Стёкла</option><option value="trim">Отделка</option></select></label>
+          <label>Оттенок <input class="photo-preview-color" type="color"></label>
+          <label>Интенсивность <input class="photo-preview-strength" type="range" min="10" max="90"></label>
+          <div class="photo-preview-actions">
+            <button class="button button-outline photo-preview-undo" type="button">Убрать точку</button>
+            <button class="button button-outline photo-preview-clear" type="button">Сбросить контур</button>
+            <button class="button button-outline photo-preview-original" type="button" aria-pressed="false">Показать оригинал</button>
+          </div>
+          <button class="button picker-primary photo-preview-apply" type="button" disabled>Настроить оклейку с этим цветом</button>
+        </div>
+      </section>
+      <div class="picker-visual-photo"></div>
+      <div class="picker-actions">
+        <a class="button button-outline" href="#goal" data-step="goal">К выбору задачи</a>
+        <a class="button picker-primary picker-photo-continue" href="#services" data-step="services">Продолжить без фото <span aria-hidden="true">→</span></a>
+      </div>
     </section>
 
     <section class="picker-stage" data-stage="services" aria-labelledby="picker-services-title" hidden>
@@ -138,6 +176,7 @@
         <div class="picker-editor-slot" hidden></div>
       </div>
       <p class="picker-editor-status sr-only" role="status"></p>
+      <div class="picker-services-notice"></div>
       <div class="picker-actions"><a class="button button-outline" href="#vehicle" data-step="vehicle">К автомобилю</a></div>
     </section>
 
@@ -155,12 +194,14 @@
         </div>
         <a class="button button-outline picker-edit-car" href="#vehicle" data-step="vehicle">Указать автомобиль</a>
       </div>
-      <p class="picker-review-photo" hidden>При отправке письма добавьте фото автомобиля как вложение.</p>
+      <p class="picker-review-photo" hidden>Фото открыто в этой вкладке. При отправке письма прикрепите его файлом. <a class="text-link" href="#photo" data-step="photo">Открыть примерку</a></p>
       <p class="picker-empty">Добавьте услугу, чтобы подготовить запрос на расчёт.</p>
       <ul class="picker-review-list"></ul>
-      <div class="picker-notice">
-        <p class="picker-status" role="status"></p>
-        <button class="picker-undo" type="button" hidden>Вернуть услугу</button>
+      <div class="picker-review-notice">
+        <div class="picker-notice">
+          <p class="picker-status" role="status"></p>
+          <button class="picker-undo" type="button" hidden>Вернуть услугу</button>
+        </div>
       </div>
       <div class="picker-actions"><a class="button button-outline" href="#services" data-step="services">Добавить услугу <span aria-hidden="true">→</span></a></div>
     </section>
@@ -244,6 +285,16 @@
       </div>
     </section>
   </main>
+  <aside class="gg-photo-banner" aria-labelledby="photo-banner-title">
+    <div>
+      <h2 class="section-title" id="photo-banner-title">Примерьте изменения на своём авто</h2>
+      <p>Добавьте фото, чтобы посмотреть, как изменится цвет кузова, стёкол или отделки.</p>
+    </div>
+    <div class="gg-photo-banner-actions">
+      <a class="button button-dark" href="/glossgurus/podbor/?from=site#photo" id="photo-banner-picker" data-picker-origin>Добавить фото <span aria-hidden="true">→</span></a>
+      <a class="button button-outline" href="/glossgurus/podbor/?from=site" id="photo-banner-services" data-picker-origin>Подобрать услуги без фото</a>
+    </div>
+  </aside>
   <footer id="contacts" class="gg-closing" aria-label="Контакты и ссылки GlossGurus">
     <nav class="gg-reviews" aria-label="Отзывы клиентов">
       <a href="https://www.avito.ru/brands/i60992910" target="_blank" rel="noopener noreferrer">
