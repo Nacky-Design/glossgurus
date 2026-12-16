@@ -1,4 +1,4 @@
-import catalogue from '../content/services-candidate.json';
+import catalogue from '../content/services-candidate.json' with { type: 'json' };
 
 export const services = new Map(catalogue.services.map(service => [service.id, service]));
 export const imageFiles = Object.fromEntries(

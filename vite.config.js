@@ -27,6 +27,7 @@ export default defineConfig({
       input: {
         home,
         kit: resolve(root, 'ui-kit/index.html'),
+        picker: resolve(root, 'podbor/index.html'),
         ...Object.fromEntries(servicePages),
       },
     },

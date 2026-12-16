@@ -1,3 +1,6 @@
+import { readOrder } from './order-store.js';
+import { fromPicker, pickerPath, returnToPicker } from './selection-entry.js';
+
 export function initQuote(services, imageFiles, { beforeOpen, defaultService = '' } = {}) {
   const dialog = document.querySelector('#quote');
   const form = dialog.querySelector('.quote-form');
@@ -10,10 +13,26 @@ export function initQuote(services, imageFiles, { beforeOpen, defaultService = '
   const contactTitle = form.querySelector('.quote-contact-title');
   const email = form.querySelector('.quote-email');
   const hint = form.querySelector('.quote-hint');
+  const car = form.elements.car;
+  const orderLink = form.querySelector('.quote-order-link');
   let activeDetail;
   let activeSelection;
+  let activeOrder;
 
   for (const [id, entry] of services) service.add(new Option(entry.title, id));
+
+  const breadcrumbs = document.querySelector('.crumbs');
+  if (fromPicker && breadcrumbs) {
+    const back = document.createElement('a');
+    back.href = pickerPath + '#review';
+    back.textContent = 'Вернуться к подбору';
+    back.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      returnToPicker();
+    });
+    breadcrumbs.prepend(back);
+  }
 
   function resetDraft() {
     email.hidden = true;
@@ -51,23 +70,29 @@ export function initQuote(services, imageFiles, { beforeOpen, defaultService = '
     return label;
   }
 
-  function openQuote({ serviceId = defaultService, detail, selection } = {}) {
+  function openQuote({ serviceId = defaultService, detail, selection, order } = {}) {
     if (dialog.open || typeof dialog.showModal !== 'function') return;
     beforeOpen?.();
 
     activeDetail = detail;
     activeSelection = selection ? { serviceId, lines: [...selection.lines] } : null;
+    if (order) car.value = order.vehicle;
+    else if (activeOrder) car.value = '';
+    car.readOnly = Boolean(order);
+    car.required = !order;
+    activeOrder = order ? { ...order, lines: [...order.lines] } : null;
     const hasDetail = Boolean(detail);
     dialog.toggleAttribute('data-direction-form', hasDetail);
     title.textContent = detail?.title ?? 'Запросить расчёт';
-    description.hidden = !hasDetail && !activeSelection;
-    description.textContent = detail?.description ?? selection?.summary ?? '';
+    description.hidden = !hasDetail && !activeSelection && !activeOrder;
+    description.textContent = detail?.description ?? selection?.summary ?? (order ? 'Мастер оценит выбранные работы и согласует стоимость.' : '');
     contactTitle.hidden = !hasDetail;
     options.hidden = !hasDetail;
     optionList.replaceChildren(...(detail?.options ?? []).map(renderOption));
-    service.disabled = hasDetail || Boolean(activeSelection);
+    service.disabled = hasDetail || Boolean(activeSelection) || Boolean(activeOrder);
     serviceField.hidden = service.disabled;
     service.value = serviceId;
+    orderLink.hidden = Boolean(activeOrder) || !readOrder().draft.items.length;
     resetDraft();
 
     dialog.showModal();
@@ -84,10 +109,23 @@ export function initQuote(services, imageFiles, { beforeOpen, defaultService = '
   });
 
   document.addEventListener('click', (event) => {
+    const picker = event.target.closest('[data-picker-origin]');
+    if (picker && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+      history.replaceState({ ...history.state, pickerOrigin: picker.id }, '');
+    }
     const trigger = event.target.closest('[data-quote]');
     if (!trigger || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || typeof dialog.showModal !== 'function') return;
     event.preventDefault();
     openQuote({ serviceId: trigger.dataset.service });
+  });
+
+  window.addEventListener('pageshow', () => {
+    if (!history.state?.pickerOrigin) return;
+    const { pickerOrigin, ...rest } = history.state;
+    history.replaceState(rest, '');
+    const trigger = document.getElementById(pickerOrigin);
+    const fallback = document.querySelector('.menu-button');
+    (trigger?.getClientRects().length ? trigger : fallback)?.focus({ preventScroll: true });
   });
 
   function restoreQuote() {
@@ -108,7 +146,7 @@ export function initQuote(services, imageFiles, { beforeOpen, defaultService = '
     const fields = new FormData(form);
     const selection = new Set(fields.getAll('work'));
     const selectedTitles = activeDetail?.options.filter(option => selection.has(option.id)).map(option => option.title) ?? [];
-    const scope = activeDetail
+    const scope = activeOrder ? ['Работы для расчёта', ...activeOrder.lines] : activeDetail
       ? [
           'Направление — ' + activeDetail.title,
           ...(selectedTitles.length ? ['Выбранные работы', ...selectedTitles.map(name => '— ' + name)] : ['Нужна консультация по составу работ.']),

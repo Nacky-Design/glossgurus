@@ -1,0 +1,32 @@
+import { existingSelection, setOrderItems } from './order-store.js';
+
+export const pickerPath = import.meta.env.BASE_URL + 'podbor/';
+export const fromPicker = new URLSearchParams(location.search).get('from') === 'podbor';
+
+export function actionLabel(label) {
+  return fromPicker ? 'Сохранить в расчёте' : label;
+}
+
+export function savedSelection(serviceId) {
+  return existingSelection(serviceId);
+}
+
+export function returnToPicker() {
+  const origin = document.referrer && new URL(document.referrer);
+  if (origin?.origin === location.origin && origin.pathname === pickerPath && history.length > 1) history.back();
+  else location.assign(pickerPath + '#review');
+}
+
+export function finishSelection(openQuote, quote, changes, persisted = true) {
+  const saved = changes ? setOrderItems(changes) : persisted;
+  if (fromPicker && saved) {
+    returnToPicker();
+    return;
+  }
+  openQuote(quote);
+}
+
+export function confirmService(openQuote, quote, config, parts) {
+  const lines = quote.selection?.lines ?? ['Нужна консультация'];
+  finishSelection(openQuote, quote, { [quote.serviceId]: { config, lines, parts } });
+}

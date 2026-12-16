@@ -6,6 +6,7 @@ import '../styles/dechrome.css';
 import { services, imageFiles } from './services.js';
 import { initNavigation } from './navigation.js';
 import { initQuote } from './quote.js';
+import { actionLabel, finishSelection, fromPicker } from './selection-entry.js';
 import { describeDechrome, normalizeDechrome, readDechrome, writeDechrome } from './dechrome-selection.js';
 
 const serviceId = document.body.dataset.service;
@@ -59,7 +60,7 @@ function updateControls() {
   returnLink.hidden = !fromVinyl || !hasSelection;
   request.firstElementChild.textContent = fromVinyl
     ? (hasSelection ? 'Сохранить и вернуться' : 'Вернуться к винилу')
-    : (hasSelection ? 'Запросить расчёт' : 'Запросить консультацию');
+    : actionLabel(hasSelection ? 'Запросить расчёт' : 'Запросить консультацию');
 }
 
 function showError(message) {
@@ -109,8 +110,10 @@ form.addEventListener('submit', event => {
     return;
   }
   const hasSelection = Boolean(draft.mode || draft.finish);
-  if (hasSelection) {
-    if (writeDechrome(selection)) {
+  let saved = true;
+  if (hasSelection || fromPicker) {
+    saved = writeDechrome(selection);
+    if (saved) {
       committed = selection;
       updateControls();
       savePreview();
@@ -124,7 +127,7 @@ form.addEventListener('submit', event => {
     return;
   }
   const description = describeDechrome(selection);
-  openQuote({ serviceId, selection: hasSelection ? { summary: description + '.', lines: ['Отделка — ' + description] } : undefined });
+  finishSelection(openQuote, { serviceId, selection: hasSelection ? { summary: description + '.', lines: ['Отделка — ' + description] } : undefined }, undefined, saved);
 });
 
 remove.addEventListener('click', () => {

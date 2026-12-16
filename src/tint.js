@@ -6,6 +6,7 @@ import '../styles/tint.css';
 import { services, imageFiles } from './services.js';
 import { initNavigation } from './navigation.js';
 import { initQuote } from './quote.js';
+import { actionLabel, confirmService, savedSelection } from './selection-entry.js';
 
 const serviceId = document.body.dataset.service;
 const openQuote = initQuote(services, imageFiles, { defaultService: serviceId });
@@ -29,7 +30,8 @@ const zones = { front: 'Передние боковые стёкла', rear: 'З
 const shadeByValue = new Map(shades.map(shade => [shade.value, shade]));
 const params = new URLSearchParams(location.search);
 const saved = history.state?.tintPreview;
-const initialShade = zone => shadeByValue.get(saved?.[zone] ?? params.get(zone))?.value ?? 'clear';
+const committed = savedSelection(serviceId);
+const initialShade = zone => shadeByValue.get(saved?.[zone] ?? params.get(zone) ?? committed?.[zone])?.value ?? 'clear';
 const initialSplit = saved?.split ?? params.get('split');
 const position = initialSplit === null || initialSplit === '' ? NaN : Number(initialSplit);
 const state = {
@@ -91,7 +93,7 @@ function renderPreview() {
   result.textContent = inside
     ? `Переднее стекло · ${front.label.toLowerCase()}`
     : `Спереди ${front.label.toLowerCase()} · сзади ${rear.label.toLowerCase()}`;
-  quote.firstElementChild.textContent = chosenZones().length ? 'Рассчитать этот вариант' : 'Запросить консультацию';
+  quote.firstElementChild.textContent = actionLabel(chosenZones().length ? 'Рассчитать этот вариант' : 'Запросить консультацию');
   message.textContent = '';
   urlField.hidden = true;
   updateDivider();
@@ -150,10 +152,11 @@ range.addEventListener('change', savePreview);
 
 quote.addEventListener('click', () => {
   const lines = chosenZones().map(([zone, label]) => `${label} — ${shadeByValue.get(state[zone]).label}`);
-  openQuote({
+  const parts = chosenZones().map(([zone]) => zone === 'front' ? 'front-side-glass' : 'rear-glass');
+  confirmService(openQuote, {
     serviceId,
     selection: lines.length ? { summary: lines.join('. ') + '.', lines } : undefined,
-  });
+  }, { front: state.front, rear: state.rear }, parts.length ? parts : undefined);
 });
 share.addEventListener('click', async () => {
   const link = new URL(location.pathname, location.origin);

@@ -7,6 +7,7 @@ import '../styles/glass-protection.css';
 import { services, imageFiles } from './services.js';
 import { initNavigation } from './navigation.js';
 import { initQuote } from './quote.js';
+import { actionLabel, finishSelection, fromPicker } from './selection-entry.js';
 import { describeGlassZones, protectionPackage, protectionQuote, readProtection, saveProtection } from './protection-selection.js';
 
 const serviceId = document.body.dataset.service;
@@ -42,7 +43,7 @@ function render() {
   packageName.textContent = coverage ? `В расчёте PPF «${coverage.title}»` : '';
   const { note } = describeGlassZones(['headlights'], coverage);
   headlightsNote.textContent = note || 'Защита наружной поверхности оптики';
-  request.firstElementChild.textContent = checkedZones().length || coverage ? 'Рассчитать выбранное' : 'Запросить консультацию';
+  request.firstElementChild.textContent = actionLabel(checkedZones().length || coverage ? 'Рассчитать выбранное' : 'Запросить консультацию');
 }
 
 const preview = history.state?.glassPreview;
@@ -65,18 +66,19 @@ form.addEventListener('change', () => {
 
 form.addEventListener('submit', event => {
   event.preventDefault();
-  const draft = { ...readProtection(), zones: checkedZones() };
-  if (saveProtection(draft)) {
+  const draft = { ...readProtection(), zones: checkedZones(), consultation: fromPicker };
+  const saved = saveProtection(draft, serviceId);
+  if (saved) {
     committed = draft;
     render();
     savePreview();
   }
-  openQuote(protectionQuote(draft));
+  finishSelection(openQuote, protectionQuote(draft), undefined, saved);
 });
 
 form.querySelector('.glass-remove').addEventListener('click', () => {
   const draft = { ...readProtection(), packageId: '' };
-  if (!saveProtection(draft)) {
+  if (!saveProtection(draft, 'body-wrap')) {
     error.textContent = 'Не получилось убрать пакет из расчёта.';
     error.hidden = false;
     return;

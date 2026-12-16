@@ -1,4 +1,6 @@
-const storageKey = 'glossgurus.maintenance.v1';
+import { readOrder, setOrderItems } from './order-store.js';
+
+const legacyKey = 'glossgurus.maintenance.v1';
 const washLabels = { complex: 'комплексная мойка', detailing: 'детейлинг-мойка', consultation: 'подбор мойки' };
 const careLabels = {
   'rain-treatment': 'антидождь',
@@ -17,22 +19,37 @@ function normalizeMaintenance(draft) {
 }
 
 export function readMaintenance() {
+  const choices = readOrder().draft.items;
+  const wash = choices.find(item => item.serviceId === 'wash');
+  const care = choices.find(item => item.serviceId === 'care');
+  const current = { ...wash?.options.config, ...care?.options.config };
   try {
-    return normalizeMaintenance(JSON.parse(sessionStorage.getItem(storageKey)));
+    const legacy = sessionStorage.getItem(legacyKey);
+    if (legacy) {
+      const merged = normalizeMaintenance({ ...JSON.parse(legacy), ...current });
+      if (saveMaintenance(merged)) sessionStorage.removeItem(legacyKey);
+      return merged;
+    }
   } catch {
-    return normalizeMaintenance(null);
+    // Unavailable legacy storage does not change the current draft.
   }
+  return normalizeMaintenance(current);
 }
 
-export function saveMaintenance(draft) {
+export function saveMaintenance(draft, serviceId) {
   const { washType, procedures } = normalizeMaintenance(draft);
-  try {
-    if (washType || procedures.length) sessionStorage.setItem(storageKey, JSON.stringify({ washType, procedures }));
-    else sessionStorage.removeItem(storageKey);
-    return true;
-  } catch {
-    return false;
-  }
+  const changes = {
+    wash: washType ? {
+      config: { washType },
+      lines: maintenanceQuote('wash', { washType }).selection.lines,
+    } : null,
+    care: procedures.length || draft.careConsultation ? {
+      config: { procedures },
+      lines: procedures.length ? maintenanceQuote('care', { procedures }).selection.lines : ['Нужна консультация'],
+      parts: procedures.length ? procedures : undefined,
+    } : null,
+  };
+  return setOrderItems(serviceId ? { [serviceId]: changes[serviceId] } : changes);
 }
 
 export function describeMaintenance({ washType, procedures }) {

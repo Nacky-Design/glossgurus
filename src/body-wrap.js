@@ -6,6 +6,7 @@ import '../styles/coverage.css';
 import { services, imageFiles } from './services.js';
 import { initNavigation } from './navigation.js';
 import { initQuote } from './quote.js';
+import { actionLabel, finishSelection, fromPicker } from './selection-entry.js';
 import { coverageVariants as variants, describeGlassZones, protectionPackage, protectionQuote, readProtection, saveProtection } from './protection-selection.js';
 
 const serviceId = document.body.dataset.service;
@@ -64,8 +65,8 @@ for (const variant of variants) {
 showPreview(protectionPackage(history.state?.coveragePreview ?? readProtection().packageId) ?? protectionPackage('risk-areas'));
 window.addEventListener('pageshow', updateGlassSelection);
 request.hidden = false;
+if (fromPicker) request.textContent = actionLabel('Рассчитать этот пакет');
 request.addEventListener('click', () => {
   const draft = { ...readProtection(), packageId: preview.id };
-  saveProtection(draft);
-  openQuote(protectionQuote(draft));
+  finishSelection(openQuote, protectionQuote(draft), undefined, saveProtection(draft, serviceId));
 });

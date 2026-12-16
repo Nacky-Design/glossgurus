@@ -6,6 +6,7 @@ import '../styles/service-selection.css';
 import { services, imageFiles } from './services.js';
 import { initNavigation } from './navigation.js';
 import { initQuote } from './quote.js';
+import { actionLabel, finishSelection, fromPicker } from './selection-entry.js';
 import { describeMaintenance, maintenanceQuote, readMaintenance, saveMaintenance } from './maintenance-selection.js';
 
 const serviceId = document.body.dataset.service;
@@ -50,11 +51,11 @@ function render() {
   remove.hidden = !wash;
   relatedLink.textContent = hasNewCareChoice(procedures) ? 'Добавить мойку к выбранному уходу' : (wash ? 'Изменить мойку' : 'Подобрать мойку');
   const calculate = wash ? 'Рассчитать мойку и уход' : 'Запросить расчёт';
-  request.firstElementChild.textContent = procedures.length ? calculate : 'Запросить консультацию';
+  request.firstElementChild.textContent = actionLabel(procedures.length ? calculate : 'Запросить консультацию');
 }
 
-function commit(draft) {
-  if (!saveMaintenance(draft)) return false;
+function commit(draft, target = serviceId) {
+  if (!saveMaintenance(draft, target)) return false;
   committed = draft;
   render();
   savePreview();
@@ -83,9 +84,8 @@ form.addEventListener('change', () => {
 
 form.addEventListener('submit', event => {
   event.preventDefault();
-  const draft = { ...readMaintenance(), procedures: checkedProcedures() };
-  commit(draft);
-  openQuote(maintenanceQuote(serviceId, draft));
+  const draft = { ...readMaintenance(), procedures: checkedProcedures(), careConsultation: fromPicker };
+  finishSelection(openQuote, maintenanceQuote(serviceId, draft), undefined, commit(draft));
 });
 
 relatedLink.addEventListener('click', event => {
@@ -98,7 +98,7 @@ relatedLink.addEventListener('click', event => {
 
 remove.addEventListener('click', () => {
   const draft = { ...readMaintenance(), washType: '' };
-  if (!commit(draft)) {
+  if (!commit(draft, 'wash')) {
     status.textContent = 'Не получилось обновить расчёт.';
     return;
   }

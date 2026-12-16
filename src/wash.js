@@ -6,6 +6,7 @@ import '../styles/service-selection.css';
 import { services, imageFiles } from './services.js';
 import { initNavigation } from './navigation.js';
 import { initQuote } from './quote.js';
+import { actionLabel, finishSelection, fromPicker } from './selection-entry.js';
 import { describeMaintenance, maintenanceQuote, readMaintenance, saveMaintenance } from './maintenance-selection.js';
 
 const serviceId = document.body.dataset.service;
@@ -47,11 +48,11 @@ function render() {
   remove.hidden = !care;
   relatedLink.textContent = hasNewWashChoice() ? 'Добавить уход к выбранной мойке' : (care ? 'Изменить уход' : 'Подобрать детейлинг-уход');
   const calculate = care ? 'Рассчитать мойку и уход' : 'Запросить расчёт';
-  request.firstElementChild.textContent = washType.value && washType.value !== 'consultation' ? calculate : 'Запросить консультацию';
+  request.firstElementChild.textContent = actionLabel(washType.value && washType.value !== 'consultation' ? calculate : 'Запросить консультацию');
 }
 
-function commit(draft) {
-  if (!saveMaintenance(draft)) return false;
+function commit(draft, target = serviceId) {
+  if (!saveMaintenance(draft, target)) return false;
   committed = draft;
   render();
   savePreview();
@@ -85,9 +86,8 @@ form.addEventListener('change', () => {
 
 form.addEventListener('submit', event => {
   event.preventDefault();
-  const draft = { ...readMaintenance(), washType: washType.value };
-  commit(draft);
-  openQuote(maintenanceQuote(serviceId, draft));
+  const draft = { ...readMaintenance(), washType: washType.value || (fromPicker ? 'consultation' : '') };
+  finishSelection(openQuote, maintenanceQuote(serviceId, draft), undefined, commit(draft));
 });
 
 relatedLink.addEventListener('click', event => {
@@ -99,7 +99,7 @@ relatedLink.addEventListener('click', event => {
 
 remove.addEventListener('click', () => {
   const draft = { ...readMaintenance(), procedures: [] };
-  if (!commit(draft)) {
+  if (!commit(draft, 'care')) {
     status.textContent = 'Не получилось обновить расчёт.';
     return;
   }

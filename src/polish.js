@@ -7,6 +7,7 @@ import '../styles/polish.css';
 import { services, imageFiles } from './services.js';
 import { initNavigation } from './navigation.js';
 import { initQuote } from './quote.js';
+import { actionLabel, confirmService, savedSelection } from './selection-entry.js';
 
 const serviceId = document.body.dataset.service;
 const openQuote = initQuote(services, imageFiles, { defaultService: serviceId });
@@ -16,7 +17,7 @@ initNavigation();
 const form = document.querySelector('#polish-config');
 const { goal, ceramic } = form.elements;
 const requestLabel = form.querySelector('.service-selection-request span');
-const preview = history.state?.polishPreview;
+const preview = history.state?.polishPreview ?? savedSelection(serviceId);
 
 if (preview) {
   goal.value = preview.goal;
@@ -24,7 +25,7 @@ if (preview) {
 }
 
 function updateRequest() {
-  requestLabel.textContent = goal.value && goal.value !== 'consultation' ? 'Запросить расчёт' : 'Запросить консультацию';
+  requestLabel.textContent = actionLabel(goal.value && goal.value !== 'consultation' ? 'Запросить расчёт' : 'Запросить консультацию');
 }
 
 form.addEventListener('change', () => {
@@ -44,7 +45,8 @@ form.addEventListener('submit', event => {
     lines.push('Цель — ' + label.toLowerCase());
   }
   if (ceramic.checked) lines.push('Дополнительно — обсудить керамическое покрытие');
-  openQuote({ serviceId, selection: lines.length ? { summary: lines.join('. ') + '.', lines } : undefined });
+  const config = { goal: goal.value, ceramic: ceramic.checked };
+  confirmService(openQuote, { serviceId, selection: lines.length ? { summary: lines.join('. ') + '.', lines } : undefined }, config);
 });
 
 updateRequest();

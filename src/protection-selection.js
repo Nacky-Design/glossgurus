@@ -1,8 +1,9 @@
 import coverageVariants from '../content/landings/body-wrap.json';
+import { readOrder, setOrderItems } from './order-store.js';
 
 export { coverageVariants };
 
-const storageKey = 'glossgurus.protection.v1';
+const legacyKey = 'glossgurus.protection.v1';
 const zoneLabels = {
   windshield: 'лобовое стекло',
   panorama: 'панорамная крыша',
@@ -21,22 +22,40 @@ function normalizeProtection(draft) {
 }
 
 export function readProtection() {
+  const choices = readOrder().draft.items;
+  const body = choices.find(item => item.serviceId === 'body-wrap');
+  const glass = choices.find(item => item.serviceId === 'glass-protection');
+  const current = { ...body?.options.config, ...glass?.options.config };
   try {
-    return normalizeProtection(JSON.parse(sessionStorage.getItem(storageKey)));
+    const legacy = sessionStorage.getItem(legacyKey);
+    if (legacy) {
+      const merged = normalizeProtection({ ...JSON.parse(legacy), ...current });
+      if (saveProtection(merged)) sessionStorage.removeItem(legacyKey);
+      return merged;
+    }
   } catch {
-    return normalizeProtection(null);
+    // Unavailable legacy storage does not change the current draft.
   }
+  return normalizeProtection(current);
 }
 
-export function saveProtection(draft) {
+export function saveProtection(draft, serviceId) {
   const normalized = normalizeProtection(draft);
-  try {
-    if (normalized.packageId || normalized.zones.length) sessionStorage.setItem(storageKey, JSON.stringify(normalized));
-    else sessionStorage.removeItem(storageKey);
-    return true;
-  } catch {
-    return false;
-  }
+  const coverage = protectionPackage(normalized.packageId);
+  const { zones } = normalized;
+  const changes = {
+    'body-wrap': coverage ? {
+      config: { packageId: coverage.id },
+      parts: coverage.headlightScope === 'excluded' ? ['hood'] : ['body-paint', 'headlights'],
+      lines: ['Пакет — ' + coverage.title],
+    } : null,
+    'glass-protection': zones.length || draft.consultation ? {
+      config: { zones },
+      parts: zones.length ? zones : undefined,
+      lines: zones.length ? ['Зоны — ' + describeGlassZones(zones).labels] : ['Нужна консультация'],
+    } : null,
+  };
+  return setOrderItems(serviceId ? { [serviceId]: changes[serviceId] } : changes);
 }
 
 export function describeGlassZones(zones, coverage) {

@@ -6,7 +6,9 @@ import '../styles/restyle.css';
 import { services, imageFiles } from './services.js';
 import { initNavigation } from './navigation.js';
 import { initQuote } from './quote.js';
-import { describeDechrome, readDechrome, writeDechrome } from './dechrome-selection.js';
+import { actionLabel, finishSelection, fromPicker, savedSelection } from './selection-entry.js';
+import { dechromeOrderSelection, describeDechrome, readDechrome } from './dechrome-selection.js';
+import { setOrderItems } from './order-store.js';
 
 const serviceId = document.body.dataset.service;
 const openQuote = initQuote(services, imageFiles, { defaultService: serviceId });
@@ -30,7 +32,7 @@ for (const swatch of form.querySelectorAll('.vinyl-palette input')) {
   swatch.parentElement.style.setProperty('--swatch', swatch.value);
 }
 
-const saved = history.state?.vinylPreview;
+const saved = history.state?.vinylPreview ?? savedSelection(serviceId);
 if (saved) {
   fields.color.value = saved.color;
   fields.custom.value = saved.custom;
@@ -66,7 +68,7 @@ function updatePreview() {
 function updateQuoteControls() {
   const hasVinylSelection = Boolean(fields.color.value || fields.finish.value || fields.coverage.value || fields.dechrome.checked);
   reset.disabled = !hasVinylSelection;
-  quoteLabel.textContent = hasVinylSelection || dechrome ? 'Рассчитать этот вариант' : 'Запросить консультацию';
+  quoteLabel.textContent = actionLabel(hasVinylSelection || dechrome ? 'Рассчитать этот вариант' : 'Запросить консультацию');
 }
 
 function savePreview() {
@@ -138,10 +140,23 @@ form.addEventListener('submit', event => {
   if (fields.coverage.value) lines.push('Объём — ' + fields.coverage.selectedOptions[0].textContent);
   if (fields.coverage.value === 'particular-parts' && parts) lines.push('Детали — ' + parts);
   const extra = dechrome ?? (fields.dechrome.checked ? { mode: 'consultation', parts: [], finish: '' } : null);
-  if (extra && !dechrome && writeDechrome(extra)) syncDechrome();
-  const quoteService = extra && !lines.length ? 'dechrome' : serviceId;
+  const addedDechrome = extra && !dechrome;
+  const quoteService = !fromPicker && extra && !lines.length ? 'dechrome' : serviceId;
+  const work = { config: {
+    color: fields.color.value,
+    custom: fields.custom.value,
+    finish: fields.finish.value,
+    coverage: fields.coverage.value,
+    parts: fields.coverage.value === 'particular-parts' ? parts : '',
+    dechrome: false,
+  }, lines: lines.length ? [...lines] : ['Нужна консультация'] };
+  const changes = {};
+  if (quoteService === serviceId) changes[serviceId] = work;
+  if (addedDechrome) changes.dechrome = dechromeOrderSelection(extra);
+  const saved = setOrderItems(changes);
+  if (saved && addedDechrome) syncDechrome();
   if (extra) lines.push((quoteService === 'dechrome' ? 'Отделка — ' : 'Антихром — ') + describeDechrome(extra));
-  openQuote({ serviceId: quoteService, selection: lines.length ? { summary: lines.join('. ') + '.', lines } : undefined });
+  finishSelection(openQuote, { serviceId: quoteService, selection: lines.length ? { summary: lines.join('. ') + '.', lines } : undefined }, undefined, saved);
 });
 
 const reference = vinyl.querySelector('.vinyl-reference');

@@ -1,4 +1,6 @@
-const storageKey = 'glossgurus.dechrome.v1';
+import { existingSelection, setOrderItems } from './order-store.js';
+
+const legacyKey = 'glossgurus.dechrome.v1';
 const modes = new Set(['selected-parts', 'all-trim-quote', 'consultation']);
 const partsById = {
   'window-trim': 'окантовка стёкол',
@@ -18,21 +20,26 @@ export function normalizeDechrome(draft) {
 }
 
 export function readDechrome() {
+  const current = existingSelection('dechrome');
+  if (current) return normalizeDechrome(current);
   try {
-    return normalizeDechrome(JSON.parse(sessionStorage.getItem(storageKey)));
+    const legacy = normalizeDechrome(JSON.parse(sessionStorage.getItem(legacyKey)));
+    if (legacy && writeDechrome(legacy)) sessionStorage.removeItem(legacyKey);
+    return legacy;
   } catch {
     return null;
   }
 }
 
 export function writeDechrome(selection) {
-  try {
-    if (selection) sessionStorage.setItem(storageKey, JSON.stringify(selection));
-    else sessionStorage.removeItem(storageKey);
-    return true;
-  } catch {
-    return false;
-  }
+  return setOrderItems({ dechrome: selection ? dechromeOrderSelection(selection) : null });
+}
+
+export function dechromeOrderSelection(selection) {
+  return {
+    config: selection,
+    lines: ['Отделка — ' + describeDechrome(selection)],
+  };
 }
 
 export function describeDechrome({ mode, parts, finish }) {
