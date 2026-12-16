@@ -137,7 +137,7 @@ export function initPickerDialog(openQuote, beforeOpen) {
   });
 
   document.addEventListener('keydown', event => {
-    if (!dialog?.open || event.key !== 'Escape' || event.defaultPrevented || document.querySelector('#quote[open]')) return;
+    if (!dialog?.open || event.key !== 'Escape' || event.defaultPrevented || document.querySelector('#quote[open], .picker-editor[open]')) return;
     event.preventDefault();
     closePicker();
   });

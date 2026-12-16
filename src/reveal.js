@@ -29,15 +29,6 @@ export function initReveals() {
     }
   }
 
-  if (intro.hidden || intro.hasAttribute('data-opening')) {
-    observeTargets();
-    return;
-  }
-
-  const introObserver = new MutationObserver(() => {
-    if (!intro.hidden && !intro.hasAttribute('data-opening')) return;
-    introObserver.disconnect();
-    observeTargets();
-  });
-  introObserver.observe(intro, { attributeFilter: ['hidden', 'data-opening'] });
+  if (intro.hidden) observeTargets();
+  else intro.addEventListener('introcomplete', observeTargets, { once: true });
 }

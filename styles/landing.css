@@ -38,3 +38,19 @@
   }
   .landing-intro h1 { --section-title-size: clamp(25px, 7.6vw, 46px); }
 }
+
+/* CarKviz provides its own heading, navigation and confirmation context. */
+.embedded-service > :not(main),
+.embedded-service main > :not(section:first-of-type),
+.embedded-service main section a[href*="/uslugi/"] { display: none !important; }
+.embedded-service.service-page main {
+  padding: clamp(14px, 2vw, 28px) 0 calc(24px + env(safe-area-inset-bottom));
+}
+.embedded-service main > section:first-of-type { margin-block: 0; }
+.embedded-service main button.button { white-space: normal; height: auto; }
+/* Removal lives in the review list. Keep form controls clear of the action row. */
+.embedded-service :is(.dechrome-remove, .glass-remove, .maintenance-remove) { display: none; }
+.embedded-service .vinyl-actions { position: static; margin-top: 14px; }
+@media (max-width: 390px) {
+  .embedded-service .vinyl-actions { grid-template-columns: 1fr; gap: 8px; }
+}

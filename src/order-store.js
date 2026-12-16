@@ -3,7 +3,11 @@ import { OrderDraft } from './domain/order-draft.js';
 const storageKey = 'glossgurus.order-draft.v3';
 let unsavedDraft;
 
+// A picker session owns a private draft until explicit confirmation.
+export const editorSession = globalThis.frameElement?.pickerSession;
+
 export function readOrder() {
+  if (editorSession) return OrderDraft.restore(structuredClone(editorSession.draft));
   if (unsavedDraft) return OrderDraft.restore(unsavedDraft);
   try {
     const snapshot = sessionStorage.getItem(storageKey);
@@ -16,6 +20,10 @@ export function readOrder() {
 }
 
 export function writeOrder(order) {
+  if (editorSession) {
+    editorSession.draft = order.draft;
+    return true;
+  }
   try {
     sessionStorage.setItem(storageKey, JSON.stringify(order.draft));
     unsavedDraft = undefined;

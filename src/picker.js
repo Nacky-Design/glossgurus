@@ -1,5 +1,6 @@
 import '../styles/podbor.css';
-import { services, imageFiles, servicePageHref } from './services.js';
+import { openEditor } from './picker-editor.js';
+import { services, imageFiles } from './services.js';
 import { readOrder, writeOrder } from './order-store.js';
 import { describeGlassZones, protectionPackage, readProtection } from './protection-selection.js';
 import { describeMaintenance, readMaintenance } from './maintenance-selection.js';
@@ -95,11 +96,12 @@ export function initPicker(shell, {
   }
 
   function serviceEditor(serviceId, label, prefix) {
-    const link = text('a', label, 'button button-outline');
-    link.href = servicePageHref(services.get(serviceId)) + '?from=podbor';
-    link.id = prefix + serviceId;
-    link.dataset.editor = '';
-    return link;
+    const button = text('button', label, 'button button-outline');
+    button.type = 'button';
+    button.id = prefix + serviceId;
+    button.dataset.editor = serviceId;
+    button.setAttribute('aria-haspopup', 'dialog');
+    return button;
   }
 
   function fillServiceList() {
@@ -219,8 +221,15 @@ export function initPicker(shell, {
     } else if (target.dataset.goal) {
       selectGoal(target.dataset.goal);
       go('vehicle', target);
-    } else if (target.hasAttribute('data-editor')) {
-      rememberFocus(target);
+    } else if (target.dataset.editor) {
+      const service = services.get(target.dataset.editor);
+      openEditor(service, persisted => {
+        removed = undefined;
+        undo.hidden = true;
+        render();
+        status.textContent = persisted ? service.title + ' — выбор сохранён.' : 'Выбор доступен до перезагрузки страницы.';
+        find('#' + CSS.escape(target.id))?.focus({ preventScroll: true });
+      });
     } else if (target.dataset.remove) {
       order = readOrder();
       const item = order.draft.items.find(item => item.itemId === target.dataset.remove);
