@@ -46,13 +46,12 @@
   border-radius: var(--gg-radius-md);
   cursor: pointer;
 }
-.service-selection-options label:has(:checked) { border-color: var(--action-red); }
-.service-selection-options label:hover { border-color: var(--action-red); background: var(--action-red); color: var(--paper); }
+.service-selection-options label:has(:checked) { border-color: var(--action-red); background: #fff7f5; }
+.service-selection-options label:hover { border-color: var(--action-red); }
 .service-selection-options label:has(:focus-visible) { outline: 2px solid var(--gg-focus); outline-offset: 3px; }
 .service-selection-options input { width: 18px; height: 18px; margin: 0; accent-color: var(--action-red); cursor: pointer; }
 .service-selection-options strong { display: block; font-size: clamp(16px, 1.2vw, 23px); font-weight: 650; line-height: 1.25; }
 .service-selection-options small { display: block; margin-top: 2px; color: var(--gg-muted); font-size: var(--gg-fs-small); }
-.service-selection-options label:hover small { color: var(--paper); }
 .service-selection-note { margin-block: 12px; color: var(--gg-muted); font-size: var(--gg-fs-small); }
 .service-selection-request {
   width: 100%;

@@ -153,6 +153,7 @@ form.addEventListener('submit', event => {
 
 const reference = vinyl.querySelector('.vinyl-reference');
 const photoInput = reference.querySelector('input');
+const photoLabel = reference.querySelector('.vinyl-photo-label');
 const photo = reference.querySelector('.vinyl-photo');
 const photoMessage = reference.querySelector('.vinyl-photo-message');
 const removePhoto = reference.querySelector('.vinyl-remove-photo');
@@ -164,6 +165,7 @@ if (editorSession?.photoUrl) {
   photo.src = editorSession.photoUrl;
   photo.hidden = false;
   reference.open = true;
+  photoLabel.textContent = 'Выбрать другое фото';
   photoMessage.textContent = 'Фото из шага «Автомобиль».';
 }
 
@@ -187,6 +189,7 @@ photoInput.addEventListener('change', async () => {
     photo.src = url;
     photo.hidden = false;
     removePhoto.hidden = false;
+    photoLabel.textContent = 'Заменить фото';
     photoMessage.textContent = 'Фото открыто для сравнения.';
   } catch {
     if (attempt === photoAttempt) photoMessage.textContent = 'Фото не открылось. Попробуйте другой файл.';
@@ -201,6 +204,7 @@ removePhoto.addEventListener('click', () => {
   photoUrl = undefined;
   photo.removeAttribute('src');
   photo.hidden = true;
+  photoLabel.textContent = 'Добавить фото';
   photoMessage.textContent = 'Фото убрано.';
   removePhoto.hidden = true;
   photoInput.focus();

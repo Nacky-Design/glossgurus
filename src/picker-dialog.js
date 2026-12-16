@@ -114,7 +114,7 @@ export function initPickerDialog(openQuote, beforeOpen) {
       if (!dialog.open) {
         beforeOpen?.();
         dialog.showModal();
-        dialog.scrollTop = 0;
+        controller.resetScroll();
       }
       controller.restore();
       return;

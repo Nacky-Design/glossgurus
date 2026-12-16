@@ -64,6 +64,10 @@ export function initNavigation(openService) {
 
   function onScroll() {
     const y = scrollPosition();
+    if (document.querySelector('dialog[open]')) {
+      pivot = y;
+      return;
+    }
     if (!desktopNavigation.matches || y <= 6 || !servicesPanel.hidden) {
       showHeader();
     } else if (header.hasAttribute('data-scroll-hidden')) {

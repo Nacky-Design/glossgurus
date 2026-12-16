@@ -39,7 +39,7 @@
 }
 
 /* CarKviz provides its own heading, navigation and confirmation context. */
-html:has(.embedded-service) { overflow: hidden; }
+html:has(.embedded-service) { overflow: hidden; scrollbar-gutter: auto; }
 .embedded-service main section a[href*="/uslugi/"] { display: none !important; }
 .embedded-service.service-page main {
   --page-edge: clamp(12px, 3vw, 26px);

@@ -99,7 +99,7 @@ export function initQuote(services, imageFiles, { beforeOpen, defaultService = '
 
     dialog.showModal();
     dialog.scrollTop = 0;
-    if (hasDetail) title.focus({ preventScroll: true });
+    title.focus({ preventScroll: true });
   }
 
   optionList.addEventListener('change', ({ target }) => {

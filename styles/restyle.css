@@ -57,8 +57,7 @@
 .vinyl-reference { font-size: var(--gg-fs-small); }
 .vinyl-reference summary { padding-block: 13px; cursor: pointer; font-weight: 650; }
 .vinyl-reference summary:hover { color: var(--action-red); }
-.vinyl-reference label, .vinyl-reference input { display: block; max-width: 100%; }
-.vinyl-reference input { margin-block: 7px; min-height: 44px; }
+.vinyl-reference .photo-upload { margin-block-end: 8px; }
 .vinyl-reference p { color: var(--gg-muted); }
 .vinyl-photo { display: block; margin-block: 12px; width: 100%; max-height: 320px; object-fit: contain; object-position: left; }
 .vinyl-remove-photo { margin-block-end: 10px; }

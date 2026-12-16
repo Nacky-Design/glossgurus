@@ -21,6 +21,8 @@ export function initPicker(shell, {
   setView = view => history.replaceState(view, ''),
 }) {
   const find = selector => shell.querySelector(selector);
+  const scrollRegion = shell.closest('.picker-dialog') ? find('.picker-body') : document.scrollingElement;
+  const photoLabel = find('.picker-photo-label');
   const stepPanels = [...shell.querySelectorAll('[data-stage]')];
   const goalList = find('.picker-goals');
   const cards = find('.picker-service-list');
@@ -62,9 +64,8 @@ export function initPicker(shell, {
 
   function rememberFocus(element) {
     if (!element.id) return;
-    const dialog = shell.closest('.picker-dialog');
     restoredFocus = undefined;
-    setView({ ...getView(), pickerFocus: element.id, pickerScroll: dialog?.scrollTop });
+    setView({ ...getView(), pickerFocus: element.id, pickerScroll: scrollRegion.scrollTop });
   }
 
   function closeEditor(restoreFocus = false) {
@@ -176,7 +177,8 @@ export function initPicker(shell, {
     const items = describeOrder();
     const { brand, model, year } = order.draft.vehicle;
     const vehicle = [brand, model, year].filter(Boolean);
-    find('#picker-car').textContent = vehicle.join(' ') || 'Уточнить с мастером';
+    find('#picker-car').textContent = vehicle.join(' ') || 'Данные не указаны';
+    find('.picker-edit-car').textContent = vehicle.length ? 'Изменить данные автомобиля' : 'Указать автомобиль';
     const hasItems = items.length > 0;
     find('.picker-review-photo').hidden = !photoUrl || !hasItems;
     find('.picker-empty').hidden = hasItems;
@@ -222,8 +224,8 @@ export function initPicker(shell, {
     if (step === 'services') fillServiceList();
     fillSummary(step);
     if (focus) {
-      shell.closest('.picker-dialog')?.scrollTo(0, 0);
-      find(`[data-stage="${step}"] h2`).focus();
+      resetScroll();
+      find(`[data-stage="${step}"] h2`).focus({ preventScroll: true });
     }
   }
 
@@ -270,7 +272,7 @@ export function initPicker(shell, {
           (onServicesStep ? find('.picker-editor-status') : status).textContent = message;
           const updated = find('#' + CSS.escape(target.id));
           updated?.focus({ preventScroll: true });
-          updated?.scrollIntoView({ block: 'center' });
+          updated?.scrollIntoView({ block: 'nearest' });
         },
       });
     } else if (target.dataset.remove) {
@@ -314,6 +316,7 @@ export function initPicker(shell, {
       photoImage.src = url;
       photoImage.hidden = false;
       photoRemove.hidden = false;
+      photoLabel.textContent = 'Заменить фото';
       photoStatus.textContent = 'Фото добавлено.';
     } catch {
       if (attempt === photoAttempt) photoStatus.textContent = 'Фото не открылось. Попробуйте другой файл.';
@@ -329,6 +332,7 @@ export function initPicker(shell, {
     photoImage.removeAttribute('src');
     photoImage.hidden = true;
     photoRemove.hidden = true;
+    photoLabel.textContent = 'Добавить фото';
     photoStatus.textContent = 'Фото убрано.';
     photoInput.focus();
   });
@@ -371,6 +375,8 @@ export function initPicker(shell, {
     openQuote({ order: { vehicle, lines, hasPhoto: Boolean(photoUrl) } });
   });
 
+  function resetScroll() { scrollRegion.scrollTop = 0; }
+
   function restorePage() {
     closeEditor();
     const active = shell.contains(document.activeElement) ? document.activeElement.id : '';
@@ -378,11 +384,11 @@ export function initPicker(shell, {
     const returning = pickerFocus && pickerFocus !== restoredFocus;
     restoredFocus = pickerFocus;
     render();
-    if (returning && pickerScroll !== undefined) shell.closest('.picker-dialog')?.scrollTo(0, pickerScroll);
+    if (returning && pickerScroll !== undefined) scrollRegion.scrollTo(0, pickerScroll);
     const focusId = returning ? pickerFocus : active;
     if (focusId) shell.querySelector('#' + CSS.escape(focusId))?.focus({ preventScroll: true });
   }
 
   render();
-  return { restore: restorePage, closeEditor };
+  return { restore: restorePage, closeEditor, resetScroll };
 }

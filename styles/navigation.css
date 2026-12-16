@@ -70,6 +70,7 @@
 }
 .service-menu-grid li { display: flex; min-width: 0; }
 .service-menu-card {
+  position: relative;
   display: grid;
   align-content: start;
   flex: 1;
@@ -90,8 +91,18 @@
   padding: var(--gg-s2) var(--gg-s3);
   font: 600 clamp(14px, 1.03vw, 17px)/1.25 var(--gg-font);
   letter-spacing: -.025em;
-  overflow-wrap: anywhere;
 }
+.service-menu-label .icon-diagonal {
+  position: absolute;
+  inset: 8px 8px auto auto;
+  width: 24px;
+  min-height: 24px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+}
+.service-menu-label .icon-diagonal::before { top: 7px; right: 7px; }
+.service-menu-label .icon-diagonal::after { top: 12px; left: 6px; }
 .service-menu-card:is(:hover, :focus-visible) { background: var(--action-red); border-color: var(--action-red); color: var(--paper); }
 
 @media (min-width: 1101px) {
@@ -132,6 +143,7 @@
     align-items: center;
     gap: clamp(12px, 1.35vw, 27px);
   }
+  .services-trigger { padding-inline-end: 2px; }
   .header-actions { margin: 0; justify-self: end; }
 
   .nav-service-links {

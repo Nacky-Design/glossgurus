@@ -32,7 +32,7 @@
     },
     {
       "id": "tint",
-      "title": "Тонировка стекол",
+      "title": "Тонировка стёкол",
       "description_editorial": "Задняя полусфера, лобовое и передние боковые стёкла; стандартные и атермальные плёнки.",
       "region_hint": "glass",
       "planned_path": "/uslugi/tonirovka-stekol/",
@@ -45,7 +45,7 @@
     },
     {
       "id": "glass-protection",
-      "title": "Бронирование стекол",
+      "title": "Бронирование стёкол",
       "description_editorial": "Защита лобового стекла, панорамной крыши, фар и отдельных элементов.",
       "region_hint": "glass-front",
       "planned_path": "/uslugi/bronirovanie-stekol/",
@@ -123,7 +123,7 @@
     },
     {
       "id": "care",
-      "title": "Детейлинг-уход",
+      "title": "Детейлинг‑уход",
       "description_editorial": "Защитный уход за кожей, антидождь, устранение небольших вмятин без покраски.",
       "region_hint": "finish",
       "planned_path": "/uslugi/detejling-uhod/",
