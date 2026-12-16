@@ -6,7 +6,7 @@ const n=`<section class="vinyl" id="vinyl" aria-labelledby="vinyl-title">
             <span class="vinyl-paint" aria-hidden="true"></span>
           </div>
           <figcaption>
-            <span>Демонстрация на BMW M4</span>
+            <span>Демонстрация на BMW M4</span>
             <button class="vinyl-original" type="button" aria-pressed="false" disabled hidden>Исходный цвет</button>
           </figcaption>
         </figure>
@@ -16,7 +16,7 @@ const n=`<section class="vinyl" id="vinyl" aria-labelledby="vinyl-title">
             <input class="sr-only" type="file" id="vinyl-photo" accept="image/jpeg,image/png,image/webp" aria-describedby="vinyl-photo-help">
             <span aria-hidden="true">＋</span><span class="vinyl-photo-label">Добавить фото</span>
           </label>
-          <p id="vinyl-photo-help">JPG, PNG или WebP до 15 МБ. Фото видно только в этой вкладке.</p>
+          <p id="vinyl-photo-help">JPG, PNG или WebP до 15 МБ. Фото видно только в этой вкладке.</p>
           <p class="vinyl-photo-message" role="status"></p>
           <img class="vinyl-photo" alt="Ваш автомобиль для сравнения с демонстрацией" hidden>
           <button type="button" class="button button-outline vinyl-remove-photo" hidden>Убрать фото</button>
@@ -71,7 +71,7 @@ const n=`<section class="vinyl" id="vinyl" aria-labelledby="vinyl-title">
           </div>
         </div>
 
-        <div class="vinyl-result" aria-live="polite"><span class="vinyl-sample" aria-hidden="true"></span><p>Цвет и финиш можно сверить на образцах в студии.</p></div>
+        <div class="vinyl-result" aria-live="polite"><span class="vinyl-sample" aria-hidden="true"></span><p>Цвет и финиш можно сверить на образцах в студии.</p></div>
         <div class="vinyl-actions">
           <button type="submit" class="button vinyl-quote" aria-haspopup="dialog" aria-controls="quote"><span>Запросить консультацию</span><span aria-hidden="true">→</span></button>
           <button type="button" class="vinyl-reset" disabled>Сбросить</button>

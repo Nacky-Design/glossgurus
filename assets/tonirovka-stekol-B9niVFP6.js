@@ -5,7 +5,7 @@ const t=`<section class="tint" id="simulator" aria-labelledby="sim-title">
             <button type="button" class="button button-outline" data-view="front-car" aria-pressed="true">Спереди</button>
             <button type="button" class="button button-outline" data-view="rear-car" aria-pressed="false">Сзади</button>
             <button type="button" class="button button-outline" data-view="outside" aria-pressed="false">Сбоку</button>
-            <button type="button" class="button button-outline" data-view="inside" aria-pressed="false">Из салона</button>
+            <button type="button" class="button button-outline" data-view="inside" aria-pressed="false">Из салона</button>
           </div>
           <button class="button button-outline tint-compare" type="button" aria-pressed="false" aria-controls="comparison" disabled>Сравнить</button>
         </div>
@@ -56,10 +56,10 @@ const t=`<section class="tint" id="simulator" aria-labelledby="sim-title">
             <span class="tint-handle" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></svg>
             </span>
-            <span class="tint-before" aria-hidden="true">Без плёнки</span>
-            <span class="tint-after" aria-hidden="true">С плёнкой</span>
+            <span class="tint-before" aria-hidden="true">Без плёнки</span>
+            <span class="tint-after" aria-hidden="true">С плёнкой</span>
           </div>
-          <figcaption class="tint-caption"><span>BMW M4</span><span class="tint-result">Заводские стёкла</span></figcaption>
+          <figcaption class="tint-caption"><span>BMW M4</span><span class="tint-result">Заводские стёкла</span></figcaption>
         </figure>
         <div class="tint-light" role="group" aria-label="Освещение за окном" hidden>
           <button type="button" class="button button-outline" data-light="day" aria-pressed="true">День</button>
@@ -70,7 +70,7 @@ const t=`<section class="tint" id="simulator" aria-labelledby="sim-title">
       <div class="tint-form">
         <div class="tint-settings">
           <h2 id="sim-title">Светопропускание плёнки</h2>
-          <p>Чем меньше процент, тем темнее плёнка.</p>
+          <p>Чем меньше процент, тем темнее плёнка.</p>
           <fieldset class="tint-shades" data-windows="front">
             <legend>Передние боковые стёкла</legend>
             <div class="tint-scale"></div>
@@ -87,7 +87,7 @@ const t=`<section class="tint" id="simulator" aria-labelledby="sim-title">
         </div>
 
         <div class="tint-request">
-          <p>Схема передаёт примерный оттенок. Стоимость и итоговое светопропускание мастер уточнит для вашего автомобиля.</p>
+          <p>Схема передаёт примерный оттенок. Стоимость и итоговое светопропускание мастер уточнит для вашего автомобиля.</p>
           <div class="tint-actions">
             <button class="button tint-quote" type="button" aria-haspopup="dialog" aria-controls="quote" hidden>
               <span>Запросить консультацию</span><span aria-hidden="true">→</span>

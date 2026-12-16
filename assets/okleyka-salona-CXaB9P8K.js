@@ -1,7 +1,7 @@
 const e=`<section class="service-selection" id="interior-film-parts" aria-label="Подбор защиты деталей салона">
       <figure class="service-selection-photo">
         <img src="/assets/photos/interior-film.webp" width="640" height="603" fetchpriority="high" alt="Мастер укладывает прозрачную плёнку на глянцевый пластик центральной консоли">
-        <figcaption>Защитная плёнка на центральной консоли</figcaption>
+        <figcaption>Защитная плёнка на центральной консоли</figcaption>
       </figure>
 
       <form class="service-selection-form" id="interior-film-config" aria-labelledby="interior-film-title" hidden>
@@ -14,18 +14,18 @@ const e=`<section class="service-selection" id="interior-film-parts" aria-label=
           </label>
           <label>
             <input type="checkbox" name="part" value="console" aria-labelledby="interior-film-console" aria-describedby="interior-film-console-note">
-            <span><strong id="interior-film-console">Центральная консоль</strong><small id="interior-film-console-note">Пластик вокруг селектора и кнопок</small></span>
+            <span><strong id="interior-film-console">Центральная консоль</strong><small id="interior-film-console-note">Пластик вокруг селектора и кнопок</small></span>
           </label>
           <label>
             <input type="checkbox" name="part" value="door-trim" aria-labelledby="interior-film-door" aria-describedby="interior-film-door-note">
-            <span><strong id="interior-film-door">Вставки на дверях</strong><small id="interior-film-door-note">Пластиковый декор и накладки</small></span>
+            <span><strong id="interior-film-door">Вставки на дверях</strong><small id="interior-film-door-note">Пластиковый декор и накладки</small></span>
           </label>
         </fieldset>
         <label class="interior-film-other">
           <span>Другая деталь <small>необязательно</small></span>
           <input type="text" name="other" maxlength="120" placeholder="Например, накладка приборной панели">
         </label>
-        <p class="service-selection-note">Мастер проверит материал и форму деталей на вашей модели, затем уточнит стоимость.</p>
+        <p class="service-selection-note">Мастер проверит материал и форму деталей на вашей модели, затем уточнит стоимость.</p>
         <button class="button service-selection-request" type="submit" aria-haspopup="dialog" aria-controls="quote"><span>Запросить консультацию</span><span aria-hidden="true">→</span></button>
       </form>
     </section>`;export{e as default};

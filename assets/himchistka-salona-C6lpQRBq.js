@@ -5,7 +5,7 @@ const n=`<section class="interior-clean" id="cleaning-scope" aria-label="Под�
       </figure>
 
       <form class="interior-clean-config" aria-labelledby="cleaning-title" hidden>
-        <h2 id="cleaning-title">Что нужно очистить?</h2>
+        <h2 id="cleaning-title">Что нужно очистить?</h2>
         <fieldset class="interior-clean-modes">
           <legend class="sr-only">Объём химчистки</legend>
           <label>
@@ -25,13 +25,13 @@ const n=`<section class="interior-clean" id="cleaning-scope" aria-label="Под�
         <fieldset class="interior-clean-parts" aria-describedby="cleaning-error" disabled hidden>
           <legend>Какие зоны?</legend>
           <label><input type="checkbox" name="part" value="seats"><span>Сиденья</span></label>
-          <label><input type="checkbox" name="part" value="floor"><span>Пол и коврики</span></label>
+          <label><input type="checkbox" name="part" value="floor"><span>Пол и коврики</span></label>
           <label><input type="checkbox" name="part" value="doors"><span>Дверные карты</span></label>
           <label><input type="checkbox" name="part" value="headliner"><span>Потолок</span></label>
           <label><input type="checkbox" name="part" value="trunk"><span>Багажник</span></label>
         </fieldset>
         <p class="interior-clean-error" id="cleaning-error" role="alert" hidden></p>
-        <p class="interior-clean-note">Стоимость зависит от автомобиля, материалов и состояния салона.</p>
+        <p class="interior-clean-note">Стоимость зависит от автомобиля, материалов и состояния салона.</p>
         <button class="button interior-clean-request" type="submit" aria-haspopup="dialog" aria-controls="quote"><span>Запросить консультацию</span><span aria-hidden="true">→</span></button>
       </form>
     </section>`;export{n as default};

@@ -4,7 +4,7 @@ const e=`<section class="coverage" id="coverage" aria-labelledby="coverage-title
       <div class="coverage-layout">
         <figure class="coverage-visual">
           <img src="/assets/coverage/risk-areas.webp" width="1920" height="1080" fetchpriority="high" alt="Схема защиты зон риска на BMW M4 CSL">
-          <figcaption><span>BMW M4 CSL</span><span class="coverage-key">Зона оклейки</span></figcaption>
+          <figcaption><span>BMW M4 CSL</span><span class="coverage-key">Зона оклейки</span></figcaption>
         </figure>
         <div class="coverage-summary" id="coverage-details">
           <div>
@@ -14,13 +14,13 @@ const e=`<section class="coverage" id="coverage" aria-labelledby="coverage-title
             <ul class="coverage-parts" aria-label="Зоны в пакете"></ul>
           </div>
           <div class="coverage-actions">
-            <p>Стоимость зависит от модели автомобиля, материала и объёма работ.</p>
+            <p>Стоимость зависит от модели автомобиля, материала и объёма работ.</p>
             <button class="button coverage-request" type="button" aria-haspopup="dialog" aria-controls="quote" hidden>
               Рассчитать этот пакет <span aria-hidden="true">→</span>
             </button>
             <div class="coverage-glass">
               <p class="coverage-glass-selected" aria-live="polite" hidden></p>
-              <a href="%BASE_URL%uslugi/bronirovanie-stekol/#glass-zones">Подобрать защиту стёкол и фар <span aria-hidden="true">→</span></a>
+              <a href="%BASE_URL%uslugi/bronirovanie-stekol/#glass-zones">Подобрать защиту стёкол и фар <span aria-hidden="true">→</span></a>
             </div>
           </div>
         </div>

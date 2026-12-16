@@ -18,14 +18,14 @@ const e=`<section class="service-selection" id="polish-goal" aria-label="Под�
           </label>
           <label>
             <input type="radio" name="goal" value="consultation" aria-labelledby="polish-consultation" aria-describedby="polish-consultation-note">
-            <span><strong id="polish-consultation">Посоветоваться с мастером</strong><small id="polish-consultation-note">Поможем выбрать работы после осмотра кузова</small></span>
+            <span><strong id="polish-consultation">Посоветоваться с мастером</strong><small id="polish-consultation-note">Поможем выбрать работы после осмотра кузова</small></span>
           </label>
         </fieldset>
         <label class="polish-extra">
           <input type="checkbox" name="ceramic">
           <span>Обсудить керамическое покрытие</span>
         </label>
-        <p class="service-selection-note">Мастер согласует объём работ и стоимость с учётом состояния кузова.</p>
+        <p class="service-selection-note">Мастер согласует объём работ и стоимость с учётом состояния кузова.</p>
         <button class="button service-selection-request" type="submit" aria-haspopup="dialog" aria-controls="quote"><span>Запросить консультацию</span><span aria-hidden="true">→</span></button>
       </form>
     </section>`;export{e as default};

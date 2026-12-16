@@ -12,15 +12,15 @@ const e=`<section class="dechrome" id="dechrome-config" aria-label="Подбор
           <legend>Объём работ</legend>
           <label><input type="radio" name="mode" value="selected-parts"><span>Отдельные детали</span></label>
           <label><input type="radio" name="mode" value="all-trim-quote"><span>Вся хромированная отделка</span></label>
-          <label><input type="radio" name="mode" value="consultation"><span>Помощь с выбором</span></label>
+          <label><input type="radio" name="mode" value="consultation"><span>Помощь с выбором</span></label>
         </fieldset>
 
         <fieldset class="dechrome-parts" aria-describedby="dechrome-error" hidden disabled>
-          <legend>Что оформить в чёрном цвете?</legend>
+          <legend>Что оформить в чёрном цвете?</legend>
           <label><input type="checkbox" name="parts" value="window-trim"><span>Окантовка стёкол</span></label>
           <label><input type="checkbox" name="parts" value="door-trim"><span>Молдинги дверей</span></label>
           <label><input type="checkbox" name="parts" value="grille"><span>Декор решётки</span></label>
-          <label><input type="checkbox" name="parts" value="badges"><span>Эмблемы и шильдики</span></label>
+          <label><input type="checkbox" name="parts" value="badges"><span>Эмблемы и шильдики</span></label>
         </fieldset>
         <p class="dechrome-error" id="dechrome-error" role="alert" hidden></p>
 
@@ -34,11 +34,11 @@ const e=`<section class="dechrome" id="dechrome-config" aria-label="Подбор
           </select>
         </div>
 
-        <p class="dechrome-note">Мастер проверит, какие детали можно оклеить на вашем автомобиле, и рассчитает стоимость.</p>
+        <p class="dechrome-note">Мастер проверит, какие детали можно оклеить на вашем автомобиле, и рассчитает стоимость.</p>
         <button class="button dechrome-quote" type="submit"><span>Запросить консультацию</span><span aria-hidden="true">→</span></button>
         <div class="dechrome-actions">
-          <a class="dechrome-return" href="%BASE_URL%uslugi/izmenenie-vneshnego-vida/#vinyl" hidden>Вернуться к виниловой оклейке</a>
-          <button class="dechrome-remove" type="button" hidden>Убрать антихром из расчёта</button>
+          <a class="dechrome-return" href="%BASE_URL%uslugi/izmenenie-vneshnego-vida/#vinyl" hidden>Вернуться к виниловой оклейке</a>
+          <button class="dechrome-remove" type="button" hidden>Убрать антихром из расчёта</button>
         </div>
       </form>
     </section>`;export{e as default};

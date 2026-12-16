@@ -1,0 +1,1 @@
+import{i as e}from"./quote-Hs7X9eW2.js";import{i as r}from"./navigation-uFmfabnj.js";import{e as t,i as o,s}from"./order-store-Cz6qIK-r.js";function f(i){return t?()=>{}:(r(),e(s,o,{defaultService:i}))}export{f as i};
