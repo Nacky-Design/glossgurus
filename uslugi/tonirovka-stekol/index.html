@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тонировка стёкол автомобиля в Москве — GlossGurus</title>
+  <meta name="description" content="Сравните тонировку передних боковых стёкол и задней полусферы на симуляторе GlossGurus. Подбор плёнки и индивидуальный расчёт в Москве.">
+  <link rel="icon" href="/assets/brand/glossgurus-original.svg" type="image/svg+xml">
+  <script type="module" src="/src/tint.js"></script>
+</head>
+<body class="service-page" data-service="tint">
+  <!-- shared:header -->
+  <main id="top">
+    <div class="landing-intro">
+      <nav class="crumbs" aria-label="Хлебные крошки">
+        <a href="%BASE_URL%">Главная</a>
+        <a href="%BASE_URL%#selection">Услуги</a>
+        <span aria-current="page">Тонировка стёкол</span>
+      </nav>
+      <h1 class="section-title" id="service-heading">Тонировка стёкол</h1>
+      <p>Подберите оттенок для передних боковых стёкол и задней полусферы. Посмотрите, как плёнка меняет вид BMW M4 снаружи и из салона.</p>
+    </div>
+
+    <section class="tint" id="simulator" aria-labelledby="sim-title">
+      <div class="tint-settings">
+        <h2 id="sim-title">Светопропускание плёнки</h2>
+        <p>Чем меньше процент, тем темнее плёнка.</p>
+        <fieldset class="tint-shades" data-windows="front">
+          <legend>Передние боковые стёкла</legend>
+          <div class="tint-scale"></div>
+        </fieldset>
+        <fieldset class="tint-shades" data-windows="rear">
+          <legend>Задняя полусфера</legend>
+          <div class="tint-scale"></div>
+        </fieldset>
+      </div>
+
+      <div class="tint-preview">
+        <div class="tint-toolbar">
+          <div class="tint-view" role="group" aria-label="Ракурс">
+            <button type="button" class="button button-outline" data-view="outside" aria-pressed="true">Снаружи</button>
+            <button type="button" class="button button-outline" data-view="inside" aria-pressed="false">Из салона</button>
+          </div>
+          <button class="button button-outline tint-compare" type="button" aria-pressed="false" aria-controls="comparison" disabled>Сравнить</button>
+        </div>
+        <figure class="tint-visual">
+          <div class="tint-scene" data-scene="outside">
+            <div class="tint-frame">
+                <img src="/assets/tint/window.webp" width="1440" height="960" fetchpriority="high"
+                srcset="/assets/tint/window-864.webp 864w, /assets/tint/window.webp 1440w"
+                sizes="(max-width: 900px) 88vw, 55vw"
+                alt="Светлый салон зелёной BMW M4 сквозь водительское и заднее боковые стёкла">
+            </div>
+            <svg class="tint-layer" viewBox="0 0 1536 1024" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="glass-finish" x1="30%" y1="0%" x2="65%" y2="100%">
+                  <stop offset="0" stop-color="#070d0e"/>
+                  <stop offset=".35" stop-color="#111c20"/>
+                  <stop offset=".54" stop-color="#0b1417"/>
+                  <stop offset=".87" stop-color="#05090c"/>
+                </linearGradient>
+              </defs>
+              <g fill="url(#glass-finish)">
+                <path class="tint-front" d="M0 684 C213 508.5 427 343.5 640 248 C840 154.5 1040 129.5 1237 145.7 Q1240 146 1241 149 C1277.5 297 1297.5 449 1306.5 597 C1017 728 727 860 438 990 C434 941 414 922 365 903 C266 865 157 846 65 834 Q22 827 0 818 Z"/>
+                <path class="tint-rear" d="M1318 153 Q1434 166 1536 205 L1536 482 L1402 556 C1393 423 1356 278 1318 153 Z"/>
+              </g>
+            </svg>
+          </div>
+          <div class="tint-scene" data-scene="inside" hidden>
+            <div class="tint-frame">
+                <img src="/assets/tint/inside-day.webp" width="1440" height="810" loading="lazy"
+                srcset="/assets/tint/inside-day-864.webp 864w, /assets/tint/inside-day.webp 1440w"
+                sizes="(max-width: 900px) 88vw, 55vw"
+                alt="Москва-Сити днём через боковое стекло со стороны водителя">
+            </div>
+            <div class="tint-frame" hidden>
+                <img src="/assets/tint/inside-evening.webp" width="1440" height="810" loading="lazy"
+                srcset="/assets/tint/inside-evening-864.webp 864w, /assets/tint/inside-evening.webp 1440w"
+                sizes="(max-width: 900px) 88vw, 55vw"
+                alt="Вечерние огни Москва-Сити через боковое стекло со стороны водителя">
+            </div>
+            <svg class="tint-layer" viewBox="0 0 1672 941" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+              <path class="tint-interior" fill="#060b10" d="M0 17 C200 18 400 25 600 38 C700 45 800 53 900 65 C977 74 1048 89 1100 104 C1160 121 1214 148 1260 179 C1307 212 1353 252 1400 297 C1482 378 1564 460 1647 554 L1643 603 L1642 792 C1380 787 1010 786 800 784 L13 781 L0 757 Z"/>
+            </svg>
+          </div>
+          <div class="tint-split" id="comparison" hidden>
+            <input type="range" min="0" max="100" value="50" aria-label="Граница сравнения без плёнки и с плёнкой">
+            <span class="tint-handle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></svg>
+            </span>
+            <span class="tint-before" aria-hidden="true">Без плёнки</span>
+            <span class="tint-after" aria-hidden="true">С плёнкой</span>
+          </div>
+          <figcaption class="tint-caption"><span>BMW M4</span><span class="tint-result">Заводские стёкла</span></figcaption>
+        </figure>
+        <div class="tint-light" role="group" aria-label="Освещение за окном" hidden>
+          <button type="button" class="button button-outline" data-light="day" aria-pressed="true">День</button>
+          <button type="button" class="button button-outline" data-light="evening" aria-pressed="false">Вечер</button>
+        </div>
+      </div>
+
+      <div class="tint-request">
+        <p>Схема передаёт примерный оттенок. Стоимость и итоговое светопропускание мастер уточнит для вашего автомобиля.</p>
+        <div class="tint-actions">
+          <button class="button tint-quote" type="button" aria-haspopup="dialog" aria-controls="quote" hidden>
+            <span>Запросить консультацию</span><span aria-hidden="true">→</span>
+          </button>
+          <button class="button button-outline tint-share" type="button" aria-label="Скопировать ссылку на вариант" title="Скопировать ссылку на вариант" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" width="21" height="21" aria-hidden="true"><path d="m9 15 6-6m-2.5-2.5L15 4a3.54 3.54 0 0 1 5 5l-4 4a3.54 3.54 0 0 1-5 0M11.5 17.5 9 20a3.54 3.54 0 0 1-5-5l4-4a3.54 3.54 0 0 1 5 0"/></svg>
+          </button>
+          <span class="tint-message" role="status"></span>
+          <input class="tint-url" aria-label="Ссылка на выбранный вариант" readonly hidden>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="gg-workshop landing-steps" aria-labelledby="steps-title">
+      <div class="gg-workshop-media">
+        <img src="/assets/photos/tint.webp" alt="Мастер наносит плёнку на боковое стекло" loading="lazy" width="762" height="506">
+      </div>
+      <div class="gg-workshop-copy">
+        <h2 class="section-title" id="steps-title">Как проходит тонировка</h2>
+        <ol class="gg-stages">
+          <li><h3>Осматриваем стёкла</h3><p>Проверяем состояние поверхности и уточняем, какие стёкла нужно затонировать.</p></li>
+          <li><h3>Подбираем плёнку</h3><p>Показываем образцы на автомобиле, согласуем тип плёнки, оттенок, стоимость и сроки.</p></li>
+          <li><h3>Наносим и проверяем</h3><p>Очищаем стекло, наносим плёнку изнутри и проверяем края. Объясняем, когда можно опускать стёкла и как за ними ухаживать.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="faq" class="gg-questions" aria-labelledby="questions-title">
+      <h2 class="section-title" id="questions-title">Частые вопросы</h2>
+      <div class="gg-answers">
+        <details><summary>Что означают 5%, 20% и 70%?</summary><p>Это доля видимого света, которую пропускает плёнка. Например, плёнка 20% пропускает примерно пятую часть света.</p></details>
+        <details><summary>Можно затонировать только заднюю часть?</summary><p>Да. В заднюю полусферу входят заднее стекло и задние боковые стёкла. Для сравнения оставьте передние стёкла без плёнки.</p></details>
+        <details><summary>Как плёнка будет выглядеть на моей машине?</summary><p>На вид влияют заводской оттенок стекла, цвет салона и освещение. В студии мастер приложит образцы к вашему стеклу.</p></details>
+        <details><summary>Как подобрать плёнку для передних стёкол?</summary><p>Мастер учтёт светопропускание заводского стекла, измерит итоговый показатель и проверит его соответствие действующим требованиям.</p></details>
+        <details><summary>Чем атермальная плёнка отличается от обычной?</summary><p>Её выбирают, чтобы уменьшить нагрев салона и сохранить светлый оттенок стекла. Мастер покажет образцы с подходящими характеристиками.</p></details>
+      </div>
+    </section>
+
+    <section id="quote-section" class="gg-invite" aria-labelledby="invite-title">
+      <h2 class="section-title" id="invite-title">Обсудим ваш<br>автомобиль?</h2>
+      <div>
+        <p>Расскажите, какие стёкла хотите затонировать. Поможем подобрать плёнку и уточним стоимость работ.</p>
+        <a class="button gg-request" href="mailto:tinting-msk@yandex.ru" data-quote>Запросить консультацию <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+  <!-- shared:footer -->
+  <!-- shared:quote -->
+</body>
+</html>

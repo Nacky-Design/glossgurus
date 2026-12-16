@@ -11,7 +11,7 @@ export function initQuote(services, imageFiles, { beforeOpen, defaultService = '
   const email = form.querySelector('.quote-email');
   const hint = form.querySelector('.quote-hint');
   let activeDetail;
-  let activePackage;
+  let activeSelection;
 
   for (const [id, entry] of services) service.add(new Option(entry.title, id));
 
@@ -51,21 +51,21 @@ export function initQuote(services, imageFiles, { beforeOpen, defaultService = '
     return label;
   }
 
-  function openQuote({ serviceId = defaultService, detail, packageTitle } = {}) {
+  function openQuote({ serviceId = defaultService, detail, selection } = {}) {
     if (dialog.open || typeof dialog.showModal !== 'function') return;
     beforeOpen?.();
 
     activeDetail = detail;
-    activePackage = packageTitle ? { serviceId, title: packageTitle } : null;
+    activeSelection = selection ? { serviceId, lines: [...selection.lines] } : null;
     const hasDetail = Boolean(detail);
     dialog.toggleAttribute('data-direction-form', hasDetail);
     title.textContent = detail?.title ?? 'Запросить расчёт';
-    description.hidden = !hasDetail && !activePackage;
-    description.textContent = detail?.description ?? (activePackage ? `Выбранный пакет — ${activePackage.title}` : '');
+    description.hidden = !hasDetail && !activeSelection;
+    description.textContent = detail?.description ?? selection?.summary ?? '';
     contactTitle.hidden = !hasDetail;
     options.hidden = !hasDetail;
     optionList.replaceChildren(...(detail?.options ?? []).map(renderOption));
-    service.disabled = hasDetail || Boolean(activePackage);
+    service.disabled = hasDetail || Boolean(activeSelection);
     serviceField.hidden = service.disabled;
     service.value = serviceId;
     resetDraft();
@@ -114,8 +114,8 @@ export function initQuote(services, imageFiles, { beforeOpen, defaultService = '
           ...(selectedTitles.length ? ['Выбранные работы', ...selectedTitles.map(name => '— ' + name)] : ['Нужна консультация по составу работ.']),
         ]
       : [
-          'Услуга — ' + (services.get(activePackage?.serviceId ?? fields.get('service'))?.title ?? 'Нужна консультация'),
-          ...(activePackage ? ['Пакет — ' + activePackage.title] : []),
+          'Услуга — ' + (services.get(activeSelection?.serviceId ?? fields.get('service'))?.title ?? 'Нужна консультация'),
+          ...(activeSelection?.lines ?? []),
         ];
     const message = [
       'Здравствуйте! Хочу запросить расчёт.',

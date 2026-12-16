@@ -54,4 +54,10 @@ for (const variant of variants) {
 
 showPreview(variants.find(variant => variant.id === (history.state?.coveragePreview ?? 'risk-areas')) ?? variants[1]);
 request.hidden = false;
-request.addEventListener('click', () => openQuote({ serviceId, packageTitle: preview.title }));
+request.addEventListener('click', () => openQuote({
+  serviceId,
+  selection: {
+    summary: 'Выбранный пакет — ' + preview.title,
+    lines: ['Пакет — ' + preview.title],
+  },
+}));

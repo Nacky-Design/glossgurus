@@ -36,7 +36,7 @@
       "description_editorial": "Задняя полусфера, лобовое и передние боковые стёкла; стандартные и атермальные плёнки.",
       "region_hint": "glass",
       "planned_path": "/uslugi/tonirovka-stekol/",
-      "path_is_live": false,
+      "path_is_live": true,
       "source": "https://glossgurus.ru/",
       "source_type": "OFFICIAL_SITE",
       "source_verified_date": "2026-12-11",
