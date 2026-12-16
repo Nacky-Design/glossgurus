@@ -88,7 +88,7 @@
       "description_editorial": "Мягкая и абразивная полировка кузова, керамическое покрытие.",
       "region_hint": "body-paint",
       "planned_path": "/uslugi/polirovka/",
-      "path_is_live": false,
+      "path_is_live": true,
       "source": "https://glossgurus.ru/",
       "source_type": "OFFICIAL_SITE",
       "source_verified_date": "2026-12-11",

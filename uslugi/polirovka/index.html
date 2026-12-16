@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Полировка кузова автомобиля в Москве — GlossGurus</title>
+  <meta name="description" content="Полировка кузова в GlossGurus. Выберите, что хотите улучшить, и запросите оценку состояния покрытия и стоимости работ.">
+  <link rel="icon" href="/assets/brand/glossgurus-original.svg" type="image/svg+xml">
+  <script type="module" src="/src/polish.js"></script>
+</head>
+<body class="service-page" data-service="polish">
+  <!-- shared:header -->
+  <main id="top">
+    <div class="landing-intro">
+      <nav class="crumbs" aria-label="Хлебные крошки">
+        <a href="%BASE_URL%">Главная</a>
+        <a href="%BASE_URL%#selection">Услуги</a>
+        <span aria-current="page">Полировка</span>
+      </nav>
+      <h1 class="section-title">Полировка кузова</h1>
+      <p>Вернём кузову блеск и оценим, какие следы на покрытии можно убрать полировкой. Способ обработки подберём после осмотра.</p>
+    </div>
+
+    <section class="service-selection" id="polish-goal" aria-label="Подбор полировки кузова">
+      <figure class="service-selection-photo">
+        <img src="/assets/photos/polish.webp" width="640" height="603" fetchpriority="high" alt="Мастер полирует серое крыло автомобиля машинкой в студии">
+        <figcaption>Полировка лакокрасочного покрытия</figcaption>
+      </figure>
+
+      <form class="service-selection-form" id="polish-config" aria-labelledby="polish-title" hidden>
+        <h2 id="polish-title">Какой результат нужен?</h2>
+        <fieldset class="service-selection-options">
+          <legend class="sr-only">Цель полировки</legend>
+          <label>
+            <input type="radio" name="goal" value="restore-shine" aria-labelledby="polish-shine" aria-describedby="polish-shine-note">
+            <span><strong id="polish-shine">Вернуть блеск</strong><small id="polish-shine-note">Если покрытие потускнело</small></span>
+          </label>
+          <label>
+            <input type="radio" name="goal" value="defect-correction" aria-labelledby="polish-defects" aria-describedby="polish-defects-note">
+            <span><strong id="polish-defects">Оценить царапины</strong><small id="polish-defects-note">Мастер проверит, какие дефекты можно убрать</small></span>
+          </label>
+          <label>
+            <input type="radio" name="goal" value="consultation" aria-labelledby="polish-consultation" aria-describedby="polish-consultation-note">
+            <span><strong id="polish-consultation">Посоветоваться с мастером</strong><small id="polish-consultation-note">Поможем выбрать работы после осмотра кузова</small></span>
+          </label>
+        </fieldset>
+        <label class="polish-extra">
+          <input type="checkbox" name="ceramic">
+          <span>Обсудить керамическое покрытие</span>
+        </label>
+        <p class="service-selection-note">Мастер согласует объём работ и стоимость с учётом состояния кузова.</p>
+        <button class="button service-selection-request" type="submit" aria-haspopup="dialog" aria-controls="quote"><span>Запросить консультацию</span><span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+
+    <section id="faq" class="gg-questions" aria-labelledby="questions-title">
+      <h2 class="section-title" id="questions-title">Частые вопросы</h2>
+      <div class="gg-answers">
+        <details><summary>Какие царапины можно убрать полировкой?</summary><p>Полировка помогает с поверхностными следами на лаке. Мастер оценит глубину повреждений и предложит подходящий способ обработки.</p></details>
+        <details><summary>Можно отполировать одну деталь?</summary><p>Укажите в комментарии нужный элемент, например дверь или капот. После осмотра мастер согласует объём работ.</p></details>
+        <details><summary>Когда наносят керамическое покрытие?</summary><p>Сначала мастер оценивает состояние кузова и согласует подготовку. Нанесение покрытия можно обсудить как отдельную работу.</p></details>
+        <details><summary>От чего зависит стоимость?</summary><p>От размера кузова, состояния покрытия и количества деталей, которые нужно обработать. Итоговый объём и стоимость согласуем до начала работ.</p></details>
+      </div>
+    </section>
+
+    <section id="quote-section" class="gg-invite" aria-labelledby="invite-title">
+      <h2 class="section-title" id="invite-title">Обсудим ваш<br>автомобиль?</h2>
+      <div>
+        <p>В комментарии к расчёту можно указать, где заметны царапины или потускнение.</p>
+        <a class="button gg-request" href="#polish-goal">Подобрать полировку <span aria-hidden="true">→</span></a>
+        <noscript><p><a href="mailto:tinting-msk@yandex.ru">Написать в студию</a></p></noscript>
+      </div>
+    </section>
+  </main>
+  <!-- shared:footer -->
+  <!-- shared:quote -->
+</body>
+</html>
