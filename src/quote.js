@@ -1,6 +1,4 @@
-import { completeIntro } from './intro.js';
-
-export function initQuote(services, imageFiles) {
+export function initQuote(services, imageFiles, { beforeOpen, defaultService = '' } = {}) {
   const dialog = document.querySelector('#quote');
   const form = dialog.querySelector('.quote-form');
   const title = form.querySelector('#dialog-title');
@@ -13,6 +11,7 @@ export function initQuote(services, imageFiles) {
   const email = form.querySelector('.quote-email');
   const hint = form.querySelector('.quote-hint');
   let activeDetail;
+  let activePackage;
 
   for (const [id, entry] of services) service.add(new Option(entry.title, id));
 
@@ -52,21 +51,22 @@ export function initQuote(services, imageFiles) {
     return label;
   }
 
-  function openQuote({ serviceId = '', detail } = {}) {
+  function openQuote({ serviceId = defaultService, detail, packageTitle } = {}) {
     if (dialog.open || typeof dialog.showModal !== 'function') return;
-    completeIntro();
+    beforeOpen?.();
 
     activeDetail = detail;
+    activePackage = packageTitle ? { serviceId, title: packageTitle } : null;
     const hasDetail = Boolean(detail);
     dialog.toggleAttribute('data-direction-form', hasDetail);
     title.textContent = detail?.title ?? 'Запросить расчёт';
-    description.hidden = !hasDetail;
-    description.textContent = detail?.description ?? '';
+    description.hidden = !hasDetail && !activePackage;
+    description.textContent = detail?.description ?? (activePackage ? `Выбранный пакет — ${activePackage.title}` : '');
     contactTitle.hidden = !hasDetail;
     options.hidden = !hasDetail;
     optionList.replaceChildren(...(detail?.options ?? []).map(renderOption));
-    service.disabled = hasDetail;
-    serviceField.hidden = hasDetail;
+    service.disabled = hasDetail || Boolean(activePackage);
+    serviceField.hidden = service.disabled;
     service.value = serviceId;
     resetDraft();
 
@@ -113,7 +113,10 @@ export function initQuote(services, imageFiles) {
           'Направление — ' + activeDetail.title,
           ...(selectedTitles.length ? ['Выбранные работы', ...selectedTitles.map(name => '— ' + name)] : ['Нужна консультация по составу работ.']),
         ]
-      : ['Услуга — ' + (services.get(fields.get('service'))?.title ?? 'Нужна консультация')];
+      : [
+          'Услуга — ' + (services.get(activePackage?.serviceId ?? fields.get('service'))?.title ?? 'Нужна консультация'),
+          ...(activePackage ? ['Пакет — ' + activePackage.title] : []),
+        ];
     const message = [
       'Здравствуйте! Хочу запросить расчёт.',
       '',

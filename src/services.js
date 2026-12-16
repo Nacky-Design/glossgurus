@@ -1,0 +1,10 @@
+import catalogue from '../content/services-candidate.json';
+
+export const services = new Map(catalogue.services.map(service => [service.id, service]));
+export const imageFiles = Object.fromEntries(
+  catalogue.services.map(({ id }) => [id, import.meta.env.BASE_URL + 'assets/photos/' + id + '.webp']),
+);
+
+export function servicePageHref(service) {
+  return service.path_is_live ? import.meta.env.BASE_URL + service.planned_path.slice(1) : undefined;
+}

@@ -4,27 +4,15 @@ import '../styles/closing.css';
 import './works-gallery.js';
 import { initWorksVideo } from './works-video.js';
 import { initHeroFilm } from './hero-film.js';
+import { completeIntro } from './intro.js';
+import { services, imageFiles, servicePageHref } from './services.js';
 import { desktopNavigation, initNavigation } from './navigation.js';
 import { initReveals } from './reveal.js';
 import { initQuote } from './quote.js';
 import { directionOptions } from './direction-options.js';
-import catalogue from '../content/services-candidate.json';
 
 const $ = (selector) => document.querySelector(selector);
-const services = new Map(catalogue.services.map((service) => [service.id, service]));
 const photoPath = import.meta.env.BASE_URL + 'assets/photos/';
-const imageFiles = {
-  'body-wrap': photoPath + 'body-wrap.webp',
-  restyle: photoPath + 'restyle.webp',
-  tint: photoPath + 'tint.webp',
-  'glass-protection': photoPath + 'glass-protection.webp',
-  wash: photoPath + 'wash.webp',
-  'interior-clean': photoPath + 'interior-clean.webp',
-  polish: photoPath + 'polish.webp',
-  'interior-film': photoPath + 'interior-film.webp',
-  dechrome: photoPath + 'dechrome.webp',
-  care: photoPath + 'care.webp',
-};
 const subject = {
   'body-wrap': 'Нанесение прозрачной защитной плёнки на капот',
   restyle: 'Нанесение цветной виниловой плёнки на дверь',
@@ -57,7 +45,7 @@ const serviceCards = $('.service-cards');
 const serviceImage = $('#service-image');
 const servicePanel = $('#service-panel');
 const servicePick = $('#service-pick');
-const openQuote = initQuote(services, imageFiles);
+const openQuote = initQuote(services, imageFiles, { beforeOpen: completeIntro });
 const nav = $('.site-nav');
 const header = $('.site-header');
 const headerLogo = header.querySelector('.wordmark');
@@ -66,7 +54,7 @@ const hero = $('.hero');
 const heroTitle = $('#hero-title');
 const heroActions = $('.hero-bottom');
 const serviceSummary = servicePanel.querySelector('.service-summary');
-const resetDesktopNavigation = initNavigation(services, imageFiles, openServiceFromMenu);
+const resetDesktopNavigation = initNavigation(openServiceFromMenu);
 let headerFrame;
 
 function easedProgress(value) {
@@ -139,9 +127,10 @@ for (const { id, title, icon } of directions) {
 
 for (const [id, item] of services) {
   const card = document.createElement('a');
-  card.href = 'mailto:tinting-msk@yandex.ru';
-  card.dataset.quote = '';
-  card.setAttribute('aria-label', item.title + ' — получить расчёт');
+  const page = servicePageHref(item);
+  card.href = page ?? 'mailto:tinting-msk@yandex.ru';
+  if (!page) card.dataset.quote = '';
+  card.setAttribute('aria-label', page ? item.title : item.title + ' — получить расчёт');
   card.className = 'service-card';
   card.dataset.service = id;
   card.dataset.reveal = 'card';

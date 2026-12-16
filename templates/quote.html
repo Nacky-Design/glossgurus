@@ -1,0 +1,29 @@
+  <dialog class="quote-dialog" id="quote" aria-labelledby="dialog-title">
+    <form class="quote-form">
+      <button class="dialog-close" type="button" aria-label="Закрыть форму">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="quote-heading">
+        <h2 class="section-title" id="dialog-title" tabindex="-1">Запросить расчёт</h2>
+        <p class="quote-description" hidden></p>
+      </div>
+      <div class="quote-layout">
+        <fieldset class="quote-options" hidden>
+          <legend>Работы для расчёта</legend>
+          <div class="quote-option-list"></div>
+        </fieldset>
+        <div class="quote-contact">
+          <h3 class="quote-contact-title" hidden>Автомобиль и контакты</h3>
+          <label>Марка и модель<input name="car" required maxlength="90" placeholder="Например, BMW X5"></label>
+          <label class="quote-service-field">Услуга<select name="service"><option value="">Нужна консультация</option></select></label>
+          <label>Как с вами связаться?<input name="contact" required maxlength="100" placeholder="Телефон или электронная почта"></label>
+          <label>Комментарий <span>(необязательно)</span><textarea name="comment" maxlength="500" rows="3"></textarea></label>
+          <div class="quote-actions">
+            <button type="submit" class="button button-dark">Подготовить письмо <span class="icon-diagonal" aria-hidden="true"></span></button>
+            <p class="quote-hint" role="status">Форма подготовит письмо для отправки в студию.</p>
+            <a class="text-link quote-email" target="_blank" rel="noopener noreferrer" hidden>Открыть письмо в почте <span class="icon-diagonal" aria-hidden="true"></span></a>
+          </div>
+        </div>
+      </div>
+    </form>
+  </dialog>

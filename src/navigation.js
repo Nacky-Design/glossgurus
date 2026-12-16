@@ -1,6 +1,8 @@
+import { imageFiles, servicePageHref, services } from './services.js';
+
 export const desktopNavigation = matchMedia('(min-width: 1101px)');
 
-export function initNavigation(services, imageFiles, openService) {
+export function initNavigation(openService) {
   const header = document.querySelector('.site-header');
   const nav = header.querySelector('.site-nav');
   const menu = header.querySelector('.menu-button');
@@ -12,15 +14,15 @@ export function initNavigation(services, imageFiles, openService) {
   const hero = document.querySelector('.hero');
 
   for (const [id, service] of services) {
-    const href = service.path_is_live
-      ? import.meta.env.BASE_URL + service.planned_path.slice(1)
-      : '#services/' + id;
+    const page = servicePageHref(service);
+    const href = page ?? ((openService ? '' : import.meta.env.BASE_URL) + '#services/' + id);
 
     for (const list of [grid, directory]) {
       const row = document.createElement('li');
       const link = document.createElement('a');
       link.href = href;
-      if (!service.path_is_live) link.dataset.serviceLink = id;
+      if (!page && openService) link.dataset.serviceLink = id;
+      if (id === document.body.dataset.service) link.setAttribute('aria-current', 'page');
 
       if (list === grid) {
         link.className = 'service-menu-card';
