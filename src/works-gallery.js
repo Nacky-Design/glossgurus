@@ -41,6 +41,8 @@ const frames = positions.map((index, position) => {
   const frame = document.createElement('figure');
   frame.className = 'work-frame';
   const image = new Image();
+  image.loading = 'lazy';
+  image.fetchPriority = 'low';
   image.src = slide.src;
   image.draggable = false;
   if (position === 0 || position === positions.length - 1) {

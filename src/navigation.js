@@ -28,11 +28,12 @@ export function initNavigation(openService) {
         link.className = 'service-menu-card';
         const photo = new Image();
         photo.className = 'service-menu-photo';
+        photo.loading = 'lazy';
+        photo.fetchPriority = 'low';
         photo.src = imageFiles[id];
         photo.alt = '';
         photo.width = 320;
         photo.height = 180;
-        photo.loading = 'lazy';
 
         const label = document.createElement('span');
         label.className = 'service-menu-label';

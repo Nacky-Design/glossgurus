@@ -154,6 +154,7 @@
   .gg-workshop-media video { object-fit: contain; }
   .gg-workshop-media { aspect-ratio: 8 / 9; max-height: 420px; }
   .gg-stages { margin: 0; }
+  .gg-stages h3 { font-size: clamp(20px, 5.7vw, 25px); }
   .gg-questions .section-title br { display: none; }
   .gg-invite .section-title { font-size: clamp(27px, 7.65vw, 52px); }
 }

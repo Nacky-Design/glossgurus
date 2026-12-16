@@ -1,9 +1,17 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
+import { formatRussianText } from './src/typography.js';
 
 const root = import.meta.dirname;
 const home = resolve(root, 'index.html');
+
+function formatHtmlText(html) {
+  // Skip markup and raw script/style content. Only visible text nodes are formatted.
+  return html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>|<!--[\s\S]*?-->|<(?:"[^"]*"|'[^']*'|[^'"<>])+>|[^<]+/gi,
+    part => part.startsWith('<') ? part : formatRussianText(part));
+}
+
 const contacts = resolve(root, 'kontakty/index.html');
 const studio = JSON.parse(readFileSync(resolve(root, 'content/studio.json'), 'utf8'));
 const address = [studio.city, studio.street, studio.building].join(', ');
@@ -37,7 +45,7 @@ export default defineConfig({
       const html = readFileSync(file, 'utf8');
       const section = html.match(/<main\b[^>]*>[\s\S]*?(<section\b[\s\S]*?<\/section>)/i)?.[1];
       if (!section) this.error('Missing service editor section in ' + file);
-      return 'export default ' + JSON.stringify(section);
+      return 'export default ' + JSON.stringify(formatHtmlText(section));
     },
   }, {
     name: 'glossgurus-layout',
@@ -45,7 +53,7 @@ export default defineConfig({
       order: 'pre',
       handler(html, { filename }) {
         const homePrefix = filename === home ? '' : '%BASE_URL%';
-        return html.replace(/<!-- shared:(header|footer|quote) -->/g, (_, part) =>
+        const page = html.replace(/<!-- shared:(header|footer|quote) -->/g, (_, part) =>
           readFileSync(resolve(root, 'templates', part + '.html'), 'utf8').trimStart().replaceAll('%%HOME%%', homePrefix))
           .replaceAll('<!-- shared:picker -->', () => readFileSync(resolve(root, 'templates/picker.html'), 'utf8').trimStart())
           .replaceAll('%%CONTACTS_CURRENT%%', filename === contacts ? ' aria-current="page"' : '')
@@ -53,6 +61,7 @@ export default defineConfig({
             if (!Object.hasOwn(studioFields, field)) throw new Error('Unknown studio field ' + field);
             return studioFields[field].replace(/[&"<>]/g, char => htmlEntities[char]);
           });
+        return filename.includes('/ui-kit/') ? page : formatHtmlText(page);
       },
     },
   }],

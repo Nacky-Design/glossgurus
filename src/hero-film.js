@@ -1,4 +1,4 @@
-const compact = matchMedia('(max-width: 700px)');
+const compact = matchMedia('(max-width: 700px), (max-width: 1000px) and (pointer: coarse)');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 export function initHeroFilm(hero) {
@@ -20,7 +20,7 @@ export function initHeroFilm(hero) {
 
   function loadFilm() {
     const sources = [];
-    const name = compact.matches ? 'm4-film-small' : 'm4-film';
+    const name = compact.matches ? 'm4-film-mobile' : 'm4-film';
     for (const [extension, type] of [['webm', 'video/webm; codecs="vp9"'], ['mp4', 'video/mp4']]) {
       const source = document.createElement('source');
       source.src = `${import.meta.env.BASE_URL}assets/hero/${name}.${extension}`;
@@ -28,19 +28,20 @@ export function initHeroFilm(hero) {
       sources.push(source);
     }
     sources.at(-1).addEventListener('error', mediaFailed, { once: true });
+    if (compact.matches) video.preload = 'auto';
     video.append(...sources);
   }
 
   function syncPlayback() {
     const allowMotion = !reducedMotion.matches && !connection?.saveData;
     if (!allowMotion) showPoster();
-    if (!allowMotion || failed || !inView || document.hidden || !intro.hidden) {
+    if (!allowMotion || failed || !inView || document.hidden) {
       video.pause();
       return;
     }
 
-    if (video.childElementCount === 0) loadFilm();
-    if (!video.paused) return;
+    if (video.childElementCount === 0 && (compact.matches || intro.hidden)) loadFilm();
+    if (!intro.hidden || !video.paused) return;
     video.play().catch(error => {
       if (error.name !== 'AbortError') mediaFailed();
     });

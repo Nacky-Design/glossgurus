@@ -1,3 +1,4 @@
+import { formatRussianText } from './typography.js';
 import { initServicePage } from './service-page.js';
 import '../styles/coverage.css';
 import { createCarZonePreview } from './car-zone-preview.js';
@@ -82,7 +83,7 @@ function showPreview(variant) {
     visual.alt = `Схема оклейки BMW M4 CSL — ${variant.title}`;
   }
   name.textContent = variant.title;
-  details.textContent = variant.description;
+  details.textContent = formatRussianText(variant.description);
   parts.replaceChildren(...variant.parts.map(part => {
     const item = document.createElement('li');
     item.textContent = part;

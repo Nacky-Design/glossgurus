@@ -5,6 +5,7 @@ import { readOrder, writeOrder } from './order-store.js';
 import { describeGlassZones, protectionCoverage, readProtection } from './protection-selection.js';
 import { describeMaintenance, readMaintenance } from './maintenance-selection.js';
 import { readDechrome } from './dechrome-selection.js';
+import { formatRussianText } from './typography.js';
 
 const base = import.meta.env.BASE_URL;
 const steps = ['goal', 'vehicle', 'services', 'review'];
@@ -94,7 +95,7 @@ export function initPicker(shell, {
 
   function text(tag, value, className) {
     const element = document.createElement(tag);
-    element.textContent = value;
+    element.textContent = formatRussianText(value);
     if (className) element.className = className;
     return element;
   }

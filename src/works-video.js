@@ -4,6 +4,13 @@ export function initWorksVideo() {
   const stage = works.querySelector('.works-stage');
   const film = works.querySelector('#works-film');
   const video = film.querySelector('video');
+  if (matchMedia('(max-width: 900px)').matches) {
+    const compactSource = document.createElement('source');
+    compactSource.src = import.meta.env.BASE_URL + 'assets/works/glossgurus-mobile.mp4';
+    compactSource.type = 'video/mp4';
+    video.prepend(compactSource);
+    video.load();
+  }
   const fallbackSource = video.querySelector('source[src]:last-of-type');
   if (!video.hasAttribute('src') && !fallbackSource) return;
 
@@ -40,7 +47,7 @@ export function initWorksVideo() {
   function syncViewport() {
     viewportFrame = undefined;
     if (film.hidden) return;
-    const { top, bottom, height } = film.getBoundingClientRect();
+    const { top, bottom, height } = video.getBoundingClientRect();
     if (!height) return;
 
     const viewport = window.innerHeight;

@@ -1,4 +1,5 @@
 const $ = (selector) => document.querySelector(selector);
+const compact = matchMedia('(max-width: 700px)');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const heroAction = $('.hero-quote');
 const intro = $('.intro');
@@ -23,7 +24,7 @@ export function completeIntro() {
 function revealIntro() {
   if (intro.hidden || intro.hasAttribute('data-opening')) return;
   clearTimeout(readyTimer);
-  const holdRemaining = 760 - (performance.now() - introStarted);
+  const holdRemaining = (compact.matches ? 400 : 760) - (performance.now() - introStarted);
   if (holdRemaining > 0) {
     clearTimeout(introTimer);
     introTimer = setTimeout(revealIntro, holdRemaining);
@@ -33,7 +34,7 @@ function revealIntro() {
   requestAnimationFrame(() => requestAnimationFrame(() => {
     if (intro.hidden) return;
     intro.setAttribute('data-opening', '');
-    introTimer = setTimeout(completeIntro, 1160);
+    introTimer = setTimeout(completeIntro, compact.matches ? 700 : 1160);
   }));
 }
 
@@ -51,7 +52,7 @@ function beginIntro() {
   if (reduceMotion.matches || (!reloaded && (seen || deepLink))) return;
   intro.hidden = false;
   introStarted = performance.now();
-  readyTimer = setTimeout(requestIntroReveal, 1250);
+  readyTimer = setTimeout(requestIntroReveal, compact.matches ? 560 : 1250);
   fetch(import.meta.env.BASE_URL + 'assets/brand/glossgurus-animation-layers.svg').then((response) => {
     if (!response.ok) return '';
     return response.text();

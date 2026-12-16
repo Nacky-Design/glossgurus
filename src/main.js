@@ -9,9 +9,11 @@ import { services, imageFiles, servicePageHref } from './services.js';
 import { desktopNavigation, initNavigation } from './navigation.js';
 import { initReveals } from './reveal.js';
 import { initQuote } from './quote.js';
+import { formatRussianText } from './typography.js';
 import { directionOptions } from './direction-options.js';
 
 const $ = (selector) => document.querySelector(selector);
+const compactHome = matchMedia('(max-width: 700px)');
 const photoPath = import.meta.env.BASE_URL + 'assets/photos/';
 const subject = {
   'body-wrap': 'Нанесение прозрачной защитной плёнки на капот',
@@ -67,7 +69,7 @@ function syncHeader() {
   const fadeStart = fadeEnd + fadeDistance;
   const heroBottom = hero.getBoundingClientRect().bottom;
   const heroFade = easedProgress((fadeStart - heroBottom) / fadeDistance);
-  const panelFade = easedProgress((fadeStart - servicePanel.getBoundingClientRect().bottom) / fadeDistance);
+  const panelFade = compactHome.matches ? 0 : easedProgress((fadeStart - servicePanel.getBoundingClientRect().bottom) / fadeDistance);
   const actionsOpacity = Math.min(easedProgress((heroActions.getBoundingClientRect().top - clearance) / 40), 1 - easedProgress(heroFade * 1.8));
   hero.style.setProperty('--section-handoff', heroFade);
   hero.style.setProperty('--hero-actions-opacity', actionsOpacity);
@@ -98,7 +100,7 @@ for (const { id, title, icon } of directions) {
   tab.setAttribute('role', 'tab');
   tab.setAttribute('aria-controls', 'service-panel');
   const label = document.createElement('span');
-  label.textContent = title;
+  label.textContent = formatRussianText(title);
   tab.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + icon + '</svg>';
   tab.append(label);
   serviceTabs.append(tab);
@@ -116,9 +118,10 @@ for (const [id, item] of services) {
   const cover = document.createElement('div');
   cover.className = 'service-card-media';
   const image = new Image();
+  image.loading = 'lazy';
+  image.fetchPriority = 'low';
   image.src = imageFiles[id];
   image.alt = '';
-  image.loading = 'lazy';
   cover.append(image);
   const body = document.createElement('div');
   body.className = 'service-card-body';
@@ -149,8 +152,8 @@ function selectDirection(id) {
   servicePanel.toggleAttribute('data-featured', Boolean(featured));
   serviceImage.src = featured ? featured.photo : imageFiles[id];
   serviceImage.alt = subject[id];
-  $('#service-title').textContent = featured ? direction.title : services.get(id).title;
-  $('#service-description').textContent = featured ? direction.description : services.get(id).description_editorial;
+  $('#service-title').textContent = featured ? formatRussianText(direction.title) : services.get(id).title;
+  $('#service-description').textContent = featured ? formatRussianText(direction.description) : services.get(id).description_editorial;
   servicePick.dataset.service = id;
   const current = String(directions.indexOf(direction) + 1).padStart(2, '0');
   $('#direction-step').firstChild.textContent = current + ' ';
@@ -241,10 +244,11 @@ const address = addressUrl.searchParams.get('text');
 const previewUrl = new URL('/map-widget/v1/', addressUrl);
 previewUrl.search = new URLSearchParams({ mode: 'search', text: address, z: '17', scroll: 'false' });
 const mapPreview = $('.hero-map-preview iframe');
-if (navigator.onLine) {
-  mapPreview.src = previewUrl.href;
-} else {
-  window.addEventListener('online', () => { mapPreview.src = previewUrl.href; }, { once: true });
+// The map shares bandwidth with the hero film. Keep the address and map button
+// usable on compact screens and load the interactive map only when opened.
+if (!compactHome.matches) {
+  if (navigator.onLine) mapPreview.src = previewUrl.href;
+  else window.addEventListener('online', () => { mapPreview.src = previewUrl.href; }, { once: true });
 }
 
 const mapDialog = $('#studio-map');

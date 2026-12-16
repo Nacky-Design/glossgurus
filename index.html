@@ -91,10 +91,12 @@
           </div>
         </div>
         <div class="works-film" id="works-film" hidden>
-          <video id="works-video" playsinline muted preload="none" poster="/assets/works/glossgurus-poster.webp" aria-label="Видео работ GlossGurus">
-            <source src="/assets/works/glossgurus-horizontal.webm" type='video/webm; codecs="vp9, opus"'>
-            <source src="/assets/works/glossgurus-horizontal.mp4" type="video/mp4">
-          </video>
+          <div class="works-screen">
+            <video id="works-video" playsinline muted preload="none" poster="/assets/works/glossgurus-poster.webp" aria-label="Видео работ GlossGurus">
+              <source src="/assets/works/glossgurus-horizontal.webm" type='video/webm; codecs="vp9, opus"'>
+              <source src="/assets/works/glossgurus-horizontal.mp4" type="video/mp4">
+            </video>
+          </div>
           <div class="works-player" role="group" aria-label="Управление видео">
             <button class="button works-player-icon" type="button" data-film-seek="-5" aria-label="Назад на 5 секунд" disabled>
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a8.5 8.5 0 1 1 .8 8M4 5v4h4"/><text x="12.5" y="15.2" fill="currentColor" stroke="none" text-anchor="middle" font-size="9">5</text></svg>

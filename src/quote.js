@@ -2,6 +2,8 @@ import { readOrder } from './order-store.js';
 import { fromPicker, pickerPath, returnToPicker } from './selection-entry.js';
 import { initPickerDialog } from './picker-dialog.js';
 
+import { formatRussianText } from './typography.js';
+
 export function initQuote(services, imageFiles, { beforeOpen, defaultService = '' } = {}) {
   const dialog = document.querySelector('#quote');
   const form = dialog.querySelector('.quote-form');
@@ -56,7 +58,7 @@ export function initQuote(services, imageFiles, { beforeOpen, defaultService = '
     name.textContent = option.title;
     const help = document.createElement('span');
     help.id = `${name.id}-description`;
-    help.textContent = option.description;
+    help.textContent = formatRussianText(option.description);
     copy.append(name, help);
 
     const choice = document.createElement('input');
@@ -86,8 +88,8 @@ export function initQuote(services, imageFiles, { beforeOpen, defaultService = '
     dialog.toggleAttribute('data-direction-form', hasDetail);
     title.textContent = detail?.title ?? 'Запросить расчёт';
     description.hidden = !hasDetail && !activeSelection && !activeOrder;
-    description.textContent = (detail?.description ?? selection?.summary ?? (order ? 'Мастер оценит выбранные работы и согласует стоимость.' : ''))
-      + (order?.hasPhoto ? ' При отправке прикрепите фото к письму.' : '');
+    description.textContent = formatRussianText((detail?.description ?? selection?.summary ?? (order ? 'Мастер оценит выбранные работы и согласует стоимость.' : ''))
+      + (order?.hasPhoto ? ' При отправке прикрепите фото к письму.' : ''));
     contactTitle.hidden = !hasDetail;
     options.hidden = !hasDetail;
     optionList.replaceChildren(...(detail?.options ?? []).map(renderOption));

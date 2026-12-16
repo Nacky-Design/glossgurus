@@ -1,6 +1,12 @@
 import catalogue from '../content/services-candidate.json' with { type: 'json' };
 
-export const services = new Map(catalogue.services.map(service => [service.id, service]));
+import { formatRussianText } from './typography.js';
+
+export const services = new Map(catalogue.services.map(service => [service.id, {
+  ...service,
+  title: formatRussianText(service.title),
+  description_editorial: formatRussianText(service.description_editorial),
+}]));
 export const imageFiles = Object.fromEntries(
   catalogue.services.map(({ id }) => [id, import.meta.env.BASE_URL + 'assets/photos/' + id + '.webp']),
 );
