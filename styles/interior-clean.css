@@ -23,11 +23,7 @@
   color: var(--gg-muted);
   font-size: var(--gg-fs-small);
 }
-.interior-clean-config h2 {
-  margin: 0 0 clamp(14px, 1.4vw, 24px);
-  font: var(--display-weight) clamp(23px, 2.2vw, 42px)/1.09 var(--display-font);
-  letter-spacing: var(--display-tracking);
-}
+.interior-clean-config h2 { margin-block-end: clamp(14px, 1.4vw, 24px); }
 .interior-clean-config fieldset { display: grid; min-width: 0; gap: 7px; margin: 0; padding: 0; border: 0; }
 .interior-clean-config :is(.interior-clean-modes, .interior-clean-parts) label {
   display: grid;
@@ -58,15 +54,6 @@
 .interior-clean-parts label:has(:checked) { border-color: var(--action-red); }
 .interior-clean-note, .interior-clean-error { margin-block: 12px; color: var(--gg-muted); font-size: var(--gg-fs-small); }
 .interior-clean-error { color: var(--action-red); }
-.interior-clean-request {
-  width: 100%;
-  justify-content: space-between;
-  white-space: normal;
-  text-align: start;
-  background: var(--action-red);
-  color: var(--paper);
-}
-.interior-clean-request:hover { border-color: #9f1d12; background: #9f1d12; }
 
 @media (max-width: 800px) {
   .interior-clean { grid-template-columns: minmax(0, 1fr); }

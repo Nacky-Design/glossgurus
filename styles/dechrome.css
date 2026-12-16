@@ -24,11 +24,7 @@
   color: var(--gg-muted);
   font-size: var(--gg-fs-small);
 }
-.dechrome-config h2 {
-  margin: 0 0 clamp(12px, 1.4vw, 24px);
-  font: var(--display-weight) clamp(23px, 2.2vw, 42px)/1.06 var(--display-font);
-  letter-spacing: var(--display-tracking);
-}
+.dechrome-config h2 { margin-block-end: clamp(14px, 1.4vw, 24px); }
 .dechrome-config fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .dechrome-config legend, .dechrome-finish label { margin: 0 0 8px; padding: 0; font-weight: 650; }
 .dechrome-config .dechrome-modes, .dechrome-config .dechrome-parts { display: grid; gap: 6px; }
@@ -94,15 +90,6 @@
   border-inline-start: 2px solid var(--action-red);
   overflow-wrap: anywhere;
 }
-.dechrome-quote {
-  width: 100%;
-  justify-content: space-between;
-  white-space: normal;
-  text-align: start;
-  background: var(--action-red);
-  color: var(--paper);
-}
-.dechrome-quote:hover { border-color: #9f1d12; background: #9f1d12; }
 .dechrome-actions { display: flex; flex-wrap: wrap; gap: 0 12px; }
 .dechrome-actions :is(a, button) {
   display: inline-flex;

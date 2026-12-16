@@ -137,8 +137,6 @@
 
 .picker-actions, .picker-notice { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gg-s2); margin-top: var(--gg-s5); }
 .picker-notice:has(.picker-status:empty):has(.picker-undo[hidden]) { display: none; }
-.picker-primary { color: #fff; background: var(--action-red); }
-.picker-primary:hover, .picker-primary:focus-visible { border-color: #9f1d12; background: #9f1d12; }
 .picker-vehicle {
   padding: clamp(18px, 3vw, 36px);
   border: 1px solid var(--rule);

@@ -5,7 +5,7 @@
 .coverage-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  align-items: center;
+  align-items: start;
   gap: clamp(24px, 3.5vw, 64px);
 }
 .coverage-visual {
@@ -31,10 +31,6 @@
 .coverage-key { display: inline-flex; gap: var(--gg-s2); align-items: center; }
 .coverage-key::before { content: ''; width: .72em; aspect-ratio: 1; border-radius: 50%; background: #ff6b25; }
 .coverage-summary { display: grid; gap: clamp(22px, 2.1vw, 40px); }
-.coverage-name {
-  font: 620 clamp(23px, 2.1vw, 40px)/1.18 var(--display-font);
-  letter-spacing: var(--display-tracking);
-}
 .coverage-description { margin-block-start: var(--gg-s3); font-size: var(--gg-fs-body); }
 .coverage-parts {
   display: grid;
@@ -48,8 +44,6 @@
 .coverage-parts li::before { content: ''; flex: none; width: 6px; aspect-ratio: 1; border-radius: 50%; background: var(--action-red); }
 .coverage-actions { display: grid; justify-items: start; gap: var(--gg-s3); padding-block-start: var(--gg-s4); border-block-start: 1px solid var(--rule); }
 .coverage-actions p { color: var(--gg-muted); }
-.coverage-request { justify-content: space-between; gap: var(--gg-s4); background: var(--action-red); color: var(--paper); font-size: max(16px, var(--control-size)); }
-.coverage-request:is(:hover, :focus-visible) { background: #a21f13; border-color: #a21f13; }
 .coverage-glass { font-size: var(--gg-fs-small); }
 .coverage-glass a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 650; }
 .coverage-glass a:hover { color: var(--action-red); }
@@ -57,9 +51,8 @@
   .coverage-layout { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 700px) {
-  .coverage-options { display: grid; grid-template-columns: .8fr 1fr 1fr; gap: var(--gg-s1); }
+  .coverage-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gg-s1); }
   .coverage-options .button { padding-inline: var(--gg-s1); white-space: normal; }
-  .coverage-request { width: 100%; }
 }
 .coverage-zones {
   display: grid;
@@ -84,6 +77,3 @@
 .coverage-zones input { flex: none; accent-color: var(--action-red); }
 .coverage-request:disabled { opacity: .6; cursor: default; }
 .coverage-visual figcaption { pointer-events: none; }
-@media (max-width: 700px) {
-  .coverage-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}

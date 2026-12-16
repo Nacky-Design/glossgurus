@@ -8,13 +8,6 @@
 }
 .tint-form { display: contents; }
 .tint-settings { grid-area: settings; min-width: 0; }
-.tint-settings h2 {
-  font: 620 clamp(23px, 2.15vw, 39px)/1.18 var(--display-font);
-  letter-spacing: var(--display-tracking);
-}
-@media (max-width: 360px) {
-  .tint-settings h2 { font-size: clamp(18px, 6.4vw, 23px); }
-}
 .tint-settings > p { margin-top: var(--gg-s2); font-size: var(--gg-fs-body); }
 .tint-shades {
   min-inline-size: 0;
@@ -164,8 +157,6 @@
 .tint-request { grid-area: request; min-width: 0; padding-block-start: var(--gg-s3); border-block-start: 1px solid var(--rule); }
 .tint-request > p { font-size: var(--gg-fs-body); color: var(--gg-muted); }
 .tint-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--gg-s2); margin-block-start: var(--gg-s3); }
-.tint-quote { justify-content: space-between; white-space: normal; text-align: start; background: var(--action-red); color: var(--paper); }
-.tint-quote:is(:hover, :focus-visible) { background: #a21f13; border-color: #a21f13; }
 .tint-share { width: var(--control-height); min-width: var(--gg-hotspot-target); padding-inline: 0; }
 .tint-message, .tint-url { grid-column: 1 / -1; min-width: 0; }
 .tint-message:empty { display: none; }
@@ -173,7 +164,7 @@
 .tint-url { min-height: var(--gg-hotspot-target); padding-inline: var(--gg-s2); border: 1px solid var(--rule); font-size: 16px; }
 
 @media (max-width: 900px) {
-  .tint { grid-template-columns: minmax(0, 1fr); grid-template-areas: "settings" "preview" "request"; }
+  .tint { grid-template-columns: minmax(0, 1fr); grid-template-areas: "preview" "settings" "request"; }
   .tint-scale { max-width: 480px; }
 }
 @media (max-width: 700px) {
@@ -192,11 +183,11 @@
   margin-top: 8px;
 }
 .tint-view .button { white-space: normal; }
-@media (max-width: 900px) {
-  .tint { grid-template-areas: "preview" "settings" "request"; }
-}
 @media (max-width: 600px) {
   .tint-view { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
   .tint-compare { width: 100%; }
   .tint-view .button { justify-content: center; }
+}
+@media (max-width: 360px) {
+  .tint-actions { grid-template-columns: minmax(0, 1fr); }
 }

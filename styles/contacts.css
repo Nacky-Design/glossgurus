@@ -1,21 +1,16 @@
 .contacts-page main { padding-block-start: var(--anchor-offset); }
-.contacts-container {
-  width: min(calc(100% - 2 * var(--page-edge)), var(--gg-ui-max));
-  margin-inline: auto;
-}
+.contacts-container { margin-inline: var(--page-edge); }
 .contacts-hero {
-  padding-block: clamp(24px, 3vw, 46px) clamp(28px, 4.2vw, 68px);
+  padding-block: var(--page-intro-top) var(--space-section);
   background: var(--showcase-surface);
 }
-.contacts-hero .crumbs { margin-block-end: clamp(16px, 1.9vw, 30px); }
 .contacts-location {
   display: grid;
   grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr);
-  align-items: center;
+  align-items: start;
   gap: clamp(24px, 4vw, 64px);
 }
 .contacts-heading { min-inline-size: 0; }
-.contacts-heading h1 { --section-title-size: clamp(39px, 5.65vw, 88px); }
 .contacts-address {
   margin-block: clamp(18px, 2.35vw, 34px) 10px;
   color: var(--ink);
@@ -49,8 +44,6 @@
 .contacts-actions .button { justify-content: center; }
 .contacts-actions .button-outline { background: var(--paper); }
 .contacts-actions .button-outline:is(:hover, :focus-visible) { background: var(--action-red); }
-.contacts-route { background: var(--action-red); color: var(--paper); }
-.contacts-route:is(:hover, :focus-visible) { background: #9f1d12; border-color: #9f1d12; }
 .contacts-photo {
   aspect-ratio: 1.48;
   overflow: clip;
@@ -64,7 +57,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: start;
   gap: clamp(24px, 4vw, 64px);
-  padding-block: clamp(36px, 5vw, 78px);
+  padding-block: var(--space-section);
 }
 .contacts-details h2 {
   --section-title-size: clamp(24px, 2.5vw, 42px);
