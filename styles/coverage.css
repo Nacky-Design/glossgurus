@@ -50,6 +50,9 @@
 .coverage-actions p { color: var(--gg-muted); }
 .coverage-request { justify-content: space-between; gap: var(--gg-s4); background: var(--action-red); color: var(--paper); font-size: max(16px, var(--control-size)); }
 .coverage-request:is(:hover, :focus-visible) { background: #a21f13; border-color: #a21f13; }
+.coverage-glass { font-size: var(--gg-fs-small); }
+.coverage-glass a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 650; }
+.coverage-glass a:hover { color: var(--action-red); }
 @media (max-width: 900px) {
   .coverage-layout { grid-template-columns: minmax(0, 1fr); }
 }

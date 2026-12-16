@@ -49,7 +49,7 @@
       "description_editorial": "Защита лобового стекла, панорамной крыши, фар и отдельных элементов.",
       "region_hint": "glass-front",
       "planned_path": "/uslugi/bronirovanie-stekol/",
-      "path_is_live": false,
+      "path_is_live": true,
       "source": "https://glossgurus.ru/",
       "source_type": "OFFICIAL_SITE",
       "source_verified_date": "2026-12-11",

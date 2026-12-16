@@ -6,7 +6,7 @@ import '../styles/coverage.css';
 import { services, imageFiles } from './services.js';
 import { initNavigation } from './navigation.js';
 import { initQuote } from './quote.js';
-import variants from '../content/landings/body-wrap.json';
+import { coverageVariants as variants, describeGlassZones, protectionPackage, protectionQuote, readProtection, saveProtection } from './protection-selection.js';
 
 const serviceId = document.body.dataset.service;
 const openQuote = initQuote(services, imageFiles, { defaultService: serviceId });
@@ -20,7 +20,15 @@ const details = section.querySelector('.coverage-description');
 const name = section.querySelector('.coverage-name');
 const parts = section.querySelector('.coverage-parts');
 const request = section.querySelector('.coverage-request');
+const glassSelection = section.querySelector('.coverage-glass-selected');
 let preview;
+
+function updateGlassSelection() {
+  const { labels, note } = describeGlassZones(readProtection().zones, preview);
+  const copy = [labels && 'Бронирование — ' + labels, note].filter(Boolean);
+  glassSelection.textContent = copy.length ? copy.join('. ') + '.' : '';
+  glassSelection.hidden = !copy.length;
+}
 
 function showPreview(variant) {
   preview = variant;
@@ -36,6 +44,7 @@ function showPreview(variant) {
     item.textContent = part;
     return item;
   }));
+  updateGlassSelection();
 }
 
 for (const variant of variants) {
@@ -52,12 +61,11 @@ for (const variant of variants) {
   controls.append(button);
 }
 
-showPreview(variants.find(variant => variant.id === (history.state?.coveragePreview ?? 'risk-areas')) ?? variants[1]);
+showPreview(protectionPackage(history.state?.coveragePreview ?? readProtection().packageId) ?? protectionPackage('risk-areas'));
+window.addEventListener('pageshow', updateGlassSelection);
 request.hidden = false;
-request.addEventListener('click', () => openQuote({
-  serviceId,
-  selection: {
-    summary: 'Выбранный пакет — ' + preview.title,
-    lines: ['Пакет — ' + preview.title],
-  },
-}));
+request.addEventListener('click', () => {
+  const draft = { ...readProtection(), packageId: preview.id };
+  saveProtection(draft);
+  openQuote(protectionQuote(draft));
+});
