@@ -6,10 +6,11 @@
   <title>Подбор услуг для автомобиля — GlossGurus</title>
   <meta name="description" content="Подберите услуги GlossGurus для своего автомобиля и запросите общий расчёт.">
   <link rel="icon" href="/glossgurus/assets/brand/glossgurus-original.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="/glossgurus/assets/picker-Claa5_mw.js"></script>
-  <link rel="modulepreload" crossorigin href="/glossgurus/assets/quote-CQVVjK4h.js">
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/quote-CFBwxF5z.css">
-<meta name="glossgurus-revision" content="25981ebf1ef118e39142a3f912f1e4b39d22e7b3">
+  <script type="module" crossorigin src="/glossgurus/assets/picker-C3sSA-f-.js"></script>
+  <link rel="modulepreload" crossorigin href="/glossgurus/assets/order-store-CKWsxlkM.js">
+  <link rel="modulepreload" crossorigin href="/glossgurus/assets/quote-6K-gJVt9.js">
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/quote-Dx2pLpEP.css">
+<meta name="glossgurus-revision" content="3f497b7239fef2f7d1fd69a2ee778afe8c416c6e">
 </head>
 <body class="selection-page">
   <main aria-labelledby="picker-page-title">
@@ -55,6 +56,15 @@
         <label>Модель<input name="model" maxlength="44" placeholder="Например, X5" autocomplete="off"></label>
         <label>Год выпуска<input name="year" type="number" min="1886" placeholder="2024" inputmode="numeric" autocomplete="off"></label>
       </div>
+      <section class="picker-photo">
+        <div class="picker-photo-controls">
+          <label>Фото автомобиля <span>(необязательно)</span><input type="file" accept="image/jpeg,image/png,image/webp"></label>
+          <p>JPG, PNG или WebP до 15 МБ. Фото открывается для сравнения в этой вкладке.</p>
+          <button class="button button-outline picker-photo-remove" type="button" hidden>Убрать фото</button>
+          <p class="picker-photo-status" role="status"></p>
+        </div>
+        <img class="picker-photo-image" alt="Ваш автомобиль" hidden>
+      </section>
       <div class="picker-actions">
         <a class="button button-outline" href="#goal" data-step="goal">Назад</a>
         <button class="button picker-primary" type="submit">Перейти к услугам <span aria-hidden="true">→</span></button>
@@ -66,11 +76,15 @@
     <div class="picker-stage-head">
       <div>
         <h2 id="picker-services-title" tabindex="-1">Выберите услуги</h2>
-        <p>Откройте нужную услугу, настройте её и сохраните в расчёте.</p>
+        <p>Настройте и сохраните одну услугу, затем выберите следующую.</p>
       </div>
       <button class="button button-outline picker-show-all" type="button" hidden>Все услуги</button>
     </div>
-    <div class="picker-service-list"></div>
+    <div class="picker-workspace">
+      <div class="picker-service-list" role="group" aria-label="Доступные услуги"></div>
+      <div class="picker-editor-slot" hidden></div>
+    </div>
+    <p class="picker-editor-status sr-only" role="status"></p>
     <div class="picker-actions"><a class="button button-outline" href="#vehicle" data-step="vehicle">К автомобилю</a></div>
   </section>
 
@@ -85,6 +99,7 @@
         <a href="#vehicle" data-step="vehicle">Изменить<span class="sr-only"> автомобиль</span></a>
       </div>
     </div>
+    <p class="picker-review-photo" hidden>При отправке письма добавьте фото автомобиля как вложение.</p>
     <p class="picker-empty">Добавьте услугу, чтобы подготовить запрос на расчёт.</p>
     <ul class="picker-review-list"></ul>
     <div class="picker-notice">

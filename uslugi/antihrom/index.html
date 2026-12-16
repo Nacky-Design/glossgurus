@@ -6,14 +6,16 @@
   <title>Антихром автомобиля в Москве — GlossGurus</title>
   <meta name="description" content="Подберите антихром для окантовки стёкол, молдингов, решётки и шильдиков. Запросите расчёт по отдельным деталям или по всему хрому на автомобиле.">
   <link rel="icon" href="/glossgurus/assets/brand/glossgurus-original.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="/glossgurus/assets/dechrome-OYbgB9y3.js"></script>
-  <link rel="modulepreload" crossorigin href="/glossgurus/assets/quote-CQVVjK4h.js">
-  <link rel="modulepreload" crossorigin href="/glossgurus/assets/navigation-DAik_3j_.js">
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/quote-CFBwxF5z.css">
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/navigation-qFOh7Z2S.css">
+  <script type="module" crossorigin src="/glossgurus/assets/order-store-CKWsxlkM.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/quote-6K-gJVt9.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/navigation-JW_XKbwN.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/service-page-Cn9j9FRp.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/dechrome-CYjK1m9C.js"></script>
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/quote-Dx2pLpEP.css">
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/navigation-B62Uu1Eq.css">
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-page-Cq3Uo7QY.css">
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/dechrome-D4MEASxe.css">
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/landing-DC4KVfky.css">
-<meta name="glossgurus-revision" content="25981ebf1ef118e39142a3f912f1e4b39d22e7b3">
+<meta name="glossgurus-revision" content="3f497b7239fef2f7d1fd69a2ee778afe8c416c6e">
 </head>
 <body class="service-page" data-service="dechrome">
   <header class="site-header">
@@ -23,7 +25,7 @@
       <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
         <div class="nav-services">
           <button class="services-trigger" type="button" aria-expanded="false" aria-controls="service-links">
-            Услуги <span class="nav-chevron" aria-hidden="true"></span>
+            <span class="services-label">Услуги <span class="service-count"></span></span><span class="nav-chevron" aria-hidden="true"></span>
           </button>
           <div class="nav-service-links" id="service-links" hidden>
             <div class="service-menu-head">
@@ -100,6 +102,15 @@
         <label>Модель<input name="model" maxlength="44" placeholder="Например, X5" autocomplete="off"></label>
         <label>Год выпуска<input name="year" type="number" min="1886" placeholder="2024" inputmode="numeric" autocomplete="off"></label>
       </div>
+      <section class="picker-photo">
+        <div class="picker-photo-controls">
+          <label>Фото автомобиля <span>(необязательно)</span><input type="file" accept="image/jpeg,image/png,image/webp"></label>
+          <p>JPG, PNG или WebP до 15 МБ. Фото открывается для сравнения в этой вкладке.</p>
+          <button class="button button-outline picker-photo-remove" type="button" hidden>Убрать фото</button>
+          <p class="picker-photo-status" role="status"></p>
+        </div>
+        <img class="picker-photo-image" alt="Ваш автомобиль" hidden>
+      </section>
       <div class="picker-actions">
         <a class="button button-outline" href="#goal" data-step="goal">Назад</a>
         <button class="button picker-primary" type="submit">Перейти к услугам <span aria-hidden="true">→</span></button>
@@ -111,11 +122,15 @@
     <div class="picker-stage-head">
       <div>
         <h2 id="picker-services-title" tabindex="-1">Выберите услуги</h2>
-        <p>Откройте нужную услугу, настройте её и сохраните в расчёте.</p>
+        <p>Настройте и сохраните одну услугу, затем выберите следующую.</p>
       </div>
       <button class="button button-outline picker-show-all" type="button" hidden>Все услуги</button>
     </div>
-    <div class="picker-service-list"></div>
+    <div class="picker-workspace">
+      <div class="picker-service-list" role="group" aria-label="Доступные услуги"></div>
+      <div class="picker-editor-slot" hidden></div>
+    </div>
+    <p class="picker-editor-status sr-only" role="status"></p>
     <div class="picker-actions"><a class="button button-outline" href="#vehicle" data-step="vehicle">К автомобилю</a></div>
   </section>
 
@@ -130,6 +145,7 @@
         <a href="#vehicle" data-step="vehicle">Изменить<span class="sr-only"> автомобиль</span></a>
       </div>
     </div>
+    <p class="picker-review-photo" hidden>При отправке письма добавьте фото автомобиля как вложение.</p>
     <p class="picker-empty">Добавьте услугу, чтобы подготовить запрос на расчёт.</p>
     <ul class="picker-review-list"></ul>
     <div class="picker-notice">
