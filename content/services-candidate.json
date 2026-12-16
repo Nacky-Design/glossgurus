@@ -101,7 +101,7 @@
       "description_editorial": "Антигравийная плёнка для экранов и пластиковых деталей салона.",
       "region_hint": "interior-detail",
       "planned_path": "/uslugi/okleyka-salona/",
-      "path_is_live": false,
+      "path_is_live": true,
       "source": "https://glossgurus.ru/",
       "source_type": "OFFICIAL_SITE",
       "source_verified_date": "2026-12-11",

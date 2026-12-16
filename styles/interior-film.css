@@ -1,0 +1,17 @@
+.interior-film-other {
+  display: grid;
+  gap: 6px;
+  margin-top: var(--gg-s4);
+  font-weight: 650;
+}
+.interior-film-other small { margin-inline-start: 5px; color: var(--gg-muted); font-size: var(--gg-fs-small); font-weight: 400; }
+.interior-film-other input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--gg-radius-md);
+  background: var(--paper);
+  font-size: max(16px, var(--gg-fs-small));
+  font-weight: 400;
+}

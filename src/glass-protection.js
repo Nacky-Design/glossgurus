@@ -2,6 +2,7 @@ import '../styles/site.css';
 import '../styles/navigation.css';
 import '../styles/closing.css';
 import '../styles/landing.css';
+import '../styles/service-selection.css';
 import '../styles/glass-protection.css';
 import { services, imageFiles } from './services.js';
 import { initNavigation } from './navigation.js';

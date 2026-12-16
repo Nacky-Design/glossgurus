@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Оклейка салона автомобиля защитной плёнкой в Москве — GlossGurus</title>
+  <meta name="description" content="Защитная плёнка для экранов и пластиковых деталей салона. Выберите детали, а мастер GlossGurus проверит совместимость и подготовит расчёт.">
+  <link rel="icon" href="/assets/brand/glossgurus-original.svg" type="image/svg+xml">
+  <script type="module" src="/src/interior-film.js"></script>
+</head>
+<body class="service-page" data-service="interior-film">
+  <!-- shared:header -->
+  <main id="top">
+    <div class="landing-intro">
+      <nav class="crumbs" aria-label="Хлебные крошки">
+        <a href="%BASE_URL%">Главная</a>
+        <a href="%BASE_URL%#selection">Услуги</a>
+        <span aria-current="page">Оклейка салона</span>
+      </nav>
+      <h1 class="section-title">Оклейка салона</h1>
+      <p>Подберём прозрачную плёнку для экранов и пластиковых деталей, которые легко поцарапать в повседневной эксплуатации.</p>
+    </div>
+
+    <section class="service-selection" id="interior-film-parts" aria-label="Подбор защиты деталей салона">
+      <figure class="service-selection-photo">
+        <img src="/assets/photos/interior-film.webp" width="640" height="603" fetchpriority="high" alt="Мастер укладывает прозрачную плёнку на глянцевый пластик центральной консоли">
+        <figcaption>Защитная плёнка на центральной консоли</figcaption>
+      </figure>
+
+      <form class="service-selection-form" id="interior-film-config" aria-labelledby="interior-film-title" hidden>
+        <h2 id="interior-film-title">Какие детали защитить?</h2>
+        <fieldset class="service-selection-options">
+          <legend class="sr-only">Детали салона</legend>
+          <label>
+            <input type="checkbox" name="part" value="display" aria-labelledby="interior-film-display" aria-describedby="interior-film-display-note">
+            <span><strong id="interior-film-display">Экран мультимедиа</strong><small id="interior-film-display-note">Проверим покрытие дисплея</small></span>
+          </label>
+          <label>
+            <input type="checkbox" name="part" value="console" aria-labelledby="interior-film-console" aria-describedby="interior-film-console-note">
+            <span><strong id="interior-film-console">Центральная консоль</strong><small id="interior-film-console-note">Пластик вокруг селектора и кнопок</small></span>
+          </label>
+          <label>
+            <input type="checkbox" name="part" value="door-trim" aria-labelledby="interior-film-door" aria-describedby="interior-film-door-note">
+            <span><strong id="interior-film-door">Вставки на дверях</strong><small id="interior-film-door-note">Пластиковый декор и накладки</small></span>
+          </label>
+        </fieldset>
+        <label class="interior-film-other">
+          <span>Другая деталь <small>необязательно</small></span>
+          <input type="text" name="other" maxlength="120" placeholder="Например, накладка приборной панели">
+        </label>
+        <p class="service-selection-note">Мастер проверит материал и форму деталей на вашей модели, затем уточнит стоимость.</p>
+        <button class="button service-selection-request" type="submit" aria-haspopup="dialog" aria-controls="quote"><span>Запросить консультацию</span><span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+
+    <section id="faq" class="gg-questions" aria-labelledby="questions-title">
+      <h2 class="section-title" id="questions-title">Частые вопросы</h2>
+      <div class="gg-answers">
+        <details><summary>Можно оклеить только одну деталь?</summary><p>Да, отметьте её в списке или опишите в поле «Другая деталь». Мастер проверит, можно ли оклеить выбранный элемент на вашем автомобиле.</p></details>
+        <details><summary>Как подбирают плёнку для экрана?</summary><p>Мастер смотрит на форму дисплея и покрытие его поверхности. По результатам осмотра согласуем, какая плёнка подходит для вашего экрана.</p></details>
+        <details><summary>От чего зависит стоимость?</summary><p>От размера и формы деталей, сложности доступа к краям и выбранной плёнки. Мастер уточнит цену после согласования списка работ.</p></details>
+      </div>
+    </section>
+
+    <section id="quote-section" class="gg-invite" aria-labelledby="invite-title">
+      <h2 class="section-title" id="invite-title">Обсудим ваш<br>автомобиль?</h2>
+      <div>
+        <p>В форме расчёта укажите марку, модель и год выпуска автомобиля. Это поможет подобрать плёнку для нужных деталей.</p>
+        <a class="button gg-request" href="#interior-film-parts">Выбрать детали <span aria-hidden="true">→</span></a>
+        <noscript><p><a href="mailto:tinting-msk@yandex.ru">Написать в студию</a></p></noscript>
+      </div>
+    </section>
+  </main>
+  <!-- shared:footer -->
+  <!-- shared:quote -->
+</body>
+</html>
