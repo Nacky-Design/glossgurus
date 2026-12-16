@@ -61,3 +61,29 @@
   .coverage-options .button { padding-inline: var(--gg-s1); white-space: normal; }
   .coverage-request { width: 100%; }
 }
+.coverage-zones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  border: 0;
+  min-inline-size: 0;
+  margin: 16px 0 0;
+  padding: 0;
+}
+.coverage-zones label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--rule);
+  border-radius: var(--gg-radius-sm);
+  cursor: pointer;
+}
+.coverage-zones label:has(:checked) { border-color: var(--action-red); }
+.coverage-zones input { flex: none; accent-color: var(--action-red); }
+.coverage-request:disabled { opacity: .6; cursor: default; }
+.coverage-visual figcaption { pointer-events: none; }
+@media (max-width: 700px) {
+  .coverage-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

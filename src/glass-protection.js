@@ -4,11 +4,12 @@ import '../styles/closing.css';
 import '../styles/landing.css';
 import '../styles/service-selection.css';
 import '../styles/glass-protection.css';
+import { createCarZonePreview } from './car-zone-preview.js';
 import { services, imageFiles } from './services.js';
 import { initNavigation } from './navigation.js';
 import { initQuote } from './quote.js';
 import { actionLabel, finishSelection, fromPicker } from './selection-entry.js';
-import { describeGlassZones, protectionPackage, protectionQuote, readProtection, saveProtection } from './protection-selection.js';
+import { describeGlassZones, protectionCoverage, protectionQuote, readProtection, saveProtection } from './protection-selection.js';
 
 const serviceId = document.body.dataset.service;
 const openQuote = initQuote(services, imageFiles, { defaultService: serviceId });
@@ -23,6 +24,11 @@ const headlightsNote = form.querySelector('#glass-headlights-note');
 const status = form.querySelector('.glass-status');
 const error = form.querySelector('.glass-error');
 const request = form.querySelector('.glass-request');
+const photo = document.querySelector('.glass-photo');
+const diagram = createCarZonePreview('front', options.map(option => option.value));
+photo.querySelector('img').replaceWith(diagram.element);
+photo.querySelector('figcaption').textContent = 'Схема зон защиты. Панорама обозначена на крыше.';
+
 let committed = readProtection();
 
 function checkedZones() {
@@ -38,9 +44,10 @@ function savePreview() {
 }
 
 function render() {
-  const coverage = protectionPackage(committed.packageId);
+  for (const option of options) diagram.show(option.value, option.checked ? .68 : 0);
+  const coverage = protectionCoverage(committed);
   packageRow.hidden = !coverage;
-  packageName.textContent = coverage ? `В расчёте PPF «${coverage.title}»` : '';
+  packageName.textContent = coverage ? `В расчёте защита кузова · ${coverage.title.toLowerCase()}` : '';
   const { note } = describeGlassZones(['headlights'], coverage);
   headlightsNote.textContent = note || 'Защита наружной поверхности оптики';
   request.firstElementChild.textContent = actionLabel(checkedZones().length || coverage ? 'Рассчитать выбранное' : 'Запросить консультацию');
@@ -77,7 +84,7 @@ form.addEventListener('submit', event => {
 });
 
 form.querySelector('.glass-remove').addEventListener('click', () => {
-  const draft = { ...readProtection(), packageId: '' };
+  const draft = { ...readProtection(), packageId: '', bodyZones: [] };
   if (!saveProtection(draft, 'body-wrap')) {
     error.textContent = 'Не получилось убрать пакет из расчёта.';
     error.hidden = false;

@@ -2,7 +2,7 @@ import '../styles/podbor.css';
 import { openEditor } from './picker-editor.js';
 import { services, imageFiles } from './services.js';
 import { readOrder, writeOrder } from './order-store.js';
-import { describeGlassZones, protectionPackage, readProtection } from './protection-selection.js';
+import { describeGlassZones, protectionCoverage, readProtection } from './protection-selection.js';
 import { describeMaintenance, readMaintenance } from './maintenance-selection.js';
 import { readDechrome } from './dechrome-selection.js';
 
@@ -129,7 +129,7 @@ export function initPicker(shell, {
   function describeOrder() {
     const items = order.draft.items;
     const configs = new Map(items.map(item => [item.serviceId, item.options.config]));
-    const coverage = protectionPackage(configs.get('body-wrap')?.packageId);
+    const coverage = protectionCoverage(configs.get('body-wrap'));
     const washType = configs.get('wash')?.washType ?? '';
     return items.map(item => {
       const { lines: saved, config } = item.options;

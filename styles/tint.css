@@ -6,6 +6,7 @@
   align-items: start;
   margin: 0 var(--page-edge) var(--space-section);
 }
+.tint-form { display: contents; }
 .tint-settings { grid-area: settings; min-width: 0; }
 .tint-settings h2 {
   font: 620 clamp(23px, 2.15vw, 39px)/1.18 var(--display-font);
@@ -175,4 +176,51 @@
 @media (max-width: 700px) {
   .tint-scale { gap: 0; }
   .tint-toolbar .button { padding-inline: var(--gg-s2); }
+}
+.tint-overview .car-zone-preview { --zone-highlight: #04070b; }
+.tint-overview .car-zone-preview > span { clip-path: inset(0 0 0 var(--cut)); }
+.tint-visual:is([data-view="front-car"], [data-view="rear-car"]) { aspect-ratio: 16 / 9; }
+.tint-shades[data-windows="windshield"] .tint-scale {
+  grid-template-columns: repeat(3, minmax(36px, 65px));
+}
+.tint-shades[data-windows="windshield"] > p {
+  color: var(--gg-muted);
+  font-size: var(--gg-fs-small);
+  margin-top: 8px;
+}
+.tint-view .button { white-space: normal; }
+@media (max-width: 900px) {
+  .tint { grid-template-areas: "preview" "settings" "request"; }
+}
+@media (max-width: 600px) {
+  .tint-view { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .tint-compare { width: 100%; }
+  .tint-view .button { justify-content: center; }
+}
+@media (max-width: 900px) and (min-height: 430px) {
+  .embedded-service:has(.tint) main { padding-block: 0; }
+  .embedded-service .tint {
+    box-sizing: border-box;
+    grid-template: "preview" auto "form" minmax(0, 1fr) / minmax(0, 1fr);
+    align-items: stretch;
+    height: 100dvh;
+    padding-block-start: 10px;
+    gap: 12px;
+  }
+  .embedded-service .tint-visual {
+    width: min(100%, 49dvh);
+    margin-inline: auto;
+  }
+  .embedded-service .tint-toolbar { margin-block-end: 8px; }
+  .embedded-service .tint-form {
+    grid-area: form;
+    min-width: 0;
+    display: block;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    border-block-start: 1px solid var(--rule);
+    padding: 10px 8px 18px 0;
+  }
+  .embedded-service .tint-request { margin-block-start: 14px; }
 }

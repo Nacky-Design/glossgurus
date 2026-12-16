@@ -1,7 +1,16 @@
 import coverageVariants from '../content/landings/body-wrap.json';
-import { readOrder, setOrderItems } from './order-store.js';
+import { editorSession, readOrder, setOrderItems } from './order-store.js';
 
 export { coverageVariants };
+
+export const bodyProtectionZones = {
+  hood: 'Капот',
+  'front-bumper': 'Передний бампер',
+  fenders: 'Передние крылья',
+  mirrors: 'Корпуса зеркал',
+  headlights: 'Фары',
+  sills: 'Пороги',
+};
 
 const legacyKey = 'glossgurus.protection.v1';
 const zoneLabels = {
@@ -14,9 +23,17 @@ export function protectionPackage(id) {
   return coverageVariants.find(variant => variant.id === id);
 }
 
+export function protectionCoverage(draft) {
+  return protectionPackage(draft?.packageId) ?? (draft?.bodyZones?.length ? {
+    title: 'Отдельные детали',
+    headlightScope: draft.bodyZones.includes('headlights') ? 'included' : 'excluded',
+  } : undefined);
+}
+
 function normalizeProtection(draft) {
   return {
     packageId: protectionPackage(draft?.packageId)?.id ?? '',
+    bodyZones: Array.isArray(draft?.bodyZones) ? Object.keys(bodyProtectionZones).filter(id => draft.bodyZones.includes(id)) : [],
     zones: Array.isArray(draft?.zones) ? Object.keys(zoneLabels).filter(id => draft.zones.includes(id)) : [],
   };
 }
@@ -26,6 +43,7 @@ export function readProtection() {
   const body = choices.find(item => item.serviceId === 'body-wrap');
   const glass = choices.find(item => item.serviceId === 'glass-protection');
   const current = { ...body?.options.config, ...glass?.options.config };
+  if (editorSession) return normalizeProtection(current);
   try {
     const legacy = sessionStorage.getItem(legacyKey);
     if (legacy) {
@@ -42,12 +60,16 @@ export function readProtection() {
 export function saveProtection(draft, serviceId) {
   const normalized = normalizeProtection(draft);
   const coverage = protectionPackage(normalized.packageId);
-  const { zones } = normalized;
+  const { zones, bodyZones } = normalized;
   const changes = {
     'body-wrap': coverage ? {
       config: { packageId: coverage.id },
       parts: coverage.headlightScope === 'excluded' ? ['hood'] : ['body-paint', 'headlights'],
       lines: ['Пакет — ' + coverage.title],
+    } : bodyZones.length ? {
+      config: { bodyZones },
+      parts: bodyZones,
+      lines: ['Детали — ' + bodyZones.map(id => bodyProtectionZones[id]).join(', ')],
     } : null,
     'glass-protection': zones.length || draft.consultation ? {
       config: { zones },
@@ -64,23 +86,26 @@ export function describeGlassZones(zones, coverage) {
   const labels = separate.map(id => zoneLabels[id]).join(', ');
   let note = '';
   if (zones.includes('headlights')) {
-    if (headlightScope === 'included') note = `Фары учтены в пакете «${coverage.title}»`;
+    if (headlightScope === 'included' && coverage.title === 'Отдельные детали') note = 'Фары уже учтены в защите кузова';
+    else if (headlightScope === 'included') note = `Фары учтены в пакете «${coverage.title}»`;
     if (headlightScope === 'review') note = `Защита фар — сверить с пакетом «${coverage.title}» и учесть один раз`;
   }
   return { labels, note };
 }
 
 export function protectionQuote(draft) {
-  const { packageId, zones } = normalizeProtection(draft);
-  const coverage = protectionPackage(packageId);
+  const normalized = normalizeProtection(draft);
+  const { packageId, bodyZones, zones } = normalized;
+  const coverage = protectionCoverage(normalized);
   const serviceId = coverage ? 'body-wrap' : 'glass-protection';
   if (!coverage && !zones.length) return { serviceId };
 
   const { labels, note } = describeGlassZones(zones, coverage);
   const lines = [];
-  if (coverage) lines.push('Пакет — ' + coverage.title);
+  if (packageId) lines.push('Пакет — ' + coverage.title);
+  else if (bodyZones.length) lines.push('Детали — ' + bodyZones.map(id => bodyProtectionZones[id]).join(', '));
   if (labels) lines.push((coverage ? 'Бронирование — ' : 'Зоны — ') + labels);
   if (note) lines.push(note);
-  const summary = coverage && lines.length === 1 ? 'Выбранный пакет — ' + coverage.title : lines.join('. ') + '.';
+  const summary = packageId && lines.length === 1 ? 'Выбранный пакет — ' + coverage.title : lines.join('. ') + '.';
   return { serviceId, selection: { summary, lines } };
 }

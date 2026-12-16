@@ -24,3 +24,4 @@
 }
 .glass-package :is(a, button):hover { color: var(--action-red); }
 .glass-error { margin-block: 12px; color: var(--action-red); font-size: var(--gg-fs-small); }
+.glass-photo .car-zone-preview > img { aspect-ratio: 16 / 9; border-radius: inherit; }
