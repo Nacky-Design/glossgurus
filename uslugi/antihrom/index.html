@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Антихром автомобиля в Москве — GlossGurus</title>
+  <meta name="description" content="Подберите антихром для окантовки стёкол, молдингов, решётки и шильдиков. Запросите расчёт по отдельным деталям или по всему хрому на автомобиле.">
+  <link rel="icon" href="/assets/brand/glossgurus-original.svg" type="image/svg+xml">
+  <script type="module" src="/src/dechrome.js"></script>
+</head>
+<body class="service-page" data-service="dechrome">
+  <!-- shared:header -->
+  <main id="top">
+    <div class="landing-intro">
+      <nav class="crumbs" aria-label="Хлебные крошки">
+        <a href="%BASE_URL%">Главная</a>
+        <a href="%BASE_URL%#selection">Услуги</a>
+        <span aria-current="page">Антихром</span>
+      </nav>
+      <h1 class="section-title">Антихром</h1>
+      <p>Оформим хромированные детали в чёрном цвете. Можно начать с окантовки стёкол или подобрать финиш для всей отделки.</p>
+    </div>
+
+    <section class="dechrome" id="dechrome-config" aria-label="Подбор антихрома">
+      <figure class="dechrome-photo">
+        <img src="/assets/photos/dechrome.webp" width="621" height="621" fetchpriority="high" alt="Мастер укладывает чёрную плёнку на окантовку боковых стёкол">
+        <figcaption>Чёрная окантовка боковых стёкол</figcaption>
+      </figure>
+
+      <form class="dechrome-config" aria-labelledby="dechrome-title" hidden>
+        <h2 id="dechrome-title">Выберите детали</h2>
+        <p class="dechrome-saved" role="status" hidden></p>
+
+        <fieldset class="dechrome-modes">
+          <legend>Объём работ</legend>
+          <label><input type="radio" name="mode" value="selected-parts"><span>Отдельные детали</span></label>
+          <label><input type="radio" name="mode" value="all-trim-quote"><span>Вся хромированная отделка</span></label>
+          <label><input type="radio" name="mode" value="consultation"><span>Помощь с выбором</span></label>
+        </fieldset>
+
+        <fieldset class="dechrome-parts" aria-describedby="dechrome-error" hidden disabled>
+          <legend>Что оформить в чёрном цвете?</legend>
+          <label><input type="checkbox" name="parts" value="window-trim"><span>Окантовка стёкол</span></label>
+          <label><input type="checkbox" name="parts" value="door-trim"><span>Молдинги дверей</span></label>
+          <label><input type="checkbox" name="parts" value="grille"><span>Декор решётки</span></label>
+          <label><input type="checkbox" name="parts" value="badges"><span>Эмблемы и шильдики</span></label>
+        </fieldset>
+        <p class="dechrome-error" id="dechrome-error" role="alert" hidden></p>
+
+        <div class="dechrome-finish">
+          <label for="dechrome-finish">Финиш</label>
+          <select id="dechrome-finish" name="finish">
+            <option value="">Помогите подобрать</option>
+            <option value="gloss">Глянец</option>
+            <option value="satin">Сатин</option>
+            <option value="matte">Мат</option>
+          </select>
+        </div>
+
+        <p class="dechrome-note">Мастер проверит, какие детали можно оклеить на вашем автомобиле, и рассчитает стоимость.</p>
+        <button class="button dechrome-quote" type="submit"><span>Запросить консультацию</span><span aria-hidden="true">→</span></button>
+        <div class="dechrome-actions">
+          <a class="dechrome-return" href="%BASE_URL%uslugi/izmenenie-vneshnego-vida/#vinyl" hidden>Вернуться к виниловой оклейке</a>
+          <button class="dechrome-remove" type="button" hidden>Убрать антихром из расчёта</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="dechrome-process" id="process" aria-labelledby="process-title">
+      <h2 class="section-title" id="process-title">Как делаем антихром</h2>
+      <ol class="gg-stages">
+        <li><h3>Осмотр деталей</h3><p>Смотрим состояние покрытия, форму элементов и доступ к краям.</p></li>
+        <li><h3>Подбор финиша</h3><p>Сравниваем глянец, сатин и мат с цветом кузова и остальной отделкой.</p></li>
+        <li><h3>Оклейка и проверка</h3><p>Готовим поверхность, укладываем плёнку и проверяем стыки и углы.</p></li>
+      </ol>
+    </section>
+
+    <section id="faq" class="gg-questions" aria-labelledby="questions-title">
+      <h2 class="section-title" id="questions-title">Частые вопросы</h2>
+      <div class="gg-answers">
+        <details><summary>Можно убрать хром только вокруг окон?</summary><p>Да, в подборе отметьте «Окантовка стёкол». Мастер проверит геометрию и состояние деталей на вашем автомобиле.</p></details>
+        <details><summary>Почему стоимость уточняет мастер?</summary><p>Цена зависит от количества элементов, состояния покрытия и сложности формы. Перед работой согласуем перечень деталей и материал.</p></details>
+        <details><summary>Можно совместить антихром с оклейкой кузова?</summary><p>Да. Выберите цвет кузова и настройте антихром со страницы виниловой оклейки, чтобы запросить оба расчёта одним письмом.</p></details>
+      </div>
+    </section>
+
+    <section id="quote-section" class="gg-invite" aria-labelledby="invite-title">
+      <h2 class="section-title" id="invite-title">Обсудим ваш<br>автомобиль?</h2>
+      <div>
+        <p>Расскажите, какую отделку хочется изменить. Поможем подобрать финиш под цвет кузова.</p>
+        <a class="button gg-request" href="#dechrome-config">Подобрать антихром <span aria-hidden="true">→</span></a>
+        <noscript><p><a href="mailto:tinting-msk@yandex.ru">Написать в студию</a></p></noscript>
+      </div>
+    </section>
+  </main>
+  <!-- shared:footer -->
+  <!-- shared:quote -->
+</body>
+</html>

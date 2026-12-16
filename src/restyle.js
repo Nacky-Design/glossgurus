@@ -6,6 +6,7 @@ import '../styles/restyle.css';
 import { services, imageFiles } from './services.js';
 import { initNavigation } from './navigation.js';
 import { initQuote } from './quote.js';
+import { describeDechrome, readDechrome, writeDechrome } from './dechrome-selection.js';
 
 const serviceId = document.body.dataset.service;
 const openQuote = initQuote(services, imageFiles, { defaultService: serviceId });
@@ -20,6 +21,10 @@ const customValue = vinyl.querySelector('[data-custom-value]');
 const quoteLabel = vinyl.querySelector('.vinyl-quote span');
 const reset = vinyl.querySelector('.vinyl-reset');
 const result = vinyl.querySelector('.vinyl-result p');
+const dechromeToggle = vinyl.querySelector('.vinyl-extra');
+const dechromeState = vinyl.querySelector('.vinyl-dechrome-state');
+const dechromeLink = vinyl.querySelector('.vinyl-dechrome-link');
+let dechrome = readDechrome();
 
 for (const swatch of form.querySelectorAll('.vinyl-palette input')) {
   swatch.parentElement.style.setProperty('--swatch', swatch.value);
@@ -40,7 +45,6 @@ function updatePreview() {
   const finish = fields.finish.value;
   const coverage = fields.coverage.value;
   const hasCustom = color === 'custom';
-  const hasSelection = Boolean(color || finish || coverage || fields.dechrome.checked);
   const parts = fields.parts.closest('label');
   fields.custom.disabled = !hasCustom;
   customValue.hidden = !hasCustom;
@@ -52,12 +56,17 @@ function updatePreview() {
   vinyl.removeAttribute('data-original');
   original.disabled = !color;
   original.setAttribute('aria-pressed', 'false');
-  reset.disabled = !hasSelection;
-  quoteLabel.textContent = hasSelection ? 'Рассчитать этот вариант' : 'Запросить консультацию';
+  updateQuoteControls();
   const colorLabel = hasCustom ? customValue.textContent : form.querySelector('[name="color"]:checked')?.nextElementSibling.textContent;
   const finishLabel = form.querySelector('[name="finish"]:checked')?.nextElementSibling.textContent;
   const sample = [colorLabel, finishLabel].filter(Boolean).join(' · ');
   result.textContent = sample ? `${sample}. Сверим с образцами плёнок в студии.` : 'Цвет и финиш можно сверить на образцах в студии.';
+}
+
+function updateQuoteControls() {
+  const hasVinylSelection = Boolean(fields.color.value || fields.finish.value || fields.coverage.value || fields.dechrome.checked);
+  reset.disabled = !hasVinylSelection;
+  quoteLabel.textContent = hasVinylSelection || dechrome ? 'Рассчитать этот вариант' : 'Запросить консультацию';
 }
 
 function savePreview() {
@@ -71,6 +80,34 @@ function savePreview() {
   };
   history.replaceState({ ...history.state, vinylPreview }, '');
 }
+
+function syncDechrome() {
+  dechrome = readDechrome();
+  if (dechrome && fields.dechrome.checked) {
+    fields.dechrome.checked = false;
+    savePreview();
+  }
+  dechromeToggle.hidden = Boolean(dechrome);
+  dechromeState.hidden = !dechrome;
+  dechromeState.textContent = dechrome ? `Антихром · ${describeDechrome(dechrome)}` : '';
+  const label = dechrome ? 'Изменить' : 'Настроить';
+  dechromeLink.firstElementChild.textContent = label;
+  dechromeLink.setAttribute('aria-label', label + ' антихром');
+  updateQuoteControls();
+}
+
+dechromeLink.addEventListener('click', event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  history.replaceState({ ...history.state, returningFromDechrome: true }, '');
+});
+
+window.addEventListener('pageshow', () => {
+  syncDechrome();
+  if (!history.state?.returningFromDechrome) return;
+  const { returningFromDechrome, ...state } = history.state;
+  history.replaceState(state, '');
+  dechromeLink.focus({ preventScroll: true });
+});
 
 form.addEventListener('input', event => {
   if (event.target !== fields.parts) updatePreview();
@@ -100,8 +137,11 @@ form.addEventListener('submit', event => {
   if (finish) lines.push('Финиш — ' + finish.nextElementSibling.textContent);
   if (fields.coverage.value) lines.push('Объём — ' + fields.coverage.selectedOptions[0].textContent);
   if (fields.coverage.value === 'particular-parts' && parts) lines.push('Детали — ' + parts);
-  if (fields.dechrome.checked) lines.push('Дополнительно — обсудить антихром');
-  openQuote({ serviceId, selection: lines.length ? { summary: lines.join('. ') + '.', lines } : undefined });
+  const extra = dechrome ?? (fields.dechrome.checked ? { mode: 'consultation', parts: [], finish: '' } : null);
+  if (extra && !dechrome && writeDechrome(extra)) syncDechrome();
+  const quoteService = extra && !lines.length ? 'dechrome' : serviceId;
+  if (extra) lines.push((quoteService === 'dechrome' ? 'Отделка — ' : 'Антихром — ') + describeDechrome(extra));
+  openQuote({ serviceId: quoteService, selection: lines.length ? { summary: lines.join('. ') + '.', lines } : undefined });
 });
 
 const reference = vinyl.querySelector('.vinyl-reference');
@@ -153,6 +193,7 @@ removePhoto.addEventListener('click', () => {
 });
 
 updatePreview();
+syncDechrome();
 form.hidden = false;
 reference.hidden = false;
 original.hidden = false;

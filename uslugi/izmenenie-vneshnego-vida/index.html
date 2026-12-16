@@ -83,7 +83,13 @@
           <label class="vinyl-parts" hidden>Какие детали?
             <input type="text" name="parts" maxlength="160" placeholder="Например, крыша и корпуса зеркал">
           </label>
-          <label class="vinyl-extra"><input type="checkbox" name="dechrome"><span>Обсудить антихром</span></label>
+          <div class="vinyl-dechrome">
+            <div>
+              <label class="vinyl-extra"><input type="checkbox" name="dechrome"><span>Обсудить антихром</span></label>
+              <p class="vinyl-dechrome-state" hidden></p>
+            </div>
+            <a class="vinyl-dechrome-link" href="%BASE_URL%uslugi/antihrom/?from=vinyl#dechrome-config" aria-label="Настроить антихром"><span>Настроить</span><span aria-hidden="true">→</span></a>
+          </div>
         </div>
 
         <div class="vinyl-result" aria-live="polite"><span class="vinyl-sample" aria-hidden="true"></span><p>Цвет и финиш можно сверить на образцах в студии.</p></div>

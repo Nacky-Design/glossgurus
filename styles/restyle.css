@@ -152,8 +152,22 @@
 }
 .vinyl-parts { margin-top: 8px; font-size: var(--gg-fs-small); }
 .vinyl-parts input { display: block; margin-top: 3px; }
-.vinyl-extra { justify-self: start; font-size: var(--gg-fs-small); }
+.vinyl-dechrome { display: flex; justify-content: space-between; align-items: center; gap: 0 8px; }
+.vinyl-extra { font-size: var(--gg-fs-small); }
 .vinyl-extra input { width: 17px; height: 17px; }
+.vinyl-dechrome-state { padding-block: 8px; font-size: var(--gg-fs-small); overflow-wrap: anywhere; }
+.vinyl-dechrome-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  min-height: 44px;
+  padding-inline: 8px;
+  border-radius: var(--gg-radius-pill);
+  font-size: var(--gg-fs-small);
+  font-weight: 650;
+}
+.vinyl-dechrome-link:hover, .vinyl-dechrome-link:focus-visible { background: var(--action-red); color: var(--paper); }
 .vinyl-result {
   display: flex;
   align-items: center;
