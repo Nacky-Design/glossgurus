@@ -3,16 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="glossgurus-revision" content="3ca7008e86666706511bf31a947ceccc621dd405">
+  <meta name="glossgurus-revision" content="d0d3d3e4f0ea74266ef2c86564912d96cdfc44d6">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Виниловая оклейка автомобиля в Москве — GlossGurus</title>
   <meta name="description" content="Примерьте новый цвет кузова на BMW M4. Выберите оттенок, финиш и объём виниловой оклейки и запросите расчёт в GlossGurus.">
   <link rel="icon" href="/glossgurus/preview/assets/brand/glossgurus-original.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="/glossgurus/preview/assets/restyle-wzNp4BYr.js"></script>
-  <link rel="modulepreload" crossorigin href="/glossgurus/preview/assets/quote-BZYaZeG0.js">
-  <link rel="modulepreload" crossorigin href="/glossgurus/preview/assets/navigation-t2Iqe_su.js">
-  <link rel="modulepreload" crossorigin href="/glossgurus/preview/assets/dechrome-selection-CfJWPrn4.js">
-  <link rel="stylesheet" crossorigin href="/glossgurus/preview/assets/quote-Crcc-gHg.css">
+  <script type="module" crossorigin src="/glossgurus/preview/assets/restyle-C_C5rzNZ.js"></script>
+  <link rel="modulepreload" crossorigin href="/glossgurus/preview/assets/quote-CLJW_0fF.js">
+  <link rel="modulepreload" crossorigin href="/glossgurus/preview/assets/navigation-Btvpb8rj.js">
+  <link rel="stylesheet" crossorigin href="/glossgurus/preview/assets/quote-Ckgwyg3C.css">
   <link rel="stylesheet" crossorigin href="/glossgurus/preview/assets/navigation-DDCi6na6.css">
   <link rel="stylesheet" crossorigin href="/glossgurus/preview/assets/restyle-DGpohWVE.css">
   <link rel="stylesheet" crossorigin href="/glossgurus/preview/assets/landing-DXEQckeb.css">
@@ -58,6 +57,98 @@
       </div>
     </div>
   </header>
+
+  <template id="picker-template">
+    <dialog class="picker-dialog" aria-labelledby="picker-title">
+      <div class="picker-shell">
+  <header class="picker-header">
+    <img src="/glossgurus/preview/assets/brand/glossgurus-original.svg" alt="GlossGurus" width="153" height="47">
+    <p id="picker-title">Подбор услуг</p>
+    <a class="button button-outline picker-close" href="/glossgurus/preview/" aria-label="На главную">
+      <span>На главную</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </a>
+  </header>
+
+  <nav class="picker-steps" aria-label="Шаги подбора">
+    <a href="#goal" data-step="goal" aria-current="step"><span aria-hidden="true">01</span> Задача</a>
+    <a href="#vehicle" data-step="vehicle"><span aria-hidden="true">02</span> Автомобиль</a>
+    <a href="#services" data-step="services"><span aria-hidden="true">03</span> Услуги</a>
+    <a href="#review" data-step="review"><span aria-hidden="true">04</span> Расчёт</a>
+  </nav>
+
+  <section class="picker-stage" data-stage="goal" aria-labelledby="picker-goal-title">
+    <div class="picker-stage-head">
+      <div>
+        <h2 id="picker-goal-title" tabindex="-1">Что хотите сделать<br class="picker-goal-break"> с автомобилем?</h2>
+        <p>Выберите задачу, чтобы увидеть подходящие услуги.</p>
+      </div>
+      <button class="button button-outline picker-all" type="button" data-goal="all">Посмотреть все услуги <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="picker-goals"></div>
+  </section>
+
+  <section class="picker-stage" data-stage="vehicle" aria-labelledby="picker-vehicle-title" hidden>
+    <div class="picker-stage-head">
+      <div>
+        <h2 id="picker-vehicle-title" tabindex="-1">Ваш автомобиль</h2>
+        <p>По марке и модели мастер сможет уточнить состав работ. Поля можно оставить пустыми.</p>
+      </div>
+    </div>
+    <form class="picker-vehicle" id="picker-vehicle">
+      <div class="picker-vehicle-fields">
+        <label>Марка<input name="brand" maxlength="32" placeholder="Например, BMW" autocomplete="off"></label>
+        <label>Модель<input name="model" maxlength="44" placeholder="Например, X5" autocomplete="off"></label>
+        <label>Год выпуска<input name="year" type="number" min="1886" placeholder="2024" inputmode="numeric" autocomplete="off"></label>
+      </div>
+      <div class="picker-actions">
+        <a class="button button-outline" href="#goal" data-step="goal">Назад</a>
+        <button class="button picker-primary" type="submit">Перейти к услугам <span aria-hidden="true">→</span></button>
+      </div>
+    </form>
+  </section>
+
+  <section class="picker-stage" data-stage="services" aria-labelledby="picker-services-title" hidden>
+    <div class="picker-stage-head">
+      <div>
+        <h2 id="picker-services-title" tabindex="-1">Выберите услуги</h2>
+        <p>Откройте нужную услугу, настройте её и сохраните в расчёте.</p>
+      </div>
+      <button class="button button-outline picker-show-all" type="button" hidden>Все услуги</button>
+    </div>
+    <div class="picker-service-list"></div>
+    <div class="picker-actions"><a class="button button-outline" href="#vehicle" data-step="vehicle">К автомобилю</a></div>
+  </section>
+
+  <section class="picker-stage" data-stage="review" aria-labelledby="picker-review-title" hidden>
+    <div class="picker-stage-head">
+      <div>
+        <h2 id="picker-review-title" tabindex="-1">Ваш расчёт</h2>
+        <p class="picker-review-hint">Мастер проверит выбранные работы и подтвердит стоимость.</p>
+      </div>
+      <div class="picker-summary-car">
+        <p>Автомобиль <strong id="picker-car">Уточнить с мастером</strong></p>
+        <a href="#vehicle" data-step="vehicle">Изменить<span class="sr-only"> автомобиль</span></a>
+      </div>
+    </div>
+    <p class="picker-empty">Добавьте услугу, чтобы подготовить запрос на расчёт.</p>
+    <ul class="picker-review-list"></ul>
+    <div class="picker-notice">
+      <p class="picker-status" role="status"></p>
+      <button class="picker-undo" type="button" hidden>Вернуть услугу</button>
+    </div>
+    <div class="picker-actions"><a class="button button-outline" href="#services" data-step="services">Добавить услугу <span aria-hidden="true">→</span></a></div>
+  </section>
+
+  <aside class="picker-summary" aria-label="Действия с расчётом" hidden>
+    <p class="picker-summary-count"></p>
+    <a class="button picker-primary picker-review-link" href="#review" data-step="review" hidden>Проверить выбор <span aria-hidden="true">→</span></a>
+    <button class="button picker-primary picker-send" type="button" hidden>Запросить расчёт <span aria-hidden="true">→</span></button>
+  </aside>
+</div>
+
+    </dialog>
+  </template>
 
   <main id="top">
     <div class="landing-intro">
@@ -255,7 +346,7 @@
             <button type="submit" class="button button-dark">Подготовить письмо <span class="icon-diagonal" aria-hidden="true"></span></button>
             <p class="quote-hint" role="status">Форма подготовит письмо для отправки в студию.</p>
             <a class="text-link quote-email" target="_blank" rel="noopener noreferrer" hidden>Открыть письмо в почте <span class="icon-diagonal" aria-hidden="true"></span></a>
-            <a class="text-link quote-order-link" href="/glossgurus/preview/podbor/?from=site#review" hidden>Перейти к общему расчёту <span aria-hidden="true">→</span></a>
+            <a class="text-link quote-order-link" id="quote-picker" data-picker-origin href="/glossgurus/preview/podbor/?from=site#review" hidden>Перейти к общему расчёту <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
