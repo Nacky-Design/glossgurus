@@ -6,13 +6,13 @@
   <meta name="description" content="GlossGurus — студия детейлинга в Москве. Защита кузова, полировка и уход за салоном.">
   <title>GlossGurus — студия детейлинга в Москве</title>
   <link rel="icon" href="/glossgurus/assets/brand/glossgurus-original.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="/glossgurus/assets/home-BMz60KM2.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/home-CQLmx4my.js"></script>
   <link rel="modulepreload" crossorigin href="/glossgurus/assets/order-store-Dl9GfFJ2.js">
-  <link rel="modulepreload" crossorigin href="/glossgurus/assets/quote-C690vy6-.js">
-  <link rel="modulepreload" crossorigin href="/glossgurus/assets/navigation-B-Ega4Gw.js">
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/quote-wtoVJtqS.css">
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/navigation-Cb27cJvs.css">
-<meta name="glossgurus-revision" content="06cd67afe7836bb01d5e6d8fca3d7054f531dc02">
+  <link rel="modulepreload" crossorigin href="/glossgurus/assets/quote-DUp72iK4.js">
+  <link rel="modulepreload" crossorigin href="/glossgurus/assets/navigation-CxAeMG4o.js">
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/quote-D05Dh7cv.css">
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/navigation-prO-uxbs.css">
+<meta name="glossgurus-revision" content="7018c7a569fef529d591d5793ad8a2a78dc1a214">
 </head>
 <body>
   <header class="site-header">
@@ -258,7 +258,11 @@
         <div class="service-summary" data-reveal>
           <span class="direction-step" id="direction-step" aria-hidden="true">01 <span>/ 04</span></span>
           <div class="service-summary-copy"><h3 id="service-title">Защитить кузов</h3><p id="service-description">Плёнка защищает лакокрасочное покрытие от сколов, царапин и дорожных воздействий.</p></div>
-          <button class="button button-light" id="service-pick" type="button" aria-haspopup="dialog" aria-controls="quote">Подробнее <span aria-hidden="true">→</span></button>
+          <div class="carkviz-actions">
+            <a class="button button-light" id="carkviz-launch" href="/glossgurus/carkviz-demo/">Настроить свой автомобиль <span aria-hidden="true">→</span></a>
+
+            <button class="button carkviz-details" id="service-pick" type="button" aria-haspopup="dialog" aria-controls="quote">Подробнее</button>
+          </div>
         </div>
       </div>
     </section>
@@ -386,16 +390,7 @@
     </section>
   </main>
 
-  <aside class="gg-photo-banner" aria-labelledby="photo-banner-title">
-    <div>
-      <h2 class="section-title" id="photo-banner-title">Примерьте изменения на своём авто</h2>
-      <p>Добавьте фото, чтобы посмотреть, как изменится цвет кузова, стёкол или отделки.</p>
-    </div>
-    <div class="gg-photo-banner-actions">
-      <a class="button button-primary" href="/glossgurus/podbor/?from=site#photo" id="photo-banner-picker" data-picker-origin>Добавить фото <span aria-hidden="true">→</span></a>
-      <a class="button button-outline" href="/glossgurus/podbor/?from=site" id="photo-banner-services" data-picker-origin>Подобрать услуги без фото</a>
-    </div>
-  </aside>
+  
   <footer id="contacts" class="gg-closing" aria-label="Контакты и ссылки GlossGurus">
     <nav class="gg-reviews" aria-label="Отзывы клиентов">
       <a href="https://www.avito.ru/brands/i60992910" target="_blank" rel="noopener noreferrer">
@@ -417,6 +412,7 @@
       <nav class="gg-section-directory" aria-label="Разделы сайта">
         <h2>GlossGurus</h2>
         <a href="/glossgurus/podbor/?from=site" id="footer-picker" data-picker-origin>Подобрать услугу</a>
+        <a href="/glossgurus/podbor/?from=site#photo" id="footer-photo" data-picker-origin>Примерить на своём фото</a>
         <a href="#works">Наши работы</a>
         <a href="#studio">Как проходит оклейка</a>
         <a href="#faq">Вопросы и ответы</a>
@@ -446,6 +442,18 @@
       <a href="#top">Наверх <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
+  <dialog class="carkviz-dialog" id="carkviz-dialog" aria-labelledby="carkviz-dialog-title">
+    <div class="carkviz-dialog-header">
+      <h2 id="carkviz-dialog-title">Демо CarKviz</h2>
+      <a class="carkviz-standalone" target="_blank" rel="noopener">Открыть отдельно</a>
+      <form method="dialog">
+        <button class="button button-outline carkviz-close" aria-label="Закрыть демонстрацию" autofocus>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </form>
+    </div>
+    <iframe title="Демонстрация настройки автомобиля"></iframe>
+  </dialog>
 
 
   <dialog class="map-dialog" id="studio-map" aria-labelledby="map-title">
