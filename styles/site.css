@@ -59,16 +59,6 @@ img { display: block; }
 .hero-frame :is(img, video) { display: block; object-fit: cover; object-position: center; }
 .hero-poster { z-index: 1; transition: opacity var(--gg-t-ui) var(--gg-ease-ui); }
 .hero[data-film-visible] .hero-poster { opacity: 0; }
-.hero-play {
-  position: absolute;
-  z-index: 1;
-  inset: 50% auto auto 50%;
-  transform: translate(-50%, -50%);
-  pointer-events: auto;
-  background: var(--ink);
-  color: #fff;
-}
-.hero-play::before { content: ''; border-block: 5px solid transparent; border-inline-start: 8px solid currentColor; }
 .hero::after {
   content: '';
   position: absolute;

@@ -10,28 +10,16 @@ function filmName() {
 
 export function initHeroFilm(hero) {
   const video = hero.querySelector('.hero-film');
-  const playButton = hero.querySelector('.hero-play');
   const intro = document.querySelector('.intro');
   const connection = navigator.connection;
   let inView = false;
-  let startedByUser = false;
-  let waitingForTap = false;
-  let reloadRequired = false;
-  let playButtonTimer;
+  let filmUnavailable = false;
   let loadedFilm;
 
-  function offerPlay() {
-    clearTimeout(playButtonTimer);
-    playButton.hidden = false;
-  }
-
   function mediaFailed() {
-    reloadRequired = true;
-    waitingForTap = true;
+    filmUnavailable = true;
     video.pause();
     hero.removeAttribute('data-film-visible');
-    playButton.textContent = 'Повторить запуск';
-    offerPlay();
   }
 
   function loadFilm(name) {
@@ -43,6 +31,7 @@ export function initHeroFilm(hero) {
       return source;
     });
     sources.at(-1).addEventListener('error', mediaFailed, { once: true });
+    filmUnavailable = false;
     loadedFilm = name;
     hero.removeAttribute('data-film-visible');
     video.preload = compact.matches ? 'auto' : 'none';
@@ -52,13 +41,11 @@ export function initHeroFilm(hero) {
 
   function playFilm() {
     video.muted = true;
-    clearTimeout(playButtonTimer);
-    playButtonTimer = setTimeout(offerPlay, 3000);
+    const name = loadedFilm;
     video.play().catch(error => {
-      if (error.name === 'AbortError') return;
+      if (error.name === 'AbortError' || name !== loadedFilm) return;
       if (error.name === 'NotAllowedError') {
-        waitingForTap = true;
-        offerPlay();
+        hero.removeAttribute('data-film-visible');
       } else {
         mediaFailed();
       }
@@ -66,40 +53,27 @@ export function initHeroFilm(hero) {
   }
 
   function syncPlayback() {
-    const allowMotion = startedByUser || (!reducedMotion.matches && !connection?.saveData);
-    if (!allowMotion) {
-      hero.removeAttribute('data-film-visible');
-      offerPlay();
-    }
-    if (!allowMotion || waitingForTap || !inView || document.hidden) {
-      clearTimeout(playButtonTimer);
+    const allowMotion = !reducedMotion.matches && !connection?.saveData;
+    if (!allowMotion) hero.removeAttribute('data-film-visible');
+    if (!allowMotion || !inView || document.hidden) {
       video.pause();
       return;
     }
 
     const name = filmName();
     if (loadedFilm !== name && (compact.matches || intro.hidden)) loadFilm(name);
-    if (intro.hidden && video.paused) playFilm();
+    if (intro.hidden && video.paused && !filmUnavailable) playFilm();
   }
 
-  playButton.addEventListener('click', () => {
-    startedByUser = true;
-    waitingForTap = false;
-    const name = filmName();
-    if (reloadRequired || loadedFilm !== name) {
-      reloadRequired = false;
-      loadFilm(name);
-    }
-    playFilm();
-  });
-  video.addEventListener('playing', () => {
-    clearTimeout(playButtonTimer);
-    playButton.hidden = true;
-    hero.setAttribute('data-film-visible', '');
-  });
+  video.addEventListener('playing', () => hero.setAttribute('data-film-visible', ''));
   video.addEventListener('error', mediaFailed);
   intro.addEventListener('introcomplete', syncPlayback);
   window.addEventListener('pageshow', syncPlayback);
+  window.addEventListener('online', () => {
+    if (!filmUnavailable) return;
+    loadedFilm = undefined;
+    syncPlayback();
+  });
   document.addEventListener('visibilitychange', syncPlayback);
   portrait.addEventListener('change', syncPlayback);
   compact.addEventListener('change', syncPlayback);
