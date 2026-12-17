@@ -437,6 +437,17 @@ img { display: block; }
   .hero-quote:focus-visible, .hero-address:focus-visible::after { outline-color: var(--gg-focus); }
   .hero-location { justify-self: stretch; background: var(--ink); backdrop-filter: none; }
 }
+@media (max-width: 700px) and (orientation: portrait) {
+  .hero-inner {
+    min-block-size: 100svh;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: space-evenly;
+  }
+  .hero-visual {
+    inline-size: 100%;
+    min-block-size: min(31svh, calc((100vw - 2 * var(--page-edge)) * .75));
+  }
+}
 @media (max-width: 700px) {
   :root { --section-title-size: clamp(24px, 6.4vw, 40px); }
   .intro-panel { transition-duration: 640ms; }
