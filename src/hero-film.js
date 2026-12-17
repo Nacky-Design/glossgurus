@@ -1,10 +1,8 @@
 const compact = matchMedia('(max-width: 700px), (max-width: 1000px) and (pointer: coarse)');
-const portrait = matchMedia('(max-width: 700px) and (orientation: portrait)');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const formats = { mp4: 'video/mp4', webm: 'video/webm; codecs="vp9"' };
 
 function filmName() {
-  if (portrait.matches) return 'm4-film-portrait';
   return compact.matches ? 'm4-film-mobile' : 'm4-film';
 }
 
@@ -24,10 +22,9 @@ export function initHeroFilm(hero) {
 
   function loadFilm(name) {
     const extensions = compact.matches ? ['mp4', 'webm'] : ['webm', 'mp4'];
-    const version = name === 'm4-film-portrait' ? '?v=2' : '';
     const sources = extensions.map(extension => {
       const source = document.createElement('source');
-      source.src = `${import.meta.env.BASE_URL}assets/hero/${name}.${extension}${version}`;
+      source.src = `${import.meta.env.BASE_URL}assets/hero/${name}.${extension}`;
       source.type = formats[extension];
       return source;
     });
@@ -76,7 +73,6 @@ export function initHeroFilm(hero) {
     syncPlayback();
   });
   document.addEventListener('visibilitychange', syncPlayback);
-  portrait.addEventListener('change', syncPlayback);
   compact.addEventListener('change', syncPlayback);
   reducedMotion.addEventListener('change', syncPlayback);
   connection?.addEventListener('change', syncPlayback);

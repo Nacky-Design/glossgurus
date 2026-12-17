@@ -428,23 +428,20 @@ img { display: block; }
   .hero-location { justify-self: stretch; background: var(--ink); backdrop-filter: none; }
 }
 @media (max-width: 700px) and (orientation: portrait) {
-  .hero { background: #131519; }
-  .hero::after { display: block; background: rgb(8 11 16 / .32); }
+  .hero { background: var(--ink); }
   .hero-inner {
-    min-block-size: 100svh;
+    min-block-size: min(100svh, calc(56.25vw + 420px));
     grid-template-columns: minmax(0, 1fr);
     align-content: space-between;
-    gap: var(--gg-s6);
-    padding-block-start: calc(var(--gg-header-height) + clamp(24px, 6svh, 56px));
+    gap: var(--gg-s5);
+    padding-block-start: calc(var(--gg-header-height) + clamp(22px, 6vw, 32px));
   }
   .hero-visual {
-    position: absolute;
-    inset: 0;
-    isolation: auto;
-    aspect-ratio: auto;
-    overflow: visible;
+    margin-inline: calc(-1 * var(--page-edge));
+    aspect-ratio: 16 / 9;
     border-radius: 0;
   }
+  .hero-frame :is(img, video) { object-fit: contain; }
   .hero h1, .hero-bottom { color: var(--paper); }
   .hero-quote:focus-visible, .hero-address:focus-visible::after { outline-color: var(--paper); }
 }
