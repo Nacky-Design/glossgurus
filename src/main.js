@@ -1,6 +1,7 @@
 import '../styles/site.css';
 import '../styles/navigation.css';
 import '../styles/closing.css';
+import './carkviz-dialog.js';
 import './works-gallery.js';
 import { initWorksVideo } from './works-video.js';
 import { initHeroFilm } from './hero-film.js';

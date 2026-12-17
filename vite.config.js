@@ -55,6 +55,8 @@ export default defineConfig({
         const homePrefix = filename === home ? '' : '%BASE_URL%';
         const page = html.replace(/<!-- shared:(header|footer|quote) -->/g, (_, part) =>
           readFileSync(resolve(root, 'templates', part + '.html'), 'utf8').trimStart().replaceAll('%%HOME%%', homePrefix))
+          .replace('<!-- shared:carkviz-banner -->', () => filename === home ? '' : readFileSync(resolve(root, 'templates/carkviz-banner.html'), 'utf8').trimStart())
+          .replace('<!-- shared:carkviz-action -->', () => readFileSync(resolve(root, 'templates/carkviz-action.html'), 'utf8').trimStart())
           .replaceAll('<!-- shared:picker -->', () => readFileSync(resolve(root, 'templates/picker.html'), 'utf8').trimStart())
           .replaceAll('%%CONTACTS_CURRENT%%', filename === contacts ? ' aria-current="page"' : '')
           .replace(/%%STUDIO_(\w+)%%/g, (_, field) => {

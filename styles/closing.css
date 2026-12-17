@@ -165,16 +165,3 @@
   .gg-reviews a:first-child, .gg-reviews a + a { padding-inline: 0; border-inline: 0; }
   .gg-reviews a + a { border-top: 1px solid #ffffff38; }
 }
-.gg-photo-banner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--gg-s4) var(--gg-s8);
-  padding: var(--space-section) var(--page-edge);
-  border-top: 1px solid var(--rule);
-  background: var(--mist);
-}
-.gg-photo-banner h2 { max-width: 23ch; }
-.gg-photo-banner p { margin-top: var(--gg-s3); max-width: 58ch; }
-.gg-photo-banner-actions { display: flex; flex-wrap: wrap; gap: var(--gg-s2); }
