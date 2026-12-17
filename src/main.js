@@ -165,6 +165,27 @@ function readServiceHash() {
   return match && services.has(match[1]) ? match[1] : null;
 }
 
+function resetMobileReloadPosition() {
+  if (!compactHome.matches || performance.getEntriesByType('navigation')[0]?.type !== 'reload') return;
+  const url = new URL(location.href);
+  const direction = readServiceHash();
+  const servicesAnchor = url.hash === '#services' || direction !== null;
+  if (url.searchParams.has('podbor') || (url.hash && url.hash !== '#top' && !servicesAnchor)) return;
+
+  if (servicesAnchor) {
+    url.hash = '';
+    history.replaceState({ ...history.state, homeDirection: direction }, '', url);
+  }
+
+  const restoration = history.scrollRestoration;
+  history.scrollRestoration = 'manual';
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  window.addEventListener('pageshow', () => requestAnimationFrame(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    history.scrollRestoration = restoration;
+  }), { once: true });
+}
+
 function showDirection(id) {
   const hash = '#services/' + id;
   if (location.hash !== hash) history.pushState(null, '', new URL(hash, location.href));
@@ -195,7 +216,9 @@ function restoreDirection() {
   $('#services').scrollIntoView();
 }
 window.addEventListener('hashchange', restoreDirection);
-selectDirection('body-wrap');
+resetMobileReloadPosition();
+const initialDirection = history.state?.homeDirection;
+selectDirection(services.has(initialDirection) ? initialDirection : 'body-wrap');
 restoreDirection();
 
 servicePick.addEventListener('click', () => {

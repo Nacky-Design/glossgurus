@@ -1,6 +1,12 @@
 const compact = matchMedia('(max-width: 700px), (max-width: 1000px) and (pointer: coarse)');
+const portrait = matchMedia('(max-width: 700px) and (orientation: portrait)');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const formats = { mp4: 'video/mp4', webm: 'video/webm; codecs="vp9"' };
+
+function filmName() {
+  if (portrait.matches) return 'm4-film-portrait';
+  return compact.matches ? 'm4-film-mobile' : 'm4-film';
+}
 
 export function initHeroFilm(hero) {
   const video = hero.querySelector('.hero-film');
@@ -12,6 +18,7 @@ export function initHeroFilm(hero) {
   let waitingForTap = false;
   let reloadRequired = false;
   let playButtonTimer;
+  let loadedFilm;
 
   function offerPlay() {
     clearTimeout(playButtonTimer);
@@ -27,8 +34,7 @@ export function initHeroFilm(hero) {
     offerPlay();
   }
 
-  function loadFilm() {
-    const name = compact.matches ? 'm4-film-mobile' : 'm4-film';
+  function loadFilm(name) {
     const extensions = compact.matches ? ['mp4', 'webm'] : ['webm', 'mp4'];
     const sources = extensions.map(extension => {
       const source = document.createElement('source');
@@ -37,7 +43,9 @@ export function initHeroFilm(hero) {
       return source;
     });
     sources.at(-1).addEventListener('error', mediaFailed, { once: true });
-    if (compact.matches) video.preload = 'auto';
+    loadedFilm = name;
+    hero.removeAttribute('data-film-visible');
+    video.preload = compact.matches ? 'auto' : 'none';
     video.replaceChildren(...sources);
     video.load();
   }
@@ -69,16 +77,18 @@ export function initHeroFilm(hero) {
       return;
     }
 
-    if (video.childElementCount === 0 && (compact.matches || intro.hidden)) loadFilm();
+    const name = filmName();
+    if (loadedFilm !== name && (compact.matches || intro.hidden)) loadFilm(name);
     if (intro.hidden && video.paused) playFilm();
   }
 
   playButton.addEventListener('click', () => {
     startedByUser = true;
     waitingForTap = false;
-    if (reloadRequired || video.childElementCount === 0) {
+    const name = filmName();
+    if (reloadRequired || loadedFilm !== name) {
       reloadRequired = false;
-      loadFilm();
+      loadFilm(name);
     }
     playFilm();
   });
@@ -91,6 +101,8 @@ export function initHeroFilm(hero) {
   intro.addEventListener('introcomplete', syncPlayback);
   window.addEventListener('pageshow', syncPlayback);
   document.addEventListener('visibilitychange', syncPlayback);
+  portrait.addEventListener('change', syncPlayback);
+  compact.addEventListener('change', syncPlayback);
   reducedMotion.addEventListener('change', syncPlayback);
   connection?.addEventListener('change', syncPlayback);
 

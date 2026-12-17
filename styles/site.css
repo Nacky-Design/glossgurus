@@ -438,15 +438,25 @@ img { display: block; }
   .hero-location { justify-self: stretch; background: var(--ink); backdrop-filter: none; }
 }
 @media (max-width: 700px) and (orientation: portrait) {
+  .hero { background: #131519; }
+  .hero::after { display: block; background: rgb(8 11 16 / .32); }
   .hero-inner {
     min-block-size: 100svh;
     grid-template-columns: minmax(0, 1fr);
-    align-content: space-evenly;
+    align-content: space-between;
+    gap: var(--gg-s6);
+    padding-block-start: calc(var(--gg-header-height) + clamp(24px, 6svh, 56px));
   }
   .hero-visual {
-    inline-size: 100%;
-    min-block-size: min(31svh, calc((100vw - 2 * var(--page-edge)) * .75));
+    position: absolute;
+    inset: 0;
+    isolation: auto;
+    aspect-ratio: auto;
+    overflow: visible;
+    border-radius: 0;
   }
+  .hero h1, .hero-bottom { color: var(--paper); }
+  .hero-quote:focus-visible, .hero-address:focus-visible::after { outline-color: var(--paper); }
 }
 @media (max-width: 700px) {
   :root { --section-title-size: clamp(24px, 6.4vw, 40px); }
