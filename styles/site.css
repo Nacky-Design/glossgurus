@@ -441,6 +441,16 @@ img { display: block; }
     aspect-ratio: 16 / 9;
     border-radius: 0;
   }
+  .hero-visual::after {
+    --hero-edge-fade: clamp(20px, 7vw, 34px);
+    --hero-edge-stops: var(--ink) 1px, color-mix(in srgb, var(--ink) 38%, transparent) 45%, transparent;
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, var(--hero-edge-stops)) top / 100% var(--hero-edge-fade) no-repeat,
+      linear-gradient(to top, var(--hero-edge-stops)) bottom / 100% var(--hero-edge-fade) no-repeat;
+  }
   .hero-frame :is(img, video) { object-fit: contain; }
   .hero h1, .hero-bottom { color: var(--paper); }
   .hero-quote:focus-visible, .hero-address:focus-visible::after { outline-color: var(--paper); }
