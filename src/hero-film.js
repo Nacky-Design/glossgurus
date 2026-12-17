@@ -24,9 +24,10 @@ export function initHeroFilm(hero) {
 
   function loadFilm(name) {
     const extensions = compact.matches ? ['mp4', 'webm'] : ['webm', 'mp4'];
+    const version = name === 'm4-film-portrait' ? '?v=2' : '';
     const sources = extensions.map(extension => {
       const source = document.createElement('source');
-      source.src = `${import.meta.env.BASE_URL}assets/hero/${name}.${extension}`;
+      source.src = `${import.meta.env.BASE_URL}assets/hero/${name}.${extension}${version}`;
       source.type = formats[extension];
       return source;
     });
