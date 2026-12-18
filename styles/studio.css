@@ -1,0 +1,166 @@
+.gg-about {
+  display: grid;
+  gap: clamp(26px, 2.2vw, 40px);
+  align-content: space-between;
+  padding: clamp(36px, 3.15vw, 56px) var(--page-edge);
+  background: var(--mist);
+}
+
+.gg-about-title { --section-title-size: clamp(24px, 3.4vw, 64px); }
+.gg-about-title span { display: block; max-width: 36ch; text-wrap: balance; }
+.gg-about-title em {
+  display: block;
+  margin-top: var(--gg-s3);
+  color: var(--gg-ink-2);
+  font: italic 450 clamp(18px, 1.9vw, 34px)/1.2 var(--gg-font);
+  letter-spacing: -.025em;
+  text-transform: none;
+  text-wrap: balance;
+}
+
+.gg-about-intro {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.64fr);
+  align-items: stretch;
+  gap: clamp(24px, 3.6vw, 64px);
+}
+
+.gg-about-founder {
+  display: grid;
+  grid-column: 2;
+  grid-row: 1;
+  grid-template-columns: minmax(0, 1.03fr) minmax(0, .97fr);
+  min-height: clamp(276px, 19vw, 364px);
+  border-radius: var(--gg-radius-md);
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.gg-about-portrait {
+  position: relative;
+  display: grid;
+  grid-column: 2;
+  grid-row: 1;
+  place-items: center;
+  padding: var(--gg-s4);
+  background: var(--gg-panel);
+  color: var(--gg-muted);
+  font-size: var(--gg-fs-body);
+  text-align: center;
+}
+
+.gg-about-portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.gg-about-quote {
+  display: grid;
+  grid-column: 1;
+  grid-row: 1;
+  align-content: space-between;
+  gap: var(--gg-s6);
+  padding: clamp(22px, 2.6vw, 48px);
+}
+
+.gg-about-quote blockquote { margin: 0; align-self: start; }
+.gg-about-quote blockquote p {
+  color: var(--ink);
+  font-size: clamp(24px, 2.22vw, 42px);
+  font-weight: 600;
+  line-height: 1.11;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.gg-about-founder-name { display: grid; gap: 2px; color: var(--gg-muted); font-size: var(--gg-fs-body); }
+.gg-about-founder-name strong { color: var(--ink); font-size: clamp(18px, 1.45vw, 25px); font-weight: 650; }
+.gg-about-consultation {
+  display: flex;
+  grid-column: 1;
+  grid-row: 1;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  border-block-start: 1px solid var(--rule);
+  padding-block: var(--gg-s5) var(--gg-s2);
+}
+
+.gg-about-commitments, .gg-about-benefits { margin: 0; padding: 0; list-style: none; }
+.gg-about-commitments {
+  display: grid;
+  gap: var(--gg-s1);
+  color: var(--ink);
+  font-size: clamp(17px, 1.32vw, 25px);
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -.025em;
+}
+
+.gg-about-consultation > p { margin-top: var(--gg-s4); max-width: 46ch; font-size: var(--gg-fs-body); }
+.gg-about-actions { display: flex; flex-wrap: wrap; gap: var(--gg-s2); margin-top: var(--gg-s5); }
+
+.gg-about-benefits {
+  display: grid;
+  grid-template-columns: minmax(0, 1.23fr) minmax(0, .81fr) minmax(0, 1.12fr) minmax(0, .91fr);
+  gap: var(--gg-s3);
+}
+
+.gg-about-benefits li {
+  display: grid;
+  align-content: space-between;
+  gap: clamp(8px, 1.2vw, 20px);
+  border-top: 1px solid var(--rule);
+  padding: clamp(13px, 1.26vw, 24px) var(--gg-s4) var(--gg-s3);
+}
+
+.gg-about-benefits li:first-child, .gg-about-benefits li:nth-child(3) {
+  border-color: transparent;
+  border-radius: var(--gg-radius-md);
+  background: var(--paper);
+}
+
+.gg-about-benefits svg { width: 40px; height: 40px; color: var(--gg-brand-red); }
+.gg-about-benefits p { color: var(--ink); font-size: var(--gg-fs-body); line-height: 1.38; }
+
+.gg-about-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gg-s6);
+  margin: 0;
+  padding-top: var(--gg-s5);
+  border-top: 1px solid var(--rule);
+}
+
+.gg-about-stats div { display: grid; align-content: start; gap: var(--gg-s1); }
+.gg-about-stats dt { grid-row: 2; color: var(--gg-ink-2); font-size: var(--gg-fs-body); }
+.gg-about-stats dd {
+  grid-row: 1;
+  margin: 0;
+  font: var(--display-weight) clamp(26px, 3.12vw, 60px)/1.08 var(--display-font);
+  letter-spacing: var(--display-tracking);
+}
+
+@media (min-width: 941px) {
+  .gg-about { min-block-size: min(100svh, 1080px); }
+}
+
+@media (max-width: 940px) {
+  .gg-about-intro { grid-template-columns: minmax(0, 1fr); }
+  .gg-about-founder, .gg-about-consultation { grid-column: 1; grid-row: auto; }
+  .gg-about-benefits { grid-template-columns: minmax(0, 1.22fr) minmax(0, .9fr); }
+}
+
+@media (max-width: 700px) {
+  .gg-about { gap: var(--gg-s6); }
+  .gg-about-title { --section-title-size: clamp(21px, 6.1vw, 38px); }
+  .gg-about-intro { gap: var(--gg-s5); }
+  .gg-about-founder { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .gg-about-portrait, .gg-about-quote { grid-column: 1; grid-row: auto; }
+  .gg-about-portrait { aspect-ratio: 16 / 9; }
+  .gg-about-quote { gap: var(--gg-s3); padding: var(--gg-s5); }
+  .gg-about-quote blockquote p { font-size: clamp(22px, 5.8vw, 31px); }
+  .gg-about-consultation { padding-block: var(--gg-s4) 0; }
+  .gg-about-benefits { grid-template-columns: minmax(0, 1fr); gap: var(--gg-s2); }
+  .gg-about-benefits li { grid-template-columns: 34px minmax(0, 1fr); align-items: start; padding: var(--gg-s3); }
+  .gg-about-benefits svg { width: 34px; height: 34px; }
+  .gg-about-stats { grid-template-columns: minmax(0, 1fr); gap: var(--gg-s3); padding-top: var(--gg-s4); }
+  .gg-about-stats div { grid-template-columns: max(96px, 29%) minmax(0, 1fr); align-items: baseline; gap: var(--gg-s3); }
+  .gg-about-stats dt { grid-column: 2; grid-row: 1; }
+}
