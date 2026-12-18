@@ -6,16 +6,6 @@
 }
 
 .gg-about-title { --section-title-size: clamp(24px, 3.4vw, 64px); }
-.gg-about-title span { display: block; max-width: 36ch; text-wrap: balance; }
-.gg-about-title em {
-  display: block;
-  margin-top: var(--gg-s5);
-  color: var(--gg-ink-2);
-  font: italic 450 clamp(18px, 1.9vw, 34px)/1.2 var(--gg-font);
-  letter-spacing: -.025em;
-  text-transform: none;
-  text-wrap: balance;
-}
 
 .gg-about-intro {
   display: grid;
@@ -74,7 +64,6 @@
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  border-block-start: 1px solid var(--rule);
   padding-block: var(--gg-s5) var(--gg-s2);
 }
 
@@ -136,7 +125,6 @@
   gap: var(--gg-s6);
   margin: 0;
   padding-top: clamp(24px, 2.3vw, 44px);
-  border-top: 1px solid var(--rule);
 }
 
 .gg-about-stats div { display: grid; align-content: start; gap: var(--gg-s2); }
@@ -160,7 +148,6 @@
 @media (max-width: 700px) {
   .gg-about { padding-block: var(--gg-s10); gap: var(--gg-s8); }
   .gg-about-title { --section-title-size: clamp(21px, 6.1vw, 38px); }
-  .gg-about-title em { margin-top: var(--gg-s3); }
   .gg-about-intro { gap: var(--gg-s6); }
   .gg-about-founder { grid-template-columns: minmax(0, 1fr); }
   .gg-about-portrait, .gg-about-quote { grid-column: 1; grid-row: auto; }
