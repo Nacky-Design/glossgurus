@@ -89,22 +89,21 @@
 
 .gg-about-benefits {
   display: grid;
-  grid-template-columns: minmax(0, 1.23fr) minmax(0, .81fr) minmax(0, 1.12fr) minmax(0, .91fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(12px, 1.3vw, 24px);
 }
 
 .gg-about-benefits li {
   display: grid;
-  align-content: space-between;
+  align-content: start;
   gap: clamp(15px, 2.1vw, 40px);
-  border-top: 1px solid var(--rule);
+  border-radius: var(--gg-radius-md);
   padding: clamp(16px, 1.85vw, 35px) clamp(16px, 1.6vw, 31px);
 }
 
-.gg-about-benefits li:first-child, .gg-about-benefits li:nth-child(3) {
-  border-color: transparent;
-  border-radius: var(--gg-radius-md);
-  background: var(--paper);
+@media (hover: hover) and (pointer: fine) {
+  .gg-about-benefits li { transition: background-color var(--gg-t-fast); }
+  .gg-about-benefits li:hover { background-color: var(--paper); }
 }
 
 .gg-about-benefits svg { width: 40px; height: 40px; color: var(--gg-brand-red); }
@@ -113,7 +112,7 @@
 @media (max-width: 940px) {
   .gg-about-intro { grid-template-columns: minmax(0, 1fr); }
   .gg-about-founder, .gg-about-consultation { grid-column: 1; grid-row: auto; }
-  .gg-about-benefits { grid-template-columns: minmax(0, 1.22fr) minmax(0, .9fr); }
+  .gg-about-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 700px) {
