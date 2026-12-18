@@ -1,13 +1,14 @@
 @import './service-composition.css';
 
-.vinyl-preview { display: grid; grid-template-areas: 'photo' 'status'; }
+.vinyl-preview { display: grid; grid-template-areas: 'photo'; }
 .vinyl-frame { grid-area: photo; aspect-ratio: 16 / 9; border-radius: var(--gg-s3); }
 .vinyl-frame img { height: 100%; object-fit: contain; }
 .vinyl-preview .service-media-caption { display: contents; }
-.vinyl-result {
+.vinyl-result, .vinyl-preview-status {
   grid-area: photo;
   align-self: end;
   justify-self: start;
+  max-inline-size: calc(100% - 2 * var(--gg-s3));
   margin: var(--gg-s3);
   padding: var(--gg-s1) var(--gg-s3);
   border-radius: var(--gg-radius-pill);
@@ -16,7 +17,8 @@
   font-size: var(--gg-fs-small);
   pointer-events: none;
 }
-.vinyl-preview-status { grid-area: status; margin-block-start: var(--gg-s2); }
+.vinyl-preview .vinyl-preview-status { color: var(--paper); }
+.vinyl-preview:has(.vinyl-preview-status:not([hidden])) .vinyl-result { visibility: hidden; }
 .vinyl-config {
   --vinyl-selected-surface: color-mix(in srgb, var(--action-red) 7%, var(--paper));
   gap: var(--gg-s3);
@@ -104,27 +106,12 @@
 .vinyl-reset:disabled { color: var(--gg-muted); cursor: default; }
 
 @container service-settings (min-width: 360px) {
+  .vinyl-palette { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .vinyl-finish-options .service-choice { display: flex; justify-content: center; align-items: center; }
 }
 @container service-settings (min-width: 400px) {
-  .vinyl-palette { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .vinyl-options { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.1fr); }
 }
 @media (min-width: 961px) {
-  .service-composition-intro, .service-page:not(.embedded-service) .vinyl { padding-inline: clamp(32px, 3.25vw, 80px); }
-  .service-composition-intro p { max-inline-size: none; font-size: 16px; }
-  .service-page:not(.embedded-service) .vinyl {
-    grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
-    gap: var(--gg-s8);
-  }
   .vinyl-config { gap: var(--gg-s2); }
-}
-@media (min-width: 1200px) {
-  .service-page:not(.embedded-service) .vinyl-config { margin-block-start: calc(-1 * var(--gg-s10)); }
-}
-@media (min-width: 961px) and (min-height: 680px) {
-  .service-page:not(.embedded-service) .vinyl-preview {
-    position: sticky;
-    top: calc(var(--anchor-offset) + var(--gg-s4));
-  }
 }

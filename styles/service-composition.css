@@ -54,9 +54,6 @@
 .service-extras { display: grid; gap: var(--gg-s2); align-items: start; border-top: 1px solid var(--gg-border); padding-block-start: var(--gg-s4); }
 .service-action-bar { display: grid; gap: var(--gg-s2); }
 .service-action-bar .button { font-size: 16px; }
-@media (max-width: 700px) {
-  .service-composition, .service-composition-intro { padding-inline: var(--gg-s4); }
-}
 @media (min-width: 961px) {
   .service-composition { gap: clamp(32px, 4vw, 64px); }
   .service-composition--configurator { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
