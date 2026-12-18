@@ -1,1 +1,0 @@
-import"./order-store-Dl9GfFJ2.js";import{i as r}from"./service-page-Cq5XTewz.js";import"./quote-DUp72iK4.js";import"./navigation-CxAeMG4o.js";r();const e=document.querySelector(".contacts-map"),t=e.querySelector("iframe");e.hidden=!1;e.addEventListener("toggle",()=>{e.open&&!t.hasAttribute("src")&&(t.src=t.dataset.src)});

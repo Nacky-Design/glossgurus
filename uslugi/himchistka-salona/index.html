@@ -7,15 +7,15 @@
   <meta name="description" content="Химчистка всего салона автомобиля или отдельных зон. Выберите сиденья, пол, двери, потолок или багажник и запросите расчёт в GlossGurus.">
   <link rel="icon" href="/glossgurus/assets/brand/glossgurus-original.svg" type="image/svg+xml">
   <script type="module" crossorigin src="/glossgurus/assets/order-store-Dl9GfFJ2.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/quote-DUp72iK4.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/navigation-CxAeMG4o.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/service-page-Cq5XTewz.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/interior-clean-Vg16plj-.js"></script>
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/quote-D05Dh7cv.css">
+  <script type="module" crossorigin src="/glossgurus/assets/quote-BFYdiwQX.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/navigation-BU6ViLuT.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/service-page-CTxwG9Bq.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/interior-clean-BDVYjWrz.js"></script>
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/quote-B07KGvJZ.css">
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/navigation-prO-uxbs.css">
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-page-DOowxbjc.css">
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/interior-clean-CaSXctWb.css">
-<meta name="glossgurus-revision" content="978dbe0a8f5d4a6c5fc713321f46863c7307b877">
+<meta name="glossgurus-revision" content="b3934a2d7ee5199dcecf732cce0aedd1d9da3aac">
 </head>
 <body class="service-page" data-service="interior-clean">
   <header class="site-header">
@@ -83,12 +83,11 @@
       <div class="picker-stage-head">
         <div>
           <h2 id="picker-goal-title" tabindex="-1">Что хотите сделать<br class="picker-goal-break"> с автомобилем?</h2>
-          <p>Выберите задачу, чтобы увидеть подходящие услуги.</p>
+          <p>Выберите задачу. Из выбранных услуг соберём запрос на расчёт.</p>
         </div>
         <button class="button button-outline picker-all" type="button" data-goal="all">Посмотреть все услуги <span aria-hidden="true">→</span></button>
       </div>
       <div class="picker-goals"></div>
-      <div class="picker-actions"><a class="button button-outline" href="#photo" data-step="photo" id="picker-photo-entry">Примерить на своём фото</a></div>
     </section>
 
     <section class="picker-stage" data-stage="vehicle" aria-labelledby="picker-vehicle-title" hidden>
@@ -105,62 +104,11 @@
           <label>Модель<input name="model" maxlength="44" placeholder="Например, X5" autocomplete="off"></label>
           <label>Год выпуска<input name="year" type="number" min="1886" placeholder="2024" inputmode="numeric" autocomplete="off"></label>
         </div>
-        <div class="picker-vehicle-photo">
-        <section class="picker-photo" aria-labelledby="picker-photo-title">
-          <div class="picker-photo-controls">
-            <h3 id="picker-photo-title">Фото автомобиля <span>(необязательно)</span></h3>
-            <p id="picker-photo-help">JPG, PNG или WebP до 15 МБ. Снимок остаётся в браузере до перезагрузки страницы.</p>
-            <div class="picker-photo-actions">
-              <label class="button button-outline photo-upload">
-                <input class="sr-only" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="picker-photo-help">
-                <span aria-hidden="true">＋</span><span class="picker-photo-label">Добавить фото</span>
-              </label>
-              <button class="button button-outline picker-photo-remove" type="button" hidden>Убрать фото</button>
-              <a class="button button-outline picker-open-photo" href="#photo" data-step="photo" hidden>Примерить на фото</a>
-            </div>
-            <p class="picker-photo-status" role="status"></p>
-          </div>
-          <img class="picker-photo-image" alt="Ваш автомобиль" hidden>
-        </section>
-        </div>
         <div class="picker-actions">
           <a class="button button-outline" href="#goal" data-step="goal">Назад</a>
           <button class="button button-primary" type="submit">Перейти к услугам <span aria-hidden="true">→</span></button>
         </div>
       </form>
-    </section>
-
-    <section class="picker-stage" data-stage="photo" aria-labelledby="picker-visual-title" hidden>
-      <div class="picker-stage-head">
-        <div>
-          <h2 id="picker-visual-title" tabindex="-1">Примерка на своём фото</h2>
-          <p>Загрузите снимок и обведите нужную деталь, чтобы примерить цвет или тонировку.</p>
-        </div>
-      </div>
-      <section class="photo-preview" aria-labelledby="photo-preview-title" hidden>
-        <div class="photo-preview-image-area">
-          <p id="photo-preview-help">Поставьте минимум три точки по контуру детали. Оттенок на фото ориентировочный.</p>
-          <span class="sr-only" id="photo-preview-keys">С клавиатуры перемещайте указатель стрелками. Нажмите Enter, чтобы поставить точку.</span>
-          <canvas class="photo-preview-canvas" tabindex="0" aria-label="Фото автомобиля, выбор области" aria-describedby="photo-preview-help photo-preview-keys"></canvas>
-        </div>
-        <div class="photo-preview-tools">
-          <h3 id="photo-preview-title">Настройте примерку</h3>
-          <label>Область <select class="photo-preview-zone"><option value="body">Кузов</option><option value="glass">Стёкла</option><option value="trim">Отделка</option></select></label>
-          <label>Оттенок <input class="photo-preview-color" type="color"></label>
-          <label>Интенсивность <input class="photo-preview-strength" type="range" min="10" max="90"></label>
-          <div class="photo-preview-actions">
-            <button class="button button-outline photo-preview-undo" type="button">Убрать точку</button>
-            <button class="button button-outline photo-preview-clear" type="button">Сбросить контур</button>
-            <button class="button button-outline photo-preview-original" type="button" aria-pressed="false">Показать оригинал</button>
-          </div>
-          <button class="button button-primary photo-preview-apply" type="button" disabled>Настроить оклейку с этим цветом</button>
-        </div>
-      </section>
-      <div class="picker-visual-photo"></div>
-      <div class="picker-actions">
-        <a class="button button-outline" href="#goal" data-step="goal">К выбору задачи</a>
-        <a class="button button-primary picker-photo-continue" href="#services" data-step="services">Продолжить без фото <span aria-hidden="true">→</span></a>
-      </div>
     </section>
 
     <section class="picker-stage" data-stage="services" aria-labelledby="picker-services-title" hidden>
@@ -194,7 +142,6 @@
         </div>
         <a class="button button-outline picker-edit-car" href="#vehicle" data-step="vehicle">Указать автомобиль</a>
       </div>
-      <p class="picker-review-photo" hidden>Фото открыто в этой вкладке. При отправке письма прикрепите его файлом. <a class="text-link" href="#photo" data-step="photo">Открыть примерку</a></p>
       <p class="picker-empty">Добавьте услугу, чтобы подготовить запрос на расчёт.</p>
       <ul class="picker-review-list"></ul>
       <div class="picker-review-notice">
@@ -284,18 +231,14 @@
       </div>
     </section>
   </main>
-  <aside class="service-panel carkviz-banner" aria-labelledby="carkviz-banner-title">
-    <figure class="service-media" aria-hidden="true">
-      <img src="/glossgurus/assets/photos/direction-protect.webp" width="944" height="409" alt="" loading="lazy" decoding="async">
-    </figure>
-    <div class="service-summary">
-      <div class="service-summary-copy">
-        <h2 id="carkviz-banner-title">Примерьте изменения на своём авто</h2>
-        <p>Выберите услуги и настройте, что хотите изменить.</p>
-      </div>
-      <a class="button button-light" id="carkviz-launch" href="/glossgurus/carkviz-demo/">Настроить свой автомобиль <span aria-hidden="true">→</span></a>
+  <aside class="carkviz-banner" aria-labelledby="carkviz-banner-title">
+    <div class="carkviz-banner-copy">
+      <h2 id="carkviz-banner-title">Примерьте новый образ</h2>
+      <p>Подберите цвет кузова и дисков, попробуйте антихром на примере Lada Vesta.</p>
+      <a class="button carkviz-action" id="carkviz-launch" href="/glossgurus/carkviz-demo/" data-carkviz>Попробовать примерку <span aria-hidden="true">→</span></a>
 
     </div>
+    <img class="carkviz-banner-image" src="/glossgurus/assets/photos/carkviz-vesta.webp" width="852" height="568" alt="" loading="lazy" decoding="async">
   </aside>
 
   <footer id="contacts" class="gg-closing" aria-label="Контакты и ссылки GlossGurus">
@@ -319,7 +262,7 @@
       <nav class="gg-section-directory" aria-label="Разделы сайта">
         <h2>GlossGurus</h2>
         <a href="/glossgurus/podbor/?from=site" id="footer-picker" data-picker-origin>Подобрать услугу</a>
-        <a href="/glossgurus/podbor/?from=site#photo" id="footer-photo" data-picker-origin>Примерить на своём фото</a>
+        <a href="/glossgurus/carkviz-demo/" data-carkviz>Визуальная примерка</a>
         <a href="/glossgurus/#works">Наши работы</a>
         <a href="/glossgurus/#studio">О компании</a>
         <a href="/glossgurus/#faq">Вопросы и ответы</a>
@@ -352,7 +295,7 @@
   <dialog class="carkviz-dialog" id="carkviz-dialog" aria-labelledby="carkviz-dialog-title">
     <div class="carkviz-dialog-header">
       <h2 id="carkviz-dialog-title">Демо CarKviz</h2>
-      <a class="carkviz-standalone" target="_blank" rel="noopener">Открыть отдельно</a>
+      <a class="carkviz-standalone" href="/glossgurus/carkviz-demo/" target="_blank" rel="noopener">Открыть отдельно</a>
       <form method="dialog">
         <button class="button button-outline carkviz-close" aria-label="Закрыть демонстрацию" autofocus>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
@@ -361,6 +304,7 @@
     </div>
     <iframe title="Демонстрация настройки автомобиля"></iframe>
   </dialog>
+
 
   <dialog class="quote-dialog" id="quote" aria-labelledby="dialog-title">
     <form class="quote-form">
