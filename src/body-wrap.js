@@ -1,7 +1,7 @@
 import { formatRussianText } from './typography.js';
 import { initServicePage } from './service-page.js';
 import '../styles/coverage.css';
-import { createCarZonePreview } from './car-zone-preview.js';
+import { bodyZoneOpacity, createCarZonePreview, detailZoneOpacity } from './car-zone-preview.js';
 import { actionLabel, finishSelection } from './selection-entry.js';
 import { bodyProtectionZones, coverageVariants as variants, describeGlassZones, protectionCoverage, protectionPackage, protectionQuote, readProtection, saveProtection } from './protection-selection.js';
 
@@ -58,7 +58,8 @@ function draftChoice() {
 function updateCoverageZones() {
   const individual = preview === custom;
   const selected = individual ? picked : new Set(preview.previewZones);
-  for (const zone of previewZones) diagram.show(zone, selected.has(zone) ? .67 : 0);
+  const opacity = preview.id === 'full-body' ? bodyZoneOpacity : detailZoneOpacity;
+  for (const zone of previewZones) diagram.show(zone, selected.has(zone) ? opacity : 0);
   request.disabled = individual && !picked.size;
   updateGlassSelection();
 }

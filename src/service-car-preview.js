@@ -1,4 +1,4 @@
-import { createCarZonePreview } from './car-zone-preview.js';
+import { bodyZoneOpacity, createCarZonePreview, detailZoneOpacity } from './car-zone-preview.js';
 import { serviceIcon } from './service-icons.js';
 
 const trimZones = ['window-trim', 'door-trim', 'grille', 'badges'];
@@ -14,8 +14,8 @@ const previews = {
     },
     selection(form) {
       const type = form.elements.washType.value;
-      if (type === 'complex') return { zones: { bodywork: .31 }, icons: ['vacuum', 'wet'], gloss: true };
-      if (type === 'detailing') return { zones: { bodywork: .44, wheels: .82, arches: .74 }, icons: ['wheels'], gloss: true };
+      if (type === 'complex') return { zones: { bodywork: bodyZoneOpacity }, icons: ['vacuum', 'wet'], gloss: true };
+      if (type === 'detailing') return { zones: { bodywork: .20, wheels: detailZoneOpacity, arches: detailZoneOpacity }, icons: ['wheels'], gloss: true };
       return {};
     },
   },
@@ -32,7 +32,7 @@ const previews = {
       const inspection = goal.value === 'defect-correction';
       return {
         gloss,
-        zones: { bodywork: inspection ? .36 : ceramic.checked ? .19 : 0 },
+        zones: { bodywork: inspection || ceramic.checked ? bodyZoneOpacity : 0 },
         icons: [gloss && 'shine', inspection && 'inspection', ceramic.checked && 'ceramic'],
       };
     },
@@ -48,7 +48,7 @@ const previews = {
       const { mode, finish } = form.elements;
       const allTrim = mode.value === 'all-trim-quote' || finish.value;
       const selected = mode.value === 'selected-parts' ? checked(form, 'parts') : allTrim ? trimZones : [];
-      const opacity = { gloss: .88, satin: .71, matte: .53 }[finish.value] ?? .78;
+      const opacity = { gloss: .38, satin: detailZoneOpacity, matte: .22 }[finish.value] ?? detailZoneOpacity;
       return { zones: Object.fromEntries(selected.map(zone => [zone, opacity])), icons: [finish.value] };
     },
   },
@@ -63,7 +63,7 @@ const previews = {
     selection(form) {
       const icons = checked(form, 'procedure');
       const glass = icons.includes('rain-treatment') ? .58 : 0;
-      const bodywork = icons.includes('dent-repair') ? .34 : 0;
+      const bodywork = icons.includes('dent-repair') ? bodyZoneOpacity : 0;
       return { zones: { windshield: glass, 'front-side-glass': glass, bodywork }, icons };
     },
   },

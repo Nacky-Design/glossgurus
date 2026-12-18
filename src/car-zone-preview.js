@@ -2,6 +2,9 @@ import '../styles/car-zone-preview.css';
 
 const assetRoot = import.meta.env.BASE_URL + 'assets/car-zones/';
 
+export const bodyZoneOpacity = .16;
+export const detailZoneOpacity = .30;
+
 export function createCarZonePreview(angle, zones) {
   const element = document.createElement('div');
   element.className = 'car-zone-preview';
