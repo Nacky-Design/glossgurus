@@ -1,3 +1,5 @@
+import './carkviz-preview.js';
+
 const dialog = document.querySelector('#carkviz-dialog');
 
 if (dialog) {
