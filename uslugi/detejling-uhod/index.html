@@ -7,18 +7,19 @@
   <meta name="description" content="Антидождь, уход и керамическая защита кожи, удаление вмятин без покраски в GlossGurus. Выберите нужные процедуры или проконсультируйтесь с мастером.">
   <link rel="icon" href="/glossgurus/assets/brand/glossgurus-original.svg" type="image/svg+xml">
   <script type="module" crossorigin src="/glossgurus/assets/order-store-Dl9GfFJ2.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/car-zone-preview-Cp1B1WV2.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/service-showcase-B1ewS__p.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/service-car-preview-Eg4_XINJ.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/service-showcase-BEZWbEdj.js"></script>
   <script type="module" crossorigin src="/glossgurus/assets/navigation-BU6ViLuT.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/service-page-DAnEkQdJ.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/care-BDor4vc3.js"></script>
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/car-zone-preview-e6oMWKI8.css">
+  <script type="module" crossorigin src="/glossgurus/assets/service-page-D3CZwHRo.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/car-zone-preview-Cp1B1WV2.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/service-car-preview-BWQQk1tv.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/maintenance-form-DLfVqKZ_.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/care-Bm48ffd1.js"></script>
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-showcase-D3qkHD13.css">
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/navigation-prO-uxbs.css">
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-page-ZwAzVEzu.css">
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/maintenance-DGYTBu42.css">
-<meta name="glossgurus-revision" content="2c0c3287a25872bc5946e3f8e0cdf0305f042d1b">
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/car-zone-preview-e6oMWKI8.css">
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/maintenance-form-Cgf0OFau.css">
+<meta name="glossgurus-revision" content="4b930fdb8859703438b8899cf1210b33302885ab">
 </head>
 <body class="service-page" data-service="care">
   <header class="site-header">
@@ -178,41 +179,63 @@
       <p>Подберём защиту для стёкол и кожаной обивки. Если на кузове появилась вмятина, мастер оценит возможность ремонта без покраски.</p>
     </div>
 
-    <section class="service-composition service-composition--configurator" id="care-procedures" aria-label="Подбор процедур ухода">
-      <figure class="service-media-preview service-media-frame service-media-photo" data-service-car-preview>
-        <img src="/glossgurus/assets/car-zones/front.webp" width="1280" height="720" fetchpriority="high" alt="Зелёная BMW M4">
+    <section class="service-composition service-composition--configurator maintenance-configurator" id="care-procedures" aria-label="Подбор процедур ухода">
+      <figure class="service-media-preview" data-service-car-preview>
+        <div class="service-media-frame service-media-photo">
+          <img src="/glossgurus/assets/car-zones/front.webp" width="1280" height="720" fetchpriority="high" alt="Зелёная BMW M4">
+        </div>
       </figure>
 
       <form class="service-settings" id="care-config" aria-labelledby="care-title" hidden>
         <h2 class="config-title" id="care-title">Какие процедуры нужны?</h2>
-        <fieldset class="service-option-group service-option-grid">
-          <legend class="sr-only">Процедуры детейлинг‑ухода</legend>
-          <label class="service-choice service-choice--row">
-            <input type="checkbox" name="procedure" value="rain-treatment" aria-labelledby="care-rain" aria-describedby="care-rain-note">
-            <span><strong id="care-rain">Антидождь</strong><small id="care-rain-note">Водоотталкивающая обработка стёкол</small></span>
-          </label>
-          <label class="service-choice service-choice--row">
-            <input type="checkbox" name="procedure" value="leather-care" aria-labelledby="care-leather" aria-describedby="care-leather-note">
-            <span><strong id="care-leather">Уход за кожей</strong><small id="care-leather-note">Подбор кондиционера для кожаной обивки</small></span>
-          </label>
-          <label class="service-choice service-choice--row">
-            <input type="checkbox" name="procedure" value="leather-ceramic" aria-labelledby="care-ceramic" aria-describedby="care-ceramic-note">
-            <span><strong id="care-ceramic">Керамическая защита кожи</strong><small id="care-ceramic-note">Защитное покрытие для кожаных поверхностей</small></span>
-          </label>
-          <label class="service-choice service-choice--row">
-            <input type="checkbox" name="procedure" value="dent-repair" aria-labelledby="care-dent" aria-describedby="care-dent-note">
-            <span><strong id="care-dent">Удаление вмятин без покраски</strong><small id="care-dent-note">Оценка повреждения перед ремонтом</small></span>
-          </label>
-        </fieldset>
-        <div class="maintenance-summary">
-          <p class="maintenance-related" aria-live="polite" hidden></p>
-          <p class="maintenance-review" hidden></p>
-          <a href="/glossgurus/uslugi/detejling-mojka/#wash-type">Подобрать мойку</a>
-          <button class="maintenance-remove" type="button" hidden>Убрать мойку</button>
+        <fieldset class="service-option-group maintenance-group" data-maintenance-group="care" aria-describedby="care-availability">
+  <legend>Детейлинг‑уход</legend>
+  <div class="maintenance-group-header">
+    <p class="service-settings-note maintenance-availability" id="care-availability" role="status"></p>
+    <button class="maintenance-clear" type="button" data-maintenance-clear disabled>Снять выбор ухода</button>
+  </div>
+  <div class="service-option-grid maintenance-options">
+    <label class="service-choice service-choice--row">
+      <input type="checkbox" name="procedure" value="rain-treatment" aria-labelledby="care-rain" aria-describedby="care-rain-note">
+      <span><strong id="care-rain">Антидождь</strong><small id="care-rain-note">Водоотталкивающая обработка стёкол</small></span>
+    </label>
+    <label class="service-choice service-choice--row">
+      <input type="checkbox" name="procedure" value="leather-care" aria-labelledby="care-leather" aria-describedby="care-leather-note">
+      <span><strong id="care-leather">Уход за кожей</strong><small id="care-leather-note">Подбор кондиционера для кожаной обивки</small></span>
+    </label>
+    <label class="service-choice service-choice--row">
+      <input type="checkbox" name="procedure" value="leather-ceramic" aria-labelledby="care-ceramic" aria-describedby="care-ceramic-note">
+      <span><strong id="care-ceramic">Керамическая защита кожи</strong><small id="care-ceramic-note">Защитное покрытие для кожаных поверхностей</small></span>
+    </label>
+    <label class="service-choice service-choice--row">
+      <input type="checkbox" name="procedure" value="dent-repair" aria-labelledby="care-dent" aria-describedby="care-dent-note">
+      <span><strong id="care-dent">Удаление вмятин без покраски</strong><small id="care-dent-note">Оценка повреждения перед ремонтом</small></span>
+    </label>
+  </div>
+</fieldset>
+
+        <fieldset class="service-option-group maintenance-group" data-maintenance-group="wash" aria-describedby="wash-availability">
+  <legend>Мойка</legend>
+  <div class="maintenance-group-header">
+    <p class="service-settings-note maintenance-availability" id="wash-availability" role="status"></p>
+    <button class="maintenance-clear" type="button" data-maintenance-clear disabled>Убрать мойку</button>
+  </div>
+  <div class="service-option-grid maintenance-options">
+    <label class="service-choice service-choice--row">
+      <input type="radio" name="washType" value="complex" aria-labelledby="wash-complex" aria-describedby="wash-complex-note">
+      <span><strong id="wash-complex">Комплексная мойка</strong><small id="wash-complex-note">Мойка кузова, пылесос и влажная уборка салона</small></span>
+    </label>
+    <label class="service-choice service-choice--row">
+      <input type="radio" name="washType" value="detailing" aria-labelledby="wash-detailing" aria-describedby="wash-detailing-note">
+      <span><strong id="wash-detailing">Детейлинг‑мойка</strong><small id="wash-detailing-note">Тщательная очистка кузова, дисков и арок</small></span>
+    </label>
+  </div>
+</fieldset>
+
+        <div class="maintenance-actions">
+          <button class="button button-primary config-action service-selection-request" type="submit" aria-haspopup="dialog" aria-controls="quote"><span>Запросить консультацию</span><span aria-hidden="true">→</span></button>
+          <p class="service-settings-note">Состав и стоимость работ уточнит мастер.</p>
         </div>
-        <p class="maintenance-status" role="status"></p>
-        <p class="service-settings-note">Мастер уточнит состояние поверхностей, перечень работ и стоимость.</p>
-        <button class="button button-primary config-action service-selection-request" type="submit" aria-haspopup="dialog" aria-controls="quote"><span>Запросить консультацию</span><span aria-hidden="true">→</span></button>
       </form>
     </section>
 

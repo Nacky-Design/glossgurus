@@ -1,0 +1,1 @@
+import{i as t,a as o}from"./service-showcase-BEZWbEdj.js";import{i as r}from"./navigation-BU6ViLuT.js";import{e as a,i as s,s as n}from"./order-store-Dl9GfFJ2.js";function u(i){if(a)return()=>{};r();const e=t(n,s,{defaultService:i});return o(e,{serviceId:i}),e}export{u as i};
