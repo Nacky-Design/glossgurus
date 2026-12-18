@@ -121,23 +121,10 @@
 .gg-about-benefits p { color: var(--ink); font-size: var(--gg-fs-body); line-height: 1.38; }
 
 .gg-studio-figures {
-  display: grid;
-  gap: clamp(32px, 4vw, 76px);
   padding: clamp(52px, 5.6vw, 108px) var(--page-edge);
   background: var(--ink);
   color: var(--paper);
 }
-
-.gg-studio-profile {
-  display: block;
-  width: min(100%, 1240px);
-  height: auto;
-  justify-self: center;
-  color: var(--gg-border-strong);
-}
-
-.gg-studio-profile-detail { opacity: .48; }
-.gg-studio-profile-accent { color: var(--gg-brand-red); }
 
 .gg-about-stats {
   display: grid;
@@ -176,8 +163,7 @@
   .gg-about-benefits { grid-template-columns: minmax(0, 1fr); gap: var(--gg-s3); }
   .gg-about-benefits li { grid-template-columns: 34px minmax(0, 1fr); align-items: start; padding: var(--gg-s4); }
   .gg-about-benefits svg { width: 34px; height: 34px; }
-  .gg-studio-figures { gap: var(--gg-s6); padding-block: var(--gg-s12); }
-  .gg-studio-profile { stroke-width: 2; }
+  .gg-studio-figures { padding-block: var(--gg-s12); }
   .gg-about-stats { grid-template-columns: minmax(0, 1fr); gap: var(--gg-s4); }
   .gg-about-stats div { grid-template-columns: max(104px, 30%) minmax(0, 1fr); align-items: baseline; gap: var(--gg-s3); }
   .gg-about-stats dt { grid-column: 2; grid-row: 1; }
