@@ -1,22 +1,13 @@
-const t=`<section class="tint" id="simulator" aria-labelledby="sim-title">
-      <div class="tint-preview">
-        <div class="tint-toolbar">
-          <div class="tint-view" role="group" aria-label="Ракурс">
-            <button type="button" class="button button-outline" data-view="front-car" aria-pressed="true">Спереди</button>
-            <button type="button" class="button button-outline" data-view="rear-car" aria-pressed="false">Сзади</button>
-            <button type="button" class="button button-outline" data-view="outside" aria-pressed="false">Сбоку</button>
-            <button type="button" class="button button-outline" data-view="inside" aria-pressed="false">Из салона</button>
-          </div>
-          <button class="button button-outline tint-compare" type="button" aria-pressed="false" aria-controls="comparison" disabled>Сравнить</button>
-        </div>
-        <figure class="tint-visual" data-view="front-car">
+const t=`<section class="service-composition service-composition--configurator" id="simulator" aria-labelledby="sim-title">
+      <div class="service-media-preview">
+        <figure class="tint-visual service-media-frame" data-view="front-car">
           <div class="tint-scene tint-overview" data-scene="front-car"></div>
           <div class="tint-scene tint-overview" data-scene="rear-car" hidden></div>
           <div class="tint-scene" data-scene="outside" hidden>
             <div class="tint-frame">
                 <img src="/assets/tint/window.webp" width="1440" height="960" fetchpriority="high"
                 srcset="/assets/tint/window-864.webp 864w, /assets/tint/window.webp 1440w"
-                sizes="(max-width: 900px) 88vw, 55vw"
+                sizes="(max-width: 960px) 88vw, (max-width: 2160px) 53vw, 1080px"
                 alt="Светлый салон зелёной BMW M4 сквозь водительское и заднее боковые стёкла">
             </div>
             <svg class="tint-layer" viewBox="0 0 1536 1024" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
@@ -38,13 +29,13 @@ const t=`<section class="tint" id="simulator" aria-labelledby="sim-title">
             <div class="tint-frame">
                 <img src="/assets/tint/inside-day.webp" width="1440" height="810" loading="lazy"
                 srcset="/assets/tint/inside-day-864.webp 864w, /assets/tint/inside-day.webp 1440w"
-                sizes="(max-width: 900px) 88vw, 55vw"
+                sizes="(max-width: 960px) 88vw, (max-width: 2160px) 53vw, 1080px"
                 alt="Москва-Сити днём через боковое стекло со стороны водителя">
             </div>
             <div class="tint-frame" hidden>
                 <img src="/assets/tint/inside-evening.webp" width="1440" height="810" loading="lazy"
                 srcset="/assets/tint/inside-evening-864.webp 864w, /assets/tint/inside-evening.webp 1440w"
-                sizes="(max-width: 900px) 88vw, 55vw"
+                sizes="(max-width: 960px) 88vw, (max-width: 2160px) 53vw, 1080px"
                 alt="Вечерние огни Москва-Сити через боковое стекло со стороны водителя">
             </div>
             <svg class="tint-layer" viewBox="0 0 1672 941" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
@@ -61,33 +52,40 @@ const t=`<section class="tint" id="simulator" aria-labelledby="sim-title">
           </div>
           <figcaption class="tint-caption"><span class="tint-result">Заводские стёкла</span></figcaption>
         </figure>
+        <div class="tint-toolbar">
+          <div class="tint-view" role="group" aria-label="Ракурс">
+            <button type="button" class="button button-outline" data-view="front-car" aria-pressed="true">Спереди</button>
+            <button type="button" class="button button-outline" data-view="rear-car" aria-pressed="false">Сзади</button>
+            <button type="button" class="button button-outline" data-view="outside" aria-pressed="false">Сбоку</button>
+            <button type="button" class="button button-outline" data-view="inside" aria-pressed="false">Из салона</button>
+          </div>
+          <button class="button button-outline tint-compare" type="button" aria-pressed="false" aria-controls="comparison" disabled>Сравнить</button>
+        </div>
         <div class="tint-light" role="group" aria-label="Освещение за окном" hidden>
           <button type="button" class="button button-outline" data-light="day" aria-pressed="true">День</button>
           <button type="button" class="button button-outline" data-light="evening" aria-pressed="false">Вечер</button>
         </div>
       </div>
 
-      <div class="tint-form">
-        <div class="tint-settings">
-          <h2 class="config-title" id="sim-title">Светопропускание плёнки</h2>
-          <p>Чем меньше процент, тем темнее плёнка.</p>
-          <fieldset class="tint-shades" data-windows="front">
-            <legend>Передние боковые стёкла</legend>
-            <div class="tint-scale"></div>
-          </fieldset>
-          <fieldset class="tint-shades" data-windows="rear">
-            <legend>Задняя полусфера</legend>
-            <div class="tint-scale"></div>
-          </fieldset>
-          <fieldset class="tint-shades" data-windows="windshield">
-            <legend>Лобовое стекло</legend>
-            <div class="tint-scale"></div>
-            <p>Атермальная плёнка. Мастер проверит итоговое светопропускание.</p>
-          </fieldset>
-        </div>
+      <div class="service-settings">
+        <h2 class="config-title" id="sim-title">Светопропускание плёнки</h2>
+        <p class="service-settings-note">Чем меньше процент, тем темнее плёнка.</p>
+        <fieldset class="tint-shades service-option-group" data-windows="front">
+          <legend>Передние боковые стёкла</legend>
+          <div class="tint-scale"></div>
+        </fieldset>
+        <fieldset class="tint-shades service-option-group" data-windows="rear">
+          <legend>Задняя полусфера</legend>
+          <div class="tint-scale"></div>
+        </fieldset>
+        <fieldset class="tint-shades service-option-group" data-windows="windshield">
+          <legend>Лобовое стекло</legend>
+          <div class="tint-scale"></div>
+          <p class="service-settings-note">Атермальная плёнка. Мастер проверит итоговое светопропускание.</p>
+        </fieldset>
 
-        <div class="tint-request">
-          <p>Мастер уточнит стоимость и проверит светопропускание стёкол после осмотра.</p>
+        <div class="service-extras">
+          <p class="service-settings-note">Мастер уточнит стоимость и проверит светопропускание стёкол после осмотра.</p>
           <div class="tint-actions">
             <button class="button button-primary config-action tint-quote" type="button" aria-haspopup="dialog" aria-controls="quote" hidden>
               <span>Запросить консультацию</span><span aria-hidden="true">→</span>

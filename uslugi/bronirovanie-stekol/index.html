@@ -9,16 +9,15 @@
   <script type="module" crossorigin src="/glossgurus/assets/order-store-Dl9GfFJ2.js"></script>
   <script type="module" crossorigin src="/glossgurus/assets/service-showcase-C4zngPUv.js"></script>
   <script type="module" crossorigin src="/glossgurus/assets/navigation-BU6ViLuT.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/service-page-DhdTCIRN.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/service-page-BVI48FXK.js"></script>
   <script type="module" crossorigin src="/glossgurus/assets/car-zone-preview-27Cct9_P.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/glass-protection-DZB_0OO-.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/glass-protection-DTJtZgCX.js"></script>
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-showcase-AurLnRt0.css">
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/navigation-prO-uxbs.css">
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-page-1uAUOTw5.css">
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-page-xlHqx0W3.css">
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/car-zone-preview-Pi62GoVh.css">
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/glass-protection-C9Xz4_kU.css">
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-selection-BlZUA5BQ.css">
-<meta name="glossgurus-revision" content="241f4b59c635c72b916f0c8e4ac2d1bcc54750b8">
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/glass-protection-BCu2wVT8.css">
+<meta name="glossgurus-revision" content="41aaa478ecada7b349abd8032f92c71328d2cb3f">
 </head>
 <body class="service-page" data-service="glass-protection">
   <header class="site-header">
@@ -178,24 +177,24 @@
       <p>Подберём прозрачную плёнку для лобового стекла, панорамной крыши или фар. Мастер проверит состояние поверхности перед оклейкой.</p>
     </div>
 
-    <section class="service-selection" id="glass-zones" aria-label="Подбор защиты стёкол и фар">
-      <figure class="glass-photo service-selection-photo">
+    <section class="service-composition service-composition--configurator" id="glass-zones" aria-label="Подбор защиты стёкол и фар">
+      <figure class="glass-photo service-media-preview service-media-frame service-media-photo">
         <img src="/glossgurus/assets/photos/glass-protection.webp" width="762" height="506" fetchpriority="high" alt="Прозрачная защитная плёнка на лобовом стекле во время установки">
       </figure>
 
-      <form class="glass-config service-selection-form" aria-labelledby="glass-title" hidden>
+      <form class="glass-config service-settings" aria-labelledby="glass-title" hidden>
         <h2 class="config-title" id="glass-title">Что защитить?</h2>
-        <fieldset class="glass-options service-selection-options">
+        <fieldset class="glass-options service-option-group service-option-grid">
           <legend class="sr-only">Зоны защиты</legend>
-          <label>
+          <label class="service-choice service-choice--row">
             <input type="checkbox" name="zone" value="windshield" aria-labelledby="glass-windshield" aria-describedby="glass-windshield-note">
             <span><strong id="glass-windshield">Лобовое стекло</strong><small id="glass-windshield-note">Подбор плёнки с учётом состояния стекла</small></span>
           </label>
-          <label>
+          <label class="service-choice service-choice--row">
             <input type="checkbox" name="zone" value="panorama" aria-labelledby="glass-panorama" aria-describedby="glass-panorama-note">
             <span><strong id="glass-panorama">Панорамная крыша</strong><small id="glass-panorama-note">Проверка совместимости плёнки с панорамой</small></span>
           </label>
-          <label>
+          <label class="service-choice service-choice--row">
             <input type="checkbox" name="zone" value="headlights" aria-labelledby="glass-headlights" aria-describedby="glass-headlights-note">
             <span><strong id="glass-headlights">Фары</strong><small id="glass-headlights-note">Защита наружной поверхности оптики</small></span>
           </label>
@@ -206,17 +205,13 @@
           <button type="button" class="glass-remove">Убрать пакет</button>
         </div>
         <p class="sr-only glass-status" role="status"></p>
-        <p class="glass-error" role="alert" hidden></p>
-        <p class="service-selection-note">Стоимость зависит от автомобиля, материала и площади оклейки.</p>
+        <p class="glass-error service-settings-error" role="alert" hidden></p>
+        <p class="service-settings-note">Стоимость зависит от автомобиля, материала и площади оклейки.</p>
         <button class="button button-primary config-action glass-request service-selection-request" type="submit" aria-haspopup="dialog" aria-controls="quote"><span>Запросить консультацию</span><span aria-hidden="true">→</span></button>
       </form>
     </section>
 
-    <section id="process" class="gg-workshop landing-steps" aria-labelledby="steps-title">
-      <div class="gg-workshop-media">
-        <img src="/glossgurus/assets/photos/glass-protection.webp" alt="Прозрачная защитная плёнка на лобовом стекле во время установки" width="762" height="506" loading="lazy" decoding="async">
-      </div>
-
+    <section id="process" class="gg-workshop service-composition service-composition--process" aria-labelledby="steps-title">
       <div class="gg-workshop-copy">
         <h2 class="section-title" id="steps-title">Как бронируем стёкла</h2>
         <ol class="gg-stages">
@@ -225,7 +220,10 @@
           <li><h3>Устанавливаем защиту</h3><p>Очищаем поверхности, наносим плёнку и проверяем её края. Объясняем, как ухаживать за покрытием.</p></li>
         </ol>
       </div>
-      
+      <div class="gg-workshop-media">
+        <img src="/glossgurus/assets/photos/glass-protection.webp" alt="Прозрачная защитная плёнка на лобовом стекле во время установки" width="762" height="506" loading="lazy" decoding="async">
+      </div>
+
     </section>
 
 

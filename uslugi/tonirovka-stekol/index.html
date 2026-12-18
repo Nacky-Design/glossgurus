@@ -9,15 +9,15 @@
   <script type="module" crossorigin src="/glossgurus/assets/order-store-Dl9GfFJ2.js"></script>
   <script type="module" crossorigin src="/glossgurus/assets/service-showcase-C4zngPUv.js"></script>
   <script type="module" crossorigin src="/glossgurus/assets/navigation-BU6ViLuT.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/service-page-DhdTCIRN.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/service-page-BVI48FXK.js"></script>
   <script type="module" crossorigin src="/glossgurus/assets/car-zone-preview-27Cct9_P.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/tint-V10FfTvT.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/tint-BMag3DWO.js"></script>
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-showcase-AurLnRt0.css">
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/navigation-prO-uxbs.css">
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-page-1uAUOTw5.css">
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-page-xlHqx0W3.css">
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/car-zone-preview-Pi62GoVh.css">
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/tint-BQEwEPLy.css">
-<meta name="glossgurus-revision" content="241f4b59c635c72b916f0c8e4ac2d1bcc54750b8">
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/tint-CZws0Vu0.css">
+<meta name="glossgurus-revision" content="41aaa478ecada7b349abd8032f92c71328d2cb3f">
 </head>
 <body class="service-page" data-service="tint">
   <header class="site-header">
@@ -177,25 +177,16 @@
       <p>Подберите оттенок для лобового, передних боковых стёкол и задней полусферы. Сравните, как выглядит плёнка в разных ракурсах.</p>
     </div>
 
-    <section class="tint" id="simulator" aria-labelledby="sim-title">
-      <div class="tint-preview">
-        <div class="tint-toolbar">
-          <div class="tint-view" role="group" aria-label="Ракурс">
-            <button type="button" class="button button-outline" data-view="front-car" aria-pressed="true">Спереди</button>
-            <button type="button" class="button button-outline" data-view="rear-car" aria-pressed="false">Сзади</button>
-            <button type="button" class="button button-outline" data-view="outside" aria-pressed="false">Сбоку</button>
-            <button type="button" class="button button-outline" data-view="inside" aria-pressed="false">Из салона</button>
-          </div>
-          <button class="button button-outline tint-compare" type="button" aria-pressed="false" aria-controls="comparison" disabled>Сравнить</button>
-        </div>
-        <figure class="tint-visual" data-view="front-car">
+    <section class="service-composition service-composition--configurator" id="simulator" aria-labelledby="sim-title">
+      <div class="service-media-preview">
+        <figure class="tint-visual service-media-frame" data-view="front-car">
           <div class="tint-scene tint-overview" data-scene="front-car"></div>
           <div class="tint-scene tint-overview" data-scene="rear-car" hidden></div>
           <div class="tint-scene" data-scene="outside" hidden>
             <div class="tint-frame">
                 <img src="/glossgurus/assets/tint/window.webp" width="1440" height="960" fetchpriority="high"
                 srcset="/glossgurus/assets/tint/window-864.webp 864w, /glossgurus/assets/tint/window.webp 1440w"
-                sizes="(max-width: 900px) 88vw, 55vw"
+                sizes="(max-width: 960px) 88vw, (max-width: 2160px) 53vw, 1080px"
                 alt="Светлый салон зелёной BMW M4 сквозь водительское и заднее боковые стёкла">
             </div>
             <svg class="tint-layer" viewBox="0 0 1536 1024" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
@@ -217,13 +208,13 @@
             <div class="tint-frame">
                 <img src="/glossgurus/assets/tint/inside-day.webp" width="1440" height="810" loading="lazy"
                 srcset="/glossgurus/assets/tint/inside-day-864.webp 864w, /glossgurus/assets/tint/inside-day.webp 1440w"
-                sizes="(max-width: 900px) 88vw, 55vw"
+                sizes="(max-width: 960px) 88vw, (max-width: 2160px) 53vw, 1080px"
                 alt="Москва-Сити днём через боковое стекло со стороны водителя">
             </div>
             <div class="tint-frame" hidden>
                 <img src="/glossgurus/assets/tint/inside-evening.webp" width="1440" height="810" loading="lazy"
                 srcset="/glossgurus/assets/tint/inside-evening-864.webp 864w, /glossgurus/assets/tint/inside-evening.webp 1440w"
-                sizes="(max-width: 900px) 88vw, 55vw"
+                sizes="(max-width: 960px) 88vw, (max-width: 2160px) 53vw, 1080px"
                 alt="Вечерние огни Москва-Сити через боковое стекло со стороны водителя">
             </div>
             <svg class="tint-layer" viewBox="0 0 1672 941" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
@@ -240,33 +231,40 @@
           </div>
           <figcaption class="tint-caption"><span class="tint-result">Заводские стёкла</span></figcaption>
         </figure>
+        <div class="tint-toolbar">
+          <div class="tint-view" role="group" aria-label="Ракурс">
+            <button type="button" class="button button-outline" data-view="front-car" aria-pressed="true">Спереди</button>
+            <button type="button" class="button button-outline" data-view="rear-car" aria-pressed="false">Сзади</button>
+            <button type="button" class="button button-outline" data-view="outside" aria-pressed="false">Сбоку</button>
+            <button type="button" class="button button-outline" data-view="inside" aria-pressed="false">Из салона</button>
+          </div>
+          <button class="button button-outline tint-compare" type="button" aria-pressed="false" aria-controls="comparison" disabled>Сравнить</button>
+        </div>
         <div class="tint-light" role="group" aria-label="Освещение за окном" hidden>
           <button type="button" class="button button-outline" data-light="day" aria-pressed="true">День</button>
           <button type="button" class="button button-outline" data-light="evening" aria-pressed="false">Вечер</button>
         </div>
       </div>
 
-      <div class="tint-form">
-        <div class="tint-settings">
-          <h2 class="config-title" id="sim-title">Светопропускание плёнки</h2>
-          <p>Чем меньше процент, тем темнее плёнка.</p>
-          <fieldset class="tint-shades" data-windows="front">
-            <legend>Передние боковые стёкла</legend>
-            <div class="tint-scale"></div>
-          </fieldset>
-          <fieldset class="tint-shades" data-windows="rear">
-            <legend>Задняя полусфера</legend>
-            <div class="tint-scale"></div>
-          </fieldset>
-          <fieldset class="tint-shades" data-windows="windshield">
-            <legend>Лобовое стекло</legend>
-            <div class="tint-scale"></div>
-            <p>Атермальная плёнка. Мастер проверит итоговое светопропускание.</p>
-          </fieldset>
-        </div>
+      <div class="service-settings">
+        <h2 class="config-title" id="sim-title">Светопропускание плёнки</h2>
+        <p class="service-settings-note">Чем меньше процент, тем темнее плёнка.</p>
+        <fieldset class="tint-shades service-option-group" data-windows="front">
+          <legend>Передние боковые стёкла</legend>
+          <div class="tint-scale"></div>
+        </fieldset>
+        <fieldset class="tint-shades service-option-group" data-windows="rear">
+          <legend>Задняя полусфера</legend>
+          <div class="tint-scale"></div>
+        </fieldset>
+        <fieldset class="tint-shades service-option-group" data-windows="windshield">
+          <legend>Лобовое стекло</legend>
+          <div class="tint-scale"></div>
+          <p class="service-settings-note">Атермальная плёнка. Мастер проверит итоговое светопропускание.</p>
+        </fieldset>
 
-        <div class="tint-request">
-          <p>Мастер уточнит стоимость и проверит светопропускание стёкол после осмотра.</p>
+        <div class="service-extras">
+          <p class="service-settings-note">Мастер уточнит стоимость и проверит светопропускание стёкол после осмотра.</p>
           <div class="tint-actions">
             <button class="button button-primary config-action tint-quote" type="button" aria-haspopup="dialog" aria-controls="quote" hidden>
               <span>Запросить консультацию</span><span aria-hidden="true">→</span>
@@ -281,11 +279,7 @@
       </div>
     </section>
 
-    <section id="process" class="gg-workshop landing-steps" aria-labelledby="steps-title">
-      <div class="gg-workshop-media">
-        <img src="/glossgurus/assets/photos/tint.webp" alt="Мастер наносит плёнку на боковое стекло" width="762" height="506" loading="lazy" decoding="async">
-      </div>
-
+    <section id="process" class="gg-workshop service-composition service-composition--process" aria-labelledby="steps-title">
       <div class="gg-workshop-copy">
         <h2 class="section-title" id="steps-title">Как проходит тонировка</h2>
         <ol class="gg-stages">
@@ -294,7 +288,10 @@
           <li><h3>Наносим и проверяем</h3><p>Очищаем стекло, наносим плёнку изнутри и проверяем края. Объясняем, когда можно опускать стёкла и как за ними ухаживать.</p></li>
         </ol>
       </div>
-      
+      <div class="gg-workshop-media">
+        <img src="/glossgurus/assets/photos/tint.webp" alt="Мастер наносит плёнку на боковое стекло" width="762" height="506" loading="lazy" decoding="async">
+      </div>
+
     </section>
 
 
