@@ -1,0 +1,153 @@
+import { createCarZonePreview } from './car-zone-preview.js';
+import { serviceIcon } from './service-icons.js';
+
+const trimZones = ['window-trim', 'door-trim', 'grille', 'badges'];
+const finishLabels = { gloss: 'Глянец', satin: 'Сатин', matte: 'Мат' };
+
+const previews = {
+  wash: {
+    zones: ['bodywork', 'wheels', 'arches'],
+    icons: {
+      vacuum: ['vacuum', 'Пылесос'],
+      wet: ['drop', 'Влажная уборка салона'],
+      wheels: ['wheel', 'Диски и арки'],
+    },
+    selection(form) {
+      const type = form.elements.washType.value;
+      if (type === 'complex') return { zones: { bodywork: .31 }, icons: ['vacuum', 'wet'], gloss: true };
+      if (type === 'detailing') return { zones: { bodywork: .44, wheels: .82, arches: .74 }, icons: ['wheels'], gloss: true };
+      return {};
+    },
+  },
+  polish: {
+    zones: ['bodywork'],
+    icons: {
+      shine: ['sparkle', 'Вернуть блеск'],
+      inspection: ['inspect', 'Оценить царапины'],
+      ceramic: ['shield', 'Керамическое покрытие'],
+    },
+    selection(form) {
+      const { goal, ceramic } = form.elements;
+      const gloss = goal.value === 'restore-shine';
+      const inspection = goal.value === 'defect-correction';
+      return {
+        gloss,
+        zones: { bodywork: inspection ? .36 : ceramic.checked ? .19 : 0 },
+        icons: [gloss && 'shine', inspection && 'inspection', ceramic.checked && 'ceramic'],
+      };
+    },
+  },
+  dechrome: {
+    zones: trimZones,
+    icons: {
+      gloss: ['sparkle', finishLabels.gloss],
+      satin: ['layers', finishLabels.satin],
+      matte: ['layers', finishLabels.matte],
+    },
+    selection(form) {
+      const { mode, finish } = form.elements;
+      const allTrim = mode.value === 'all-trim-quote' || finish.value;
+      const selected = mode.value === 'selected-parts' ? checked(form, 'parts') : allTrim ? trimZones : [];
+      const opacity = { gloss: .88, satin: .71, matte: .53 }[finish.value] ?? .78;
+      return { zones: Object.fromEntries(selected.map(zone => [zone, opacity])), icons: [finish.value] };
+    },
+  },
+  care: {
+    zones: ['windshield', 'front-side-glass', 'bodywork'],
+    icons: {
+      'rain-treatment': ['drop', 'Антидождь'],
+      'leather-care': ['seat', 'Уход за кожей'],
+      'leather-ceramic': ['shield', 'Керамическая защита кожи'],
+      'dent-repair': ['inspect', 'Удаление вмятин без покраски'],
+    },
+    selection(form) {
+      const icons = checked(form, 'procedure');
+      const glass = icons.includes('rain-treatment') ? .58 : 0;
+      const bodywork = icons.includes('dent-repair') ? .34 : 0;
+      return { zones: { windshield: glass, 'front-side-glass': glass, bodywork }, icons };
+    },
+  },
+  'interior-clean': {
+    icons: {
+      seats: ['seat', 'Сиденья'],
+      floor: ['floor', 'Пол и коврики'],
+      doors: ['door', 'Дверные карты'],
+      headliner: ['roof', 'Потолок'],
+      trunk: ['trunk', 'Багажник'],
+    },
+    selection(form) {
+      if (form.elements.scope.value === 'whole-interior') return { icons: Object.keys(this.icons) };
+      if (form.elements.scope.value === 'specific-parts') return { icons: checked(form, 'part') };
+      return {};
+    },
+  },
+  'interior-film': {
+    icons: {
+      display: ['screen', 'Экран мультимедиа'],
+      console: ['console', 'Центральная консоль'],
+      'door-trim': ['door', 'Вставки на дверях'],
+      other: ['shield', 'Другая деталь салона'],
+    },
+    selection(form) {
+      return { icons: [...checked(form, 'part'), form.elements.other.value.trim() && 'other'] };
+    },
+  },
+};
+
+function checked(form, name) {
+  return [...form.querySelectorAll(`input[name="${name}"]:checked`)].map(input => input.value);
+}
+
+export function initServiceCarPreview(form, serviceId) {
+  const preview = previews[serviceId];
+  const figure = form.closest('section').querySelector('[data-service-car-preview]');
+  const originalImage = figure.querySelector('img');
+  const original = originalImage.src;
+  const zones = preview.zones ?? [];
+  const diagram = createCarZonePreview('front', zones);
+  const image = diagram.element.querySelector('img');
+  const glossFrame = new URL('../vinyl/green-gloss.webp', original).href;
+  diagram.element.removeAttribute('aria-hidden');
+  image.alt = originalImage.alt;
+  originalImage.replaceWith(diagram.element);
+
+  const summary = document.createElement('figcaption');
+  summary.className = 'service-car-status';
+  const icons = new Map(Object.entries(preview.icons).map(([id, [symbol, label]]) => {
+    const marker = document.createElement('span');
+    marker.className = 'service-car-marker';
+    marker.title = label;
+    marker.dataset.carMarker = id;
+    marker.setAttribute('aria-hidden', 'true');
+    marker.innerHTML = serviceIcon(symbol);
+    summary.append(marker);
+    return [id, marker];
+  }));
+  const announce = document.createElement('span');
+  announce.className = 'sr-only';
+  announce.setAttribute('role', 'status');
+  summary.append(announce);
+  figure.append(summary);
+
+  function render() {
+    const { zones: active = {}, icons: selected = [], gloss } = preview.selection(form);
+    const frame = gloss ? glossFrame : original;
+    if (image.src !== frame) image.src = frame;
+    for (const zone of zones) diagram.show(zone, active[zone] ?? 0);
+    for (const [id, marker] of icons) {
+      const enabled = selected.includes(id);
+      marker.hidden = serviceId !== 'wash' && !enabled;
+      marker.toggleAttribute('data-active', enabled);
+    }
+    const labels = selected.filter(id => icons.has(id)).map(id => icons.get(id).title).join(', ');
+    if (announce.textContent !== labels) announce.textContent = labels;
+  }
+
+  form.addEventListener('change', render);
+  form.addEventListener('input', event => {
+    if (event.target.name === 'other') render();
+  });
+  form.addEventListener('reset', () => requestAnimationFrame(render));
+  window.addEventListener('pageshow', render);
+  render();
+}

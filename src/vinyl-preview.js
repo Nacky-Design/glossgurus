@@ -44,9 +44,9 @@ export function initVinylPreview(vinyl) {
       return;
     }
 
-    const shade = shadeFiles.get(color) ?? 'pearl';
+    const shade = shadeFiles.get(color) ?? 'green';
     const surface = finish || 'gloss';
-    const label = [colorName || 'Жемчуг', finishName || 'Глянец'].join(' · ');
+    const label = [colorName || 'Зелёный', finishName || 'Глянец'].join(' · ');
     const url = import.meta.env.BASE_URL + `assets/vinyl/${shade}-${surface}.webp`;
     if (image.getAttribute('src') !== url) {
       showStatus(`Загружаем фото: ${label}.`);

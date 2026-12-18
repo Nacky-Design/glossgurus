@@ -4,9 +4,11 @@ const gesture = gallery.querySelector('.works-gesture');
 const cursor = gallery.querySelector('.works-cursor');
 const tabs = gallery.querySelector('.works-tabs');
 const count = gallery.querySelector('#work-count');
+const film = gallery.querySelector('#works-film-template');
 
 const photoPath = import.meta.env.BASE_URL + 'assets/photos/';
 const slides = [
+  { title: 'Видео работ GlossGurus', src: film.content.querySelector('video').getAttribute('poster'), film: true },
   {
     title: 'Защита кузова',
     src: photoPath + 'gallery-car.webp',
@@ -40,24 +42,31 @@ const frames = positions.map((index, position) => {
   const slide = slides[index];
   const frame = document.createElement('figure');
   frame.className = 'work-frame';
-  const image = new Image();
-  image.loading = 'lazy';
-  image.fetchPriority = 'low';
-  image.src = slide.src;
-  image.draggable = false;
-  if (position === 0 || position === positions.length - 1) {
-    image.alt = '';
-    frame.setAttribute('aria-hidden', 'true');
-  } else {
-    image.alt = 'Иллюстрация услуги. ' + slide.alt;
-  }
-  const title = document.createElement('figcaption');
-  title.textContent = slide.title;
+  const clone = position === 0 || position === positions.length - 1;
+  if (clone) frame.setAttribute('aria-hidden', 'true');
+  if (slide.film) frame.classList.add('work-frame--film');
   const content = document.createElement('div');
   content.className = 'work-frame-content';
-  content.append(image, title);
+  if (slide.film && !clone) {
+    content.append(film.content.cloneNode(true));
+  } else {
+    const image = new Image();
+    image.loading = 'lazy';
+    image.fetchPriority = 'low';
+    image.src = slide.src;
+    image.draggable = false;
+    image.alt = clone ? '' : 'Иллюстрация услуги. ' + slide.alt;
+    content.append(image);
+    if (!slide.film) {
+      const title = document.createElement('figcaption');
+      title.textContent = slide.title;
+      content.append(title);
+    }
+  }
   frame.append(content);
-  frame.addEventListener('click', () => moveTo(position));
+  frame.addEventListener('click', event => {
+    if (!event.target.closest('.works-player')) moveTo(position);
+  });
   track.append(frame);
   return frame;
 });
@@ -171,6 +180,7 @@ gallery.querySelectorAll('[data-work-step]').forEach((button) => {
   button.addEventListener('click', () => step(Number(button.dataset.workStep)));
 });
 track.addEventListener('keydown', (event) => {
+  if (event.target !== track) return;
   if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
   event.preventDefault();
   if (event.key === 'Home') moveTo(1);
@@ -182,6 +192,10 @@ finePointer.addEventListener('change', () => cursor.removeAttribute('data-visibl
 
 function positionCursor(event) {
   if (!finePointer.matches || event.pointerType !== 'mouse') return;
+  if (!drag && event.target.closest('.works-player')) {
+    cursor.removeAttribute('data-visible');
+    return;
+  }
   cursor.style.setProperty('--cursor-x', event.clientX + 'px');
   cursor.style.setProperty('--cursor-y', event.clientY + 'px');
   cursor.toggleAttribute('data-visible', true);
@@ -192,7 +206,7 @@ gesture.addEventListener('pointerleave', () => {
   if (!drag) cursor.removeAttribute('data-visible');
 });
 gesture.addEventListener('pointerdown', (event) => {
-  if (!finePointer.matches || event.pointerType !== 'mouse' || event.button !== 0) return;
+  if (!finePointer.matches || event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest('.works-player')) return;
   clearTimeout(idle);
   cancelSettle();
   const start = nearestFrame();

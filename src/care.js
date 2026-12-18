@@ -1,3 +1,4 @@
+import { initServiceCarPreview } from './service-car-preview.js';
 import { initServicePage } from './service-page.js';
 import '../styles/maintenance.css';
 import { actionLabel, finishSelection, fromPicker } from './selection-entry.js';
@@ -106,3 +107,5 @@ remove.addEventListener('click', () => {
   status.textContent = 'Мойка убрана из расчёта.';
   request.focus();
 });
+
+initServiceCarPreview(form, serviceId);

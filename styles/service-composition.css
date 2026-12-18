@@ -125,3 +125,27 @@
 @container service-settings (min-width: 300px) {
   .service-option-grid--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+[data-service-car-preview] { position: relative; }
+.service-car-status {
+  position: absolute;
+  inset: var(--gg-s2) var(--gg-s2) auto auto;
+  display: grid;
+  gap: var(--gg-s1);
+}
+.service-car-marker {
+  display: grid;
+  place-items: center;
+  inline-size: 56px;
+  aspect-ratio: 1;
+  padding: 14%;
+  border: 1px solid #ffffff40;
+  border-radius: var(--gg-radius-md);
+  background: #151719d9;
+  color: #b0b2b4;
+}
+.service-car-marker[data-active] { border-color: #ff9258; background: #4c2c1df2; color: #ffac7c; }
+.service-car-marker svg { display: block; width: 100%; }
+@media (max-width: 700px) {
+  .service-car-marker { inline-size: 19px; padding: 2px; border-radius: var(--gg-radius-sm); }
+}

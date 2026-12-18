@@ -1,3 +1,4 @@
+import { initServiceCarPreview } from './service-car-preview.js';
 import { initServicePage } from './service-page.js';
 import { actionLabel, confirmService, savedSelection } from './selection-entry.js';
 
@@ -53,3 +54,5 @@ form.addEventListener('submit', event => {
 
 render();
 form.hidden = false;
+
+initServiceCarPreview(form, serviceId);

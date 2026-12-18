@@ -1,3 +1,4 @@
+import { initServiceCarPreview } from './service-car-preview.js';
 import { initServicePage } from './service-page.js';
 import '../styles/dechrome.css';
 import { actionLabel, finishSelection, fromPicker } from './selection-entry.js';
@@ -138,3 +139,5 @@ remove.addEventListener('click', () => {
     fields.mode[0].focus();
   }
 });
+
+initServiceCarPreview(form, serviceId);
