@@ -1,0 +1,20 @@
+.maintenance-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
+.maintenance-summary p { flex-basis: 100%; padding-top: 6px; font-size: var(--gg-fs-small); }
+.maintenance-related { font-weight: 650; }
+.maintenance-review, .maintenance-status { color: var(--gg-muted); font-size: var(--gg-fs-small); }
+.maintenance-summary :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: var(--gg-fs-small);
+  font-weight: 600;
+}
+.maintenance-summary :is(a, button):hover { color: var(--action-red); }
+.maintenance-status:empty { display: none; }

@@ -1,5 +1,4 @@
 import { initServicePage } from './service-page.js';
-import '../styles/interior-clean.css';
 import { actionLabel, confirmService, savedSelection } from './selection-entry.js';
 
 const serviceId = document.body.dataset.service;

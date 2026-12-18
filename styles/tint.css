@@ -1,35 +1,9 @@
-.tint {
-  display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(292px, 1fr);
-  grid-template-areas: "preview settings" "preview request";
-  gap: var(--gg-s5) clamp(26px, 3.65vw, 66px);
-  align-items: start;
-  margin: 0 var(--page-edge) var(--space-section);
-}
-.tint-form { display: contents; }
-.tint-settings { grid-area: settings; min-width: 0; }
-.tint-settings > p { margin-top: var(--gg-s2); font-size: var(--gg-fs-body); }
-.tint-shades {
-  min-inline-size: 0;
-  margin: clamp(15px, 1.55vw, 28px) 0 0;
-  padding: clamp(13px, 1.22vw, 22px) 0 0;
-  border: 0;
-  border-top: 1px solid var(--rule);
-}
-.tint-shades legend {
-  float: left;
-  width: 100%;
-  margin: 0 0 var(--gg-s3);
-  padding: 0;
-  font-weight: 600;
-  font-size: clamp(16px, 1.16vw, 20px);
-  line-height: 1.25;
-}
+.tint-shades { padding-block-end: var(--gg-s3); }
+.tint-shades + .tint-shades { border-block-start: 1px solid var(--rule); padding-block-start: var(--gg-s2); }
 .tint-scale {
-  --swatch-size: clamp(34px, 3.05vw, 53px);
-  clear: both;
+  --swatch-size: calc(var(--gg-s8) + var(--gg-s1));
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--gg-s1);
 }
 .tint-scale label {
@@ -39,7 +13,7 @@
   min-height: var(--gg-hotspot-target);
   gap: var(--gg-s2);
   color: var(--ink);
-  font-size: clamp(13px, 1.04vw, 17px);
+  font-size: var(--gg-fs-small);
   font-weight: 550;
   cursor: pointer;
 }
@@ -58,14 +32,13 @@
 .tint-scale input:checked { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--action-red); }
 .tint-scale input:focus-visible { outline-offset: 5px; }
 
-.tint-preview { grid-area: preview; min-width: 0; }
 .tint-toolbar, .tint-view, .tint-light { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gg-s2); }
-.tint-toolbar { justify-content: space-between; margin-block-end: var(--gg-s3); }
+.tint-toolbar { justify-content: space-between; margin-block-start: var(--gg-s3); }
 .tint-toolbar .button, .tint-light .button { min-height: var(--gg-hotspot-target); }
 .tint-toolbar .button[aria-pressed="true"], .tint-light .button[aria-pressed="true"] {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
+  background: var(--service-selected-surface);
+  border-color: var(--action-red);
+  color: var(--ink);
 }
 .tint-compare:disabled { cursor: default; opacity: .5; }
 .tint-compare:disabled:hover { background: transparent; border-color: #bdc2ca; color: inherit; }
@@ -76,7 +49,6 @@
   isolation: isolate;
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  border-radius: var(--gg-radius-md);
   background: var(--ink);
   color: var(--paper);
   --cut: 50%;
@@ -154,33 +126,24 @@
 .tint-before { left: var(--caption-inset); }
 .tint-after { right: var(--caption-inset); }
 
-.tint-request { grid-area: request; min-width: 0; padding-block-start: var(--gg-s3); border-block-start: 1px solid var(--rule); }
-.tint-request > p { font-size: var(--gg-fs-body); color: var(--gg-muted); }
-.tint-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--gg-s2); margin-block-start: var(--gg-s3); }
+.tint-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--gg-s2); }
 .tint-share { width: var(--control-height); min-width: var(--gg-hotspot-target); padding-inline: 0; }
 .tint-message, .tint-url { grid-column: 1 / -1; min-width: 0; }
 .tint-message:empty { display: none; }
 .tint-message { font-size: var(--gg-fs-small); color: var(--gg-muted); }
 .tint-url { min-height: var(--gg-hotspot-target); padding-inline: var(--gg-s2); border: 1px solid var(--rule); font-size: 16px; }
 
-@media (max-width: 900px) {
-  .tint { grid-template-columns: minmax(0, 1fr); grid-template-areas: "preview" "settings" "request"; }
-  .tint-scale { max-width: 480px; }
-}
-@media (max-width: 700px) {
-  .tint-scale { gap: 0; }
-  .tint-toolbar .button { padding-inline: var(--gg-s2); }
+@container service-settings (min-width: 284px) {
+  .tint-scale { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
 .tint-overview .car-zone-preview { --zone-highlight: #04070b; }
 .tint-overview .car-zone-preview > span { clip-path: inset(0 0 0 var(--cut)); }
 .tint-visual:is([data-view="front-car"], [data-view="rear-car"]) { aspect-ratio: 16 / 9; }
 .tint-shades[data-windows="windshield"] .tint-scale {
-  grid-template-columns: repeat(3, minmax(36px, 65px));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .tint-shades[data-windows="windshield"] > p {
-  color: var(--gg-muted);
-  font-size: var(--gg-fs-small);
-  margin-top: 8px;
+  margin-block-start: var(--gg-s2);
 }
 .tint-view .button { white-space: normal; }
 @media (max-width: 600px) {

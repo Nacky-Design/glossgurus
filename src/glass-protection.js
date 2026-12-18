@@ -1,5 +1,4 @@
 import { initServicePage } from './service-page.js';
-import '../styles/service-selection.css';
 import '../styles/glass-protection.css';
 import { createCarZonePreview } from './car-zone-preview.js';
 import { actionLabel, finishSelection, fromPicker } from './selection-entry.js';

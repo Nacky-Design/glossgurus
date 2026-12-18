@@ -3,7 +3,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0 12px;
-  margin-top: var(--gg-s3);
   padding: 6px 12px 0;
   border-inline-start: 2px solid var(--action-red);
   background: var(--mist);
@@ -23,5 +22,3 @@
   text-underline-offset: 3px;
 }
 .glass-package :is(a, button):hover { color: var(--action-red); }
-.glass-error { margin-block: 12px; color: var(--action-red); font-size: var(--gg-fs-small); }
-.glass-photo .car-zone-preview > img { aspect-ratio: 16 / 9; border-radius: inherit; }

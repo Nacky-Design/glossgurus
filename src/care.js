@@ -1,5 +1,5 @@
 import { initServicePage } from './service-page.js';
-import '../styles/service-selection.css';
+import '../styles/maintenance.css';
 import { actionLabel, finishSelection, fromPicker } from './selection-entry.js';
 import { editorSession } from './order-store.js';
 import { describeMaintenance, maintenanceQuote, readMaintenance, saveMaintenance } from './maintenance-selection.js';

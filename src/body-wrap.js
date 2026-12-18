@@ -33,6 +33,7 @@ let preview;
 
 const zoneControls = zoneIds.map(id => {
   const label = document.createElement('label');
+  label.className = 'service-choice service-choice--row';
   const input = document.createElement('input');
   input.type = 'checkbox';
   input.value = id;
@@ -91,7 +92,7 @@ function showPreview(variant) {
   }));
   parts.hidden = individual;
   request.disabled = false;
-  request.textContent = actionLabel(individual ? 'Рассчитать выбранное' : 'Рассчитать этот пакет');
+  request.firstElementChild.textContent = actionLabel(individual ? 'Рассчитать выбранное' : 'Рассчитать этот пакет');
   if (individual) updateCustomZones();
   else updateGlassSelection();
 }
@@ -99,7 +100,7 @@ function showPreview(variant) {
 for (const variant of [...variants, custom]) {
   const button = document.createElement('button');
   button.type = 'button';
-  button.className = 'button button-outline';
+  button.className = 'service-choice';
   button.dataset.variant = variant.id;
   button.setAttribute('aria-controls', 'coverage-details');
   button.textContent = variant.title;

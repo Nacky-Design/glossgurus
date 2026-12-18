@@ -67,13 +67,10 @@ export default defineConfig({
             const steps = process.steps.map(step => `<li><h3>${escapeHtml(step.title)}</h3><p>${escapeHtml(step.text)}</p></li>`);
             const media = readFileSync(resolve(root, 'templates/service-process-media.html'), 'utf8').trimStart()
               .replace(/%%(\w+)%%/g, (_, field) => escapeHtml(process[field]));
-            const mirrored = process.layout === 'mirrored';
             const fields = {
               title: escapeHtml(process.title),
               steps: steps.join('\n          '),
-              layoutClass: mirrored ? ' service-composition service-composition--process' : '',
-              mediaBefore: mirrored ? '' : media,
-              mediaAfter: mirrored ? media : '',
+              media,
             };
             return readFileSync(resolve(root, 'templates/service-process.html'), 'utf8').trimStart()
               .replace(/%%(\w+)%%/g, (_, field) => fields[field]);

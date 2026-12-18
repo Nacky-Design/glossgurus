@@ -21,42 +21,44 @@
       <p>Оформим хромированные детали в чёрном цвете. Можно начать с окантовки стёкол или подобрать финиш для всей отделки.</p>
     </div>
 
-    <section class="dechrome" id="dechrome-config" aria-label="Подбор антихрома">
-      <figure class="dechrome-photo">
+    <section class="service-composition service-composition--configurator" id="dechrome-config" aria-label="Подбор антихрома">
+      <figure class="service-media-preview service-media-frame service-media-photo">
         <img src="/assets/photos/dechrome.webp" width="621" height="621" fetchpriority="high" alt="Мастер укладывает чёрную плёнку на окантовку боковых стёкол">
       </figure>
 
-      <form class="dechrome-config" aria-labelledby="dechrome-title" hidden>
+      <form class="dechrome-config service-settings" aria-labelledby="dechrome-title" hidden>
         <h2 class="config-title" id="dechrome-title">Выберите детали</h2>
         <p class="dechrome-saved" role="status" hidden></p>
 
-        <fieldset class="dechrome-modes">
+        <fieldset class="service-option-group">
           <legend>Объём работ</legend>
-          <label><input type="radio" name="mode" value="selected-parts"><span>Отдельные детали</span></label>
-          <label><input type="radio" name="mode" value="all-trim-quote"><span>Вся хромированная отделка</span></label>
-          <label><input type="radio" name="mode" value="consultation"><span>Помощь с выбором</span></label>
+          <div class="service-option-grid service-option-grid--scope">
+            <label class="service-choice"><input type="radio" name="mode" value="selected-parts"><span>Отдельные детали</span></label>
+            <label class="service-choice"><input type="radio" name="mode" value="all-trim-quote"><span>Вся хромированная отделка</span></label>
+            <label class="service-choice"><input type="radio" name="mode" value="consultation"><span>Помощь с выбором</span></label>
+          </div>
         </fieldset>
 
-        <fieldset class="dechrome-parts" aria-describedby="dechrome-error" hidden disabled>
+        <fieldset class="dechrome-parts service-option-group service-option-grid service-option-grid--pair" aria-describedby="dechrome-error" hidden disabled>
           <legend>Что оформить в чёрном цвете?</legend>
-          <label><input type="checkbox" name="parts" value="window-trim"><span>Окантовка стёкол</span></label>
-          <label><input type="checkbox" name="parts" value="door-trim"><span>Молдинги дверей</span></label>
-          <label><input type="checkbox" name="parts" value="grille"><span>Декор решётки</span></label>
-          <label><input type="checkbox" name="parts" value="badges"><span>Эмблемы и шильдики</span></label>
+          <label class="service-choice service-choice--row"><input type="checkbox" name="parts" value="window-trim"><span>Окантовка стёкол</span></label>
+          <label class="service-choice service-choice--row"><input type="checkbox" name="parts" value="door-trim"><span>Молдинги дверей</span></label>
+          <label class="service-choice service-choice--row"><input type="checkbox" name="parts" value="grille"><span>Декор решётки</span></label>
+          <label class="service-choice service-choice--row"><input type="checkbox" name="parts" value="badges"><span>Эмблемы и шильдики</span></label>
         </fieldset>
-        <p class="dechrome-error" id="dechrome-error" role="alert" hidden></p>
+        <p class="dechrome-error service-settings-error" id="dechrome-error" role="alert" hidden></p>
 
-        <div class="dechrome-finish">
-          <label for="dechrome-finish">Финиш</label>
-          <select id="dechrome-finish" name="finish">
-            <option value="">Помогите подобрать</option>
-            <option value="gloss">Глянец</option>
-            <option value="satin">Сатин</option>
-            <option value="matte">Мат</option>
-          </select>
-        </div>
+        <fieldset class="service-option-group">
+          <legend>Финиш</legend>
+          <div class="dechrome-finishes service-option-grid">
+            <label class="service-choice"><input type="radio" name="finish" value="" checked><span>Помогите подобрать</span></label>
+            <label class="service-choice"><input type="radio" name="finish" value="gloss"><span>Глянец</span></label>
+            <label class="service-choice"><input type="radio" name="finish" value="satin"><span>Сатин</span></label>
+            <label class="service-choice"><input type="radio" name="finish" value="matte"><span>Мат</span></label>
+          </div>
+        </fieldset>
 
-        <p class="dechrome-note">Мастер проверит, какие детали можно оклеить на вашем автомобиле, и рассчитает стоимость.</p>
+        <p class="service-settings-note">Мастер проверит, какие детали можно оклеить на вашем автомобиле, и рассчитает стоимость.</p>
         <button class="button button-primary config-action dechrome-quote" type="submit"><span>Запросить консультацию</span><span aria-hidden="true">→</span></button>
         <div class="dechrome-actions">
           <a class="dechrome-return" href="%BASE_URL%uslugi/izmenenie-vneshnego-vida/#vinyl" hidden>Вернуться к виниловой оклейке</a>
