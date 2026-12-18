@@ -3,6 +3,7 @@ import '../styles/restyle.css';
 import { actionLabel, finishSelection, fromPicker, savedSelection } from './selection-entry.js';
 import { dechromeOrderSelection, describeDechrome, readDechrome } from './dechrome-selection.js';
 import { setOrderItems } from './order-store.js';
+import { initVinylPreview } from './vinyl-preview.js';
 
 const serviceId = document.body.dataset.service;
 const openQuote = initServicePage(serviceId);
@@ -15,11 +16,13 @@ const customControls = vinyl.querySelector('.vinyl-custom');
 const customValue = vinyl.querySelector('[data-custom-value]');
 const quoteLabel = vinyl.querySelector('.vinyl-quote span');
 const reset = vinyl.querySelector('.vinyl-reset');
-const result = vinyl.querySelector('.vinyl-result');
 const dechromeToggle = vinyl.querySelector('.vinyl-extra');
 const dechromeState = vinyl.querySelector('.vinyl-dechrome-state');
 const dechromeLink = vinyl.querySelector('.vinyl-dechrome-link');
+const renderVinylPhoto = initVinylPreview(vinyl);
+const hexColor = /^#[0-9a-f]{6}$/i;
 let dechrome = readDechrome();
+let unknownColor = false;
 
 for (const swatch of form.querySelectorAll('.vinyl-palette input:not([value=custom])')) {
   swatch.parentElement.style.setProperty('--swatch', swatch.value);
@@ -27,8 +30,19 @@ for (const swatch of form.querySelectorAll('.vinyl-palette input:not([value=cust
 
 const saved = history.state?.vinylPreview ?? savedSelection(serviceId);
 if (saved) {
-  fields.color.value = saved.color;
-  fields.custom.value = saved.custom;
+  const savedColor = typeof saved.color === 'string' ? saved.color.toLowerCase() : '';
+  fields.color.value = savedColor;
+  if (hexColor.test(saved.custom)) fields.custom.value = saved.custom;
+  if (savedColor && fields.color.value !== savedColor) {
+    if (hexColor.test(savedColor)) {
+      fields.color.value = 'custom';
+      fields.custom.value = savedColor;
+    } else {
+      const selected = form.querySelector('[name="color"]:checked');
+      if (selected) selected.checked = false;
+      unknownColor = true;
+    }
+  }
   fields.finish.value = saved.finish;
   fields.coverage.value = saved.coverage;
   fields.parts.value = saved.parts;
@@ -37,27 +51,24 @@ if (saved) {
 
 function updatePreview() {
   const color = fields.color.value;
-  const finish = fields.finish.value;
-  const coverage = fields.coverage.value;
   const hasCustom = color === 'custom';
-  const parts = fields.parts.closest('label');
   fields.custom.disabled = !hasCustom;
   customControls.hidden = !hasCustom;
   customSwatch.style.setProperty('--swatch', fields.custom.value);
   customValue.textContent = fields.custom.value.toUpperCase();
-  parts.hidden = coverage !== 'particular-parts';
-  vinyl.style.setProperty('--vinyl-color', (hasCustom ? fields.custom.value : color) || '#b3b5b7');
-  vinyl.dataset.finish = finish;
-  vinyl.toggleAttribute('data-colored', Boolean(color));
-  updateQuoteControls();
-  const colorLabel = hasCustom ? customValue.textContent : form.querySelector('[name="color"]:checked')?.nextElementSibling.textContent;
-  const finishLabel = form.querySelector('[name="finish"]:checked')?.nextElementSibling.textContent;
-  result.textContent = [colorLabel, finishLabel].filter(Boolean).join(' · ');
+  renderVinylPhoto({
+    color,
+    colorName: form.querySelector('[name="color"]:checked')?.nextElementSibling.textContent,
+    finish: fields.finish.value,
+    finishName: form.querySelector('[name="finish"]:checked')?.nextElementSibling.textContent,
+    unknownColor,
+  });
 }
 
 function updateQuoteControls() {
+  fields.parts.closest('label').hidden = fields.coverage.value !== 'particular-parts';
   const hasVinylSelection = Boolean(fields.color.value || fields.finish.value || fields.coverage.value || fields.dechrome.checked);
-  reset.disabled = !hasVinylSelection;
+  reset.disabled = !hasVinylSelection && !unknownColor;
   quoteLabel.textContent = actionLabel(hasVinylSelection || dechrome ? 'Рассчитать этот вариант' : 'Запросить консультацию');
 }
 
@@ -100,12 +111,21 @@ window.addEventListener('pageshow', () => {
 });
 
 form.addEventListener('input', event => {
-  if (event.target !== fields.parts) updatePreview();
+  const { name } = event.target;
+  if (name === 'parts') {
+    savePreview();
+    return;
+  }
+  if (name === 'color') unknownColor = false;
+  if (name === 'color' || name === 'finish' || name === 'custom') updatePreview();
+  updateQuoteControls();
 });
 form.addEventListener('change', savePreview);
 reset.addEventListener('click', () => {
   form.reset();
+  unknownColor = false;
   updatePreview();
+  updateQuoteControls();
   savePreview();
 });
 customSwatch.querySelector('input').addEventListener('click', () => {

@@ -65,8 +65,18 @@ export default defineConfig({
             const process = items[serviceIdByPage.get(filename)];
             if (!process) throw new Error('Missing service process in ' + filename);
             const steps = process.steps.map(step => `<li><h3>${escapeHtml(step.title)}</h3><p>${escapeHtml(step.text)}</p></li>`);
+            const media = readFileSync(resolve(root, 'templates/service-process-media.html'), 'utf8').trimStart()
+              .replace(/%%(\w+)%%/g, (_, field) => escapeHtml(process[field]));
+            const mirrored = process.layout === 'mirrored';
+            const fields = {
+              title: escapeHtml(process.title),
+              steps: steps.join('\n          '),
+              layoutClass: mirrored ? ' service-composition service-composition--process' : '',
+              mediaBefore: mirrored ? '' : media,
+              mediaAfter: mirrored ? media : '',
+            };
             return readFileSync(resolve(root, 'templates/service-process.html'), 'utf8').trimStart()
-              .replace(/%%(\w+)%%/g, (_, field) => field === 'steps' ? steps.join('\n          ') : escapeHtml(process[field]));
+              .replace(/%%(\w+)%%/g, (_, field) => fields[field]);
           })
           .replace('<!-- shared:service-showcase -->', () => readFileSync(resolve(root, 'templates/service-showcase.html'), 'utf8').trimStart())
           .replace(/<!-- shared:(carkviz-action|carkviz-dialog) -->/g, (_, part) => readFileSync(resolve(root, 'templates', part + '.html'), 'utf8').trimStart())

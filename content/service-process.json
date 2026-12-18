@@ -22,6 +22,7 @@
   },
   "restyle": {
     "title": "Как меняем цвет",
+    "layout": "mirrored",
     "image": "/assets/photos/restyle.webp",
     "alt": "Мастер разглаживает цветную виниловую плёнку на двери автомобиля",
     "width": 762,
