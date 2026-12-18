@@ -13,8 +13,11 @@ const controls = section.querySelector('.coverage-options');
 const visual = section.querySelector('.coverage-visual > img');
 const zonePicker = section.querySelector('.coverage-zones');
 const zoneIds = Object.keys(bodyProtectionZones);
-const diagram = createCarZonePreview('front', zoneIds);
-visual.after(diagram.element);
+const previewZones = new Set([...zoneIds, ...variants.flatMap(variant => variant.previewZones)]);
+const diagram = createCarZonePreview('front', previewZones);
+diagram.element.removeAttribute('aria-hidden');
+diagram.element.querySelector('img').alt = visual.alt;
+visual.replaceWith(diagram.element);
 const details = section.querySelector('.coverage-description');
 const name = section.querySelector('.coverage-name');
 const parts = section.querySelector('.coverage-parts');
@@ -23,7 +26,7 @@ const glassSelection = section.querySelector('.coverage-glass-selected');
 const custom = {
   id: 'custom',
   title: 'Отдельные детали',
-  description: 'Отметьте детали на схеме. Мастер уточнит границы оклейки и стоимость.',
+  description: 'Отметьте детали в списке. Мастер уточнит границы оклейки и стоимость.',
   parts: [],
 };
 const committed = readProtection();
@@ -31,7 +34,7 @@ const previous = history.state?.coveragePreview;
 const picked = new Set(previous?.bodyZones ?? committed.bodyZones);
 let preview;
 
-const zoneControls = zoneIds.map(id => {
+for (const id of zoneIds) {
   const label = document.createElement('label');
   label.className = 'service-choice service-choice--row';
   const input = document.createElement('input');
@@ -43,19 +46,20 @@ const zoneControls = zoneIds.map(id => {
   input.addEventListener('change', () => {
     if (input.checked) picked.add(id);
     else picked.delete(id);
-    updateCustomZones();
+    updateCoverageZones();
     rememberPreview();
   });
-  return input;
-});
+}
 
 function draftChoice() {
   return preview === custom ? { packageId: '', bodyZones: [...picked] } : { packageId: preview.id, bodyZones: [] };
 }
 
-function updateCustomZones() {
-  for (const input of zoneControls) diagram.show(input.value, input.checked ? .67 : 0);
-  request.disabled = !picked.size;
+function updateCoverageZones() {
+  const individual = preview === custom;
+  const selected = individual ? picked : new Set(preview.previewZones);
+  for (const zone of previewZones) diagram.show(zone, selected.has(zone) ? .67 : 0);
+  request.disabled = individual && !picked.size;
   updateGlassSelection();
 }
 
@@ -77,12 +81,6 @@ function showPreview(variant) {
   }
   const individual = variant === custom;
   zonePicker.hidden = !individual;
-  visual.hidden = individual;
-  diagram.element.hidden = !individual;
-  if (!individual) {
-    visual.src = import.meta.env.BASE_URL + 'assets/coverage/' + variant.id + '.webp';
-    visual.alt = `Схема оклейки BMW M4 CSL — ${variant.title}`;
-  }
   name.textContent = variant.title;
   details.textContent = formatRussianText(variant.description);
   parts.replaceChildren(...variant.parts.map(part => {
@@ -91,10 +89,8 @@ function showPreview(variant) {
     return item;
   }));
   parts.hidden = individual;
-  request.disabled = false;
   request.firstElementChild.textContent = actionLabel(individual ? 'Рассчитать выбранное' : 'Рассчитать этот пакет');
-  if (individual) updateCustomZones();
-  else updateGlassSelection();
+  updateCoverageZones();
 }
 
 for (const variant of [...variants, custom]) {

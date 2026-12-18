@@ -3,6 +3,7 @@
     "id": "hood",
     "title": "Капот",
     "headlightScope": "excluded",
+    "previewZones": ["hood"],
     "description": "Плёнка защищает капот от сколов. Границы оклейки мастер согласует с вами после осмотра.",
     "parts": [
       "Весь капот"
@@ -12,6 +13,7 @@
     "id": "risk-areas",
     "title": "Зоны риска",
     "headlightScope": "included",
+    "previewZones": ["hood", "headlights", "fenders", "front-bumper", "front-pillars", "roof-leading-edge", "mirrors"],
     "description": "Плёнка закрывает переднюю часть и другие участки, которые чаще всего страдают от сколов.",
     "parts": [
       "Капот",
@@ -27,6 +29,7 @@
     "id": "full-body",
     "title": "Весь кузов",
     "headlightScope": "review",
+    "previewZones": ["full-body"],
     "description": "Плёнка защищает кузов от сколов на трассе и мелких царапин на парковке.",
     "parts": [
       "Передняя часть",

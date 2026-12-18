@@ -6,7 +6,7 @@
   background: var(--ink);
   color: var(--paper);
 }
-.coverage-visual img { width: 100%; height: 100%; object-fit: cover; }
+.coverage-visual > img { width: 100%; height: 100%; object-fit: contain; }
 .coverage-visual figcaption {
   position: absolute;
   inset: 0 0 auto;
