@@ -1,6 +1,6 @@
 const e=`<section class="service-composition service-composition--configurator" id="coverage" aria-labelledby="coverage-title">
       <figure class="coverage-visual service-media-preview service-media-frame">
-        <img src="/assets/coverage/risk-areas.webp" width="1920" height="1080" fetchpriority="high" alt="Схема защиты зон риска на BMW M4 CSL">
+        <img src="/assets/car-zones/front.webp" width="1280" height="720" fetchpriority="high" alt="Зелёная BMW M4 CSL">
         <figcaption><span class="coverage-key">Зона оклейки</span></figcaption>
       </figure>
       <div class="service-settings">
