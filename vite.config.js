@@ -55,10 +55,10 @@ export default defineConfig({
       order: 'pre',
       handler(html, { filename }) {
         const homePrefix = filename === home ? '' : '%BASE_URL%';
-        const hasBanner = html.includes('<!-- shared:carkviz-banner -->');
+        const hasShowcase = html.includes('<!-- shared:service-showcase -->');
         const page = html.replace(/<!-- shared:(header|footer|quote) -->/g, (_, part) => {
           const template = readFileSync(resolve(root, 'templates', part + '.html'), 'utf8').trimStart().replaceAll('%%HOME%%', homePrefix);
-          return part === 'footer' && hasBanner ? template.replace('<!-- shared:carkviz-banner -->', '') : template;
+          return part === 'footer' && hasShowcase ? template.replace('<!-- shared:service-showcase -->', '') : template;
         })
           .replace('<!-- shared:service-process -->', () => {
             const items = JSON.parse(readFileSync(resolve(root, 'content/service-process.json'), 'utf8'));
@@ -68,7 +68,7 @@ export default defineConfig({
             return readFileSync(resolve(root, 'templates/service-process.html'), 'utf8').trimStart()
               .replace(/%%(\w+)%%/g, (_, field) => field === 'steps' ? steps.join('\n          ') : escapeHtml(process[field]));
           })
-          .replace('<!-- shared:carkviz-banner -->', () => readFileSync(resolve(root, 'templates/carkviz-banner.html'), 'utf8').trimStart())
+          .replace('<!-- shared:service-showcase -->', () => readFileSync(resolve(root, 'templates/service-showcase.html'), 'utf8').trimStart())
           .replace(/<!-- shared:(carkviz-action|carkviz-dialog) -->/g, (_, part) => readFileSync(resolve(root, 'templates', part + '.html'), 'utf8').trimStart())
           .replaceAll('<!-- shared:picker -->', () => readFileSync(resolve(root, 'templates/picker.html'), 'utf8').trimStart())
           .replaceAll('%%CONTACTS_CURRENT%%', filename === contacts ? ' aria-current="page"' : '')

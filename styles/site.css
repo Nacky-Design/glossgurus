@@ -139,54 +139,8 @@ img { display: block; }
 .service-highlights { display: flex; flex-wrap: wrap; gap: 9px clamp(13px, 1.8vw, 31px); padding: 0; margin: 0; list-style: none; font-size: clamp(12px, 1.08vw, 16px); font-weight: 550; }
 .service-highlights li { display: inline-flex; align-items: center; gap: 6px; }
 .service-highlights svg { width: clamp(17px, 1.4vw, 23px); height: clamp(17px, 1.4vw, 23px); flex: none; }
-.carkviz-banner {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  align-items: center;
-  min-height: clamp(275px, 33.333vw, 640px);
-  margin-block: clamp(24px, 4vw, 64px);
-  background: var(--ink);
-  color: var(--paper);
-}
-.carkviz-banner-image, .carkviz-banner-image img, .carkviz-banner::before {
-  position: absolute;
-  inset: 0;
-}
-.carkviz-banner-image { z-index: -2; }
-.carkviz-banner-image img { width: 100%; height: 100%; object-fit: cover; object-position: right center; }
-.carkviz-banner::before {
-  z-index: -1;
-  content: '';
-  background: linear-gradient(90deg, rgb(14 16 19 / .49), rgb(14 16 19 / .44) 40%, transparent 53%);
-}
-.carkviz-banner-copy {
-  display: grid;
-  justify-items: start;
-  gap: clamp(8px, 1.03vw, 20px);
-  width: min(calc(45% - var(--page-edge)), 680px);
-  margin-inline-start: var(--page-edge);
-  padding-block: var(--gg-s6);
-}
-.carkviz-banner h2 {
-  max-width: 18ch;
-  font: var(--display-weight) clamp(24px, 3.15vw, 61px)/1.09 var(--display-font);
-  letter-spacing: var(--display-tracking);
-}
-.carkviz-banner p { max-width: 43ch; color: inherit; font-size: var(--gg-fs-body); }
-.carkviz-banner .carkviz-banner-kicker { font-size: var(--gg-fs-small); font-weight: 650; }
-.carkviz-action { scroll-margin-block-start: calc(var(--anchor-offset) + 16px); }
-.carkviz-banner .carkviz-action { margin-block-start: var(--gg-s1); }
-.carkviz-banner .carkviz-action:focus-visible { outline-color: var(--paper); }
-@media (max-width: 740px) {
-  .carkviz-banner { min-height: clamp(375px, 96vw, 530px); align-items: start; }
-  .carkviz-banner::before { background: linear-gradient(180deg, rgb(14 16 19 / .49), rgb(14 16 19 / .43) 43%, transparent 65%); }
-  .carkviz-banner-image img { object-position: center 72%; }
-  .carkviz-banner-copy { width: auto; margin: 0; padding: clamp(16px, 4.3vw, 34px) var(--page-edge) var(--gg-s6); }
-  .carkviz-banner h2 { font-size: clamp(24px, 6.6vw, 42px); }
-  .carkviz-banner p { line-height: 1.32; }
-  .carkviz-banner .carkviz-action { margin-block-start: 0; }
-}
+.carkviz-action { scroll-margin-block-start: calc(var(--anchor-offset) + 16px); text-shadow: none; }
+.carkviz-action:focus-visible { outline-color: var(--paper); }
 
 .selection, .works { scroll-margin-block-start: calc(-1 * var(--anchor-offset)); }
 .selection {
