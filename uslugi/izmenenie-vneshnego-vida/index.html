@@ -7,15 +7,15 @@
   <meta name="description" content="Примерьте новый цвет кузова на BMW M4. Выберите оттенок, финиш и объём виниловой оклейки и запросите расчёт в GlossGurus.">
   <link rel="icon" href="/glossgurus/assets/brand/glossgurus-original.svg" type="image/svg+xml">
   <script type="module" crossorigin src="/glossgurus/assets/order-store-Dl9GfFJ2.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/quote-BFYdiwQX.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/quote-CTiRceR4.js"></script>
   <script type="module" crossorigin src="/glossgurus/assets/navigation-BU6ViLuT.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/service-page-CTxwG9Bq.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/restyle-1K2jZA5j.js"></script>
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/quote-B07KGvJZ.css">
+  <script type="module" crossorigin src="/glossgurus/assets/service-page-CnR_81iG.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/restyle-BljN4aNk.js"></script>
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/quote-DsNhh46x.css">
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/navigation-prO-uxbs.css">
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-page-DOowxbjc.css">
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/restyle-BICWN05V.css">
-<meta name="glossgurus-revision" content="b3934a2d7ee5199dcecf732cce0aedd1d9da3aac">
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-page-Bflh_xv_.css">
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/restyle-D9CdGZUa.css">
+<meta name="glossgurus-revision" content="21c75254bf8f1a2800f2ddfadebfba5602f06d1f">
 </head>
 <body class="service-page" data-service="restyle">
   <header class="site-header">
@@ -177,27 +177,11 @@
 
     <section class="vinyl" id="vinyl" aria-labelledby="vinyl-title">
       <div class="vinyl-preview">
-        <figure class="vinyl-demo">
-          <div class="vinyl-frame">
-            <img src="/glossgurus/assets/hero/m4-film.jpg" alt="Белый BMW M4 в студии GlossGurus" width="1280" height="720" fetchpriority="high">
-            <span class="vinyl-paint" aria-hidden="true"></span>
-          </div>
-          <figcaption>
-            <span>Демонстрация на BMW M4</span>
-            <button class="vinyl-original" type="button" aria-pressed="false" disabled hidden>Исходный цвет</button>
-          </figcaption>
-        </figure>
-        <details class="vinyl-reference" hidden>
-          <summary>Посмотреть рядом своё фото</summary>
-          <label class="button button-outline photo-upload">
-            <input class="sr-only" type="file" id="vinyl-photo" accept="image/jpeg,image/png,image/webp" aria-describedby="vinyl-photo-help">
-            <span aria-hidden="true">＋</span><span class="vinyl-photo-label">Добавить фото</span>
-          </label>
-          <p id="vinyl-photo-help">JPG, PNG или WebP до 15 МБ. Фото видно только в этой вкладке.</p>
-          <p class="vinyl-photo-message" role="status"></p>
-          <img class="vinyl-photo" alt="Ваш автомобиль для сравнения с демонстрацией" hidden>
-          <button type="button" class="button button-outline vinyl-remove-photo" hidden>Убрать фото</button>
-        </details>
+        <div class="vinyl-frame">
+          <img src="/glossgurus/assets/hero/m4-film.jpg" alt="Автомобиль в студии GlossGurus" width="1280" height="720" fetchpriority="high">
+          <span class="vinyl-paint" aria-hidden="true"></span>
+          <span class="vinyl-reflection" aria-hidden="true"></span>
+        </div>
       </div>
 
       <form class="vinyl-config" aria-labelledby="vinyl-title" hidden>
@@ -212,11 +196,11 @@
             <label><input type="radio" name="color" value="#4f425c"><span>Слива</span></label>
             <label><input type="radio" name="color" value="#782f44"><span>Бордо</span></label>
             <label><input type="radio" name="color" value="#254765"><span>Индиго</span></label>
+            <label class="vinyl-custom-swatch"><input type="radio" name="color" value="custom"><span>Свой оттенок</span></label>
           </div>
-          <div class="vinyl-custom">
-            <label><input type="radio" name="color" value="custom"><span>Свой оттенок</span></label>
+          <div class="vinyl-custom" hidden>
             <input type="color" name="custom" value="#ac684f" aria-label="Выбрать свой оттенок" disabled>
-            <span data-custom-value hidden></span>
+            <span data-custom-value></span>
           </div>
         </fieldset>
 
@@ -229,26 +213,26 @@
           </div>
         </fieldset>
 
-        <div class="vinyl-scope">
-          <label for="vinyl-coverage">Объём оклейки</label>
-          <select class="vinyl-select" id="vinyl-coverage" name="coverage">
-            <option value="">Помогите подобрать объём</option>
-            <option value="full-body">Весь кузов</option>
-            <option value="particular-parts">Отдельные детали</option>
-          </select>
+        <fieldset class="vinyl-scope">
+          <legend>Что оклеить?</legend>
+          <div class="vinyl-options">
+            <label><input type="radio" name="coverage" value="full-body"><span>Весь кузов</span></label>
+            <label><input type="radio" name="coverage" value="particular-parts"><span>Отдельные детали</span></label>
+            <label><input type="radio" name="coverage" value="" checked><span>Уточню с мастером</span></label>
+          </div>
           <label class="vinyl-parts" hidden>Какие детали?
             <input type="text" name="parts" maxlength="160" placeholder="Например, крыша и корпуса зеркал">
           </label>
-          <div class="vinyl-dechrome">
-            <div>
-              <label class="vinyl-extra"><input type="checkbox" name="dechrome"><span>Обсудить антихром</span></label>
-              <p class="vinyl-dechrome-state" hidden></p>
-            </div>
-            <a class="vinyl-dechrome-link" href="/glossgurus/uslugi/antihrom/?from=vinyl#dechrome-config" aria-label="Настроить антихром"><span>Настроить</span><span aria-hidden="true">→</span></a>
+        </fieldset>
+        <div class="vinyl-dechrome">
+          <div>
+            <label class="vinyl-extra"><input type="checkbox" name="dechrome"><span>Добавить антихром к расчёту</span></label>
+            <p class="vinyl-dechrome-state" hidden></p>
           </div>
+          <a class="vinyl-dechrome-link" href="/glossgurus/uslugi/antihrom/?from=vinyl#dechrome-config"><span>Выбрать детали антихрома</span><span aria-hidden="true">→</span></a>
         </div>
 
-        <div class="vinyl-result" aria-live="polite"><span class="vinyl-sample" aria-hidden="true"></span><p>Цвет и финиш можно сверить на образцах в студии.</p></div>
+        <p class="sr-only vinyl-result" aria-live="polite"></p>
         <div class="vinyl-actions">
           <button type="submit" class="button button-primary config-action vinyl-quote" aria-haspopup="dialog" aria-controls="quote"><span>Запросить консультацию</span><span aria-hidden="true">→</span></button>
           <button type="button" class="vinyl-reset" disabled>Сбросить</button>
@@ -258,7 +242,7 @@
 
     <section id="process" class="gg-workshop landing-steps" aria-labelledby="steps-title">
       <div class="gg-workshop-media">
-        <img src="/glossgurus/assets/photos/restyle.webp" alt="Мастер разглаживает цветную виниловую плёнку на двери автомобиля" loading="lazy" width="762" height="506">
+        <img src="/glossgurus/assets/photos/restyle.webp" alt="Мастер разглаживает цветную виниловую плёнку на двери автомобиля" width="762" height="506" loading="lazy" decoding="async">
       </div>
       <div class="gg-workshop-copy">
         <h2 class="section-title" id="steps-title">Как меняем цвет</h2>
@@ -269,6 +253,7 @@
         </ol>
       </div>
     </section>
+
 
     <section id="faq" class="gg-questions" aria-labelledby="questions-title">
       <h2 class="section-title" id="questions-title">Частые вопросы</h2>
@@ -290,12 +275,14 @@
   </main>
   <aside class="carkviz-banner" aria-labelledby="carkviz-banner-title">
     <div class="carkviz-banner-copy">
-      <h2 id="carkviz-banner-title">Примерьте новый образ</h2>
-      <p>Подберите цвет кузова и дисков, попробуйте антихром на примере Lada Vesta.</p>
-      <a class="button carkviz-action" id="carkviz-launch" href="/glossgurus/carkviz-demo/" data-carkviz>Попробовать примерку <span aria-hidden="true">→</span></a>
+      <p class="carkviz-banner-kicker">Премиум‑детейлинг</p>
+      <h2 id="carkviz-banner-title">Сделаем из тачки конфету</h2>
+      <p>Примерьте новый цвет и антихром до того, как решитесь на детейлинг.</p>
+      <p class="carkviz-banner-features">В полной версии — AI-визуализация за три минуты и расчёт от мастера.</p>
+      <a class="button button-primary carkviz-action" id="carkviz-launch" href="/glossgurus/carkviz-demo/" data-carkviz>Примерить образ <span aria-hidden="true">→</span></a>
 
     </div>
-    <img class="carkviz-banner-image" src="/glossgurus/assets/photos/carkviz-vesta.webp" width="852" height="568" alt="" loading="lazy" decoding="async">
+    <img class="carkviz-banner-image" src="/glossgurus/assets/photos/direction-color.webp" width="944" height="410" alt="" loading="lazy" decoding="async">
   </aside>
 
   <footer id="contacts" class="gg-closing" aria-label="Контакты и ссылки GlossGurus">
