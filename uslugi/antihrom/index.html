@@ -39,30 +39,32 @@
           </div>
         </fieldset>
 
-        <fieldset class="dechrome-parts service-option-group service-option-grid service-option-grid--pair" aria-describedby="dechrome-error" hidden disabled>
+        <fieldset class="dechrome-parts service-option-group" aria-describedby="dechrome-parts-note" disabled>
           <legend>Что оформить в чёрном цвете?</legend>
-          <label class="service-choice service-choice--row"><input type="checkbox" name="parts" value="window-trim"><span>Окантовка стёкол</span></label>
-          <label class="service-choice service-choice--row"><input type="checkbox" name="parts" value="door-trim"><span>Молдинги дверей</span></label>
-          <label class="service-choice service-choice--row"><input type="checkbox" name="parts" value="grille"><span>Декор решётки</span></label>
-          <label class="service-choice service-choice--row"><input type="checkbox" name="parts" value="badges"><span>Эмблемы и шильдики</span></label>
+          <p class="service-settings-note" id="dechrome-parts-note">Доступны при выборе «Отдельные детали».</p>
+          <div class="service-option-grid service-option-grid--pair">
+            <label class="service-choice"><input type="checkbox" name="parts" value="window-trim"><span>Окантовка стёкол</span></label>
+            <label class="service-choice"><input type="checkbox" name="parts" value="door-trim"><span>Молдинги дверей</span></label>
+            <label class="service-choice"><input type="checkbox" name="parts" value="grille"><span>Декор решётки</span></label>
+            <label class="service-choice"><input type="checkbox" name="parts" value="badges"><span>Эмблемы и шильдики</span></label>
+          </div>
         </fieldset>
-        <p class="dechrome-error service-settings-error" id="dechrome-error" role="alert" hidden></p>
 
         <fieldset class="service-option-group">
           <legend>Финиш</legend>
           <div class="dechrome-finishes service-option-grid">
-            <label class="service-choice"><input type="radio" name="finish" value="" checked><span>Помогите подобрать</span></label>
+            <label class="service-choice"><input type="radio" name="finish" value="" checked><span>Уточнить с мастером</span></label>
             <label class="service-choice"><input type="radio" name="finish" value="gloss"><span>Глянец</span></label>
             <label class="service-choice"><input type="radio" name="finish" value="satin"><span>Сатин</span></label>
             <label class="service-choice"><input type="radio" name="finish" value="matte"><span>Мат</span></label>
           </div>
         </fieldset>
 
-        <p class="service-settings-note">Мастер проверит, какие детали можно оклеить на вашем автомобиле, и рассчитает стоимость.</p>
-        <button class="button button-primary config-action dechrome-quote" type="submit"><span>Запросить консультацию</span><span aria-hidden="true">→</span></button>
-        <div class="dechrome-actions">
-          <a class="dechrome-return" href="%BASE_URL%uslugi/izmenenie-vneshnego-vida/#vinyl" hidden>Вернуться к виниловой оклейке</a>
-          <button class="dechrome-remove" type="button" hidden>Убрать антихром из расчёта</button>
+        <div class="service-settings-footer">
+          <p class="service-settings-note">Мастер проверит, какие детали можно оклеить на вашем автомобиле, и рассчитает стоимость.</p>
+          <p class="dechrome-error service-settings-error" role="alert" hidden></p>
+          <button class="button button-primary config-action dechrome-quote" type="submit" aria-haspopup="dialog" aria-controls="quote"><span>Запросить консультацию</span><span aria-hidden="true">→</span></button>
+          <button class="dechrome-remove service-settings-secondary" type="button" hidden>Убрать антихром из расчёта</button>
         </div>
       </form>
     </section>
@@ -76,7 +78,7 @@
       <div class="gg-answers">
         <details><summary>Можно убрать хром только вокруг окон?</summary><p>Да, в подборе отметьте «Окантовка стёкол». Мастер проверит геометрию и состояние деталей на вашем автомобиле.</p></details>
         <details><summary>Почему стоимость уточняет мастер?</summary><p>Цена зависит от количества элементов, состояния покрытия и сложности формы. Перед работой согласуем перечень деталей и материал.</p></details>
-        <details><summary>Можно совместить антихром с оклейкой кузова?</summary><p>Да. Выберите цвет кузова и настройте антихром со страницы виниловой оклейки, чтобы запросить оба расчёта одним письмом.</p></details>
+        <details><summary>Можно совместить антихром с оклейкой кузова?</summary><p>Да. В форме виниловой оклейки можно добавить антихром к общему расчёту. Настройки, сохранённые здесь, попадут в заявку.</p></details>
       </div>
     </section>
 

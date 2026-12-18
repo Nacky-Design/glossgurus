@@ -7,6 +7,7 @@
 }
 .service-composition--configurator {
   --service-selected-surface: color-mix(in srgb, var(--action-red) 7%, var(--paper));
+  --service-preview-inset: calc(var(--anchor-offset) + var(--gg-s4));
   padding-block-end: var(--space-section);
 }
 .service-composition--process { padding-block: var(--space-section); background: var(--showcase-surface); }
@@ -24,7 +25,8 @@
 .service-settings {
   container: service-settings / inline-size;
   display: grid;
-  gap: var(--gg-s3);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gg-s6);
   min-width: 0;
   padding: var(--gg-s4);
   border: 1px solid var(--gg-border);
@@ -37,20 +39,23 @@
 .service-settings-note { color: var(--gg-muted); }
 .service-settings-error { color: var(--action-red); }
 .service-settings button.config-action { font-size: 16px; }
-.service-text-field { display: grid; gap: var(--gg-s1); }
+.service-text-field { display: grid; gap: var(--gg-s2); }
 .service-text-field small { margin-inline-start: var(--gg-s1); color: var(--gg-muted); font-size: var(--gg-fs-small); }
 .service-text-field input {
   width: 100%;
-  min-height: var(--gg-hotspot-target);
+  min-height: 52px;
   padding: var(--gg-s2) var(--gg-s3);
   border: 1px solid var(--gg-border-strong);
   border-radius: var(--gg-radius-md);
   background: var(--paper);
   font: inherit;
 }
+.service-text-field input:disabled { background: var(--gg-panel); color: var(--gg-muted); border-color: var(--gg-border); }
+.service-text-field:has(input:disabled) { color: var(--gg-muted); }
 .service-option-group { min-width: 0; margin: 0; padding: 0; border: 0; }
-.service-option-group legend { margin-block-end: var(--gg-s2); padding: 0; font-size: var(--gg-fs-small); font-weight: 700; }
-.service-option-grid { display: grid; gap: var(--gg-s2); }
+.service-option-group legend { margin-block-end: var(--gg-s3); padding: 0; font-size: var(--gg-fs-small); font-weight: 700; }
+.service-option-group[aria-describedby] > .service-settings-note { margin-block-end: var(--gg-s3); }
+.service-option-grid { display: grid; gap: var(--gg-s3); }
 .service-choice {
   position: relative;
   display: grid;
@@ -70,43 +75,50 @@
 .service-choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
 .service-choice:is(:has(input:checked), [aria-pressed="true"]) { border-color: var(--action-red); background: var(--service-selected-surface); color: var(--ink); }
 .service-choice:has(input:focus-visible) { outline: 2px solid var(--gg-focus); outline-offset: 2px; }
-.service-choice:has(input:disabled) { color: var(--gg-muted); background: var(--mist); cursor: default; }
-.service-choice--row {
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: var(--gg-s3);
-  padding: var(--gg-s2) var(--gg-s3);
-  text-align: start;
+.service-choice--tile { padding: var(--gg-s3) var(--gg-s4); text-align: start; }
+.service-choice--tile strong { display: block; font-size: var(--gg-fs-body); font-weight: 650; }
+.service-choice--tile small {
+  display: block;
+  margin-block-start: var(--gg-s1);
+  color: var(--gg-muted);
+  font-weight: 400;
+  line-height: 1.4;
 }
-.service-choice--row input { position: static; width: 16px; height: 16px; opacity: 1; accent-color: var(--action-red); }
-.service-choice--row strong { display: block; font-size: var(--gg-fs-body); font-weight: 650; }
-.service-choice--row small { display: block; margin-block-start: 2px; color: var(--gg-muted); font-size: var(--gg-fs-small); font-weight: 400; }
+.service-choice:is(:disabled, :has(input:disabled)), .service-settings .config-action:disabled {
+  border-color: var(--gg-border);
+  background: var(--gg-panel);
+  color: var(--gg-muted);
+  cursor: default;
+}
 @media (hover: hover) {
   .service-choice:hover:enabled, label.service-choice:hover:not(:has(input:disabled)) { border-color: var(--action-red); }
 }
-.service-addon { position: relative; display: flex; align-items: center; gap: var(--gg-s2); min-height: var(--gg-hotspot-target); cursor: pointer; }
-.service-addon input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
-.service-addon-mark {
-  width: var(--gg-s5);
-  height: var(--gg-s5);
-  flex: none;
-  border: 1px solid var(--gg-border-strong);
-  border-radius: var(--gg-radius-sm);
-  background: var(--paper);
-  color: var(--action-red);
+.service-settings-heading { display: grid; gap: var(--gg-s2); }
+.service-settings-footer { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gg-s3); }
+.service-settings-secondary {
+  justify-self: start;
+  min-height: var(--gg-hotspot-target);
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font: 600 var(--gg-fs-small)/1.25 var(--gg-font);
 }
-.service-addon-mark path { visibility: hidden; }
-.service-addon input:checked + .service-addon-mark { border-color: var(--action-red); background: var(--service-selected-surface); }
-.service-addon input:checked + .service-addon-mark path { visibility: visible; }
-.service-addon input:focus-visible + .service-addon-mark { outline: 2px solid var(--gg-focus); outline-offset: 2px; }
-.service-extras { display: grid; gap: var(--gg-s2); align-items: start; border-top: 1px solid var(--gg-border); padding-block-start: var(--gg-s4); }
-.service-action-bar { display: grid; gap: var(--gg-s2); }
-.service-action-bar .button { font-size: 16px; }
+.service-settings-secondary:disabled { color: var(--gg-muted); cursor: default; text-decoration: none; }
+.service-settings-secondary:hover:enabled { color: var(--action-red); }
 @media (min-width: 961px) {
   .service-composition { gap: clamp(32px, 4vw, 64px); }
-  .service-composition--configurator { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .service-composition--configurator { grid-template-columns: minmax(0, 3fr) minmax(360px, 2fr); }
+  .service-composition--configurator[data-preview-sticky] > .service-media-preview {
+    position: sticky;
+    inset-block-start: var(--service-preview-inset);
+  }
   .service-composition--process { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
-  .service-settings { gap: var(--gg-s2); padding: var(--gg-s6); }
+  .service-settings { padding: var(--gg-s6); }
 }
 @media (min-width: 680px) {
   .embedded-service .service-composition--configurator {
@@ -114,16 +126,18 @@
     gap: clamp(16px, 3vw, 32px);
   }
 }
-@media (min-width: 961px) {
-  @container service-settings (min-width: 320px) {
-    .service-action-bar { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
-  }
-}
 @container service-settings (min-width: 400px) {
   .service-option-grid--scope { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.1fr); }
 }
-@container service-settings (min-width: 300px) {
+@container service-settings (min-width: 240px) {
   .service-option-grid--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container service-settings (min-width: 360px) {
+  .service-option-grid { gap: var(--gg-s4); }
+}
+@container service-settings (min-width: 480px) {
+  .service-option-grid--zones { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 [data-service-car-preview] { position: relative; }

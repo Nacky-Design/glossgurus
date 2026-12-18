@@ -16,7 +16,9 @@ export function initQuote(services, imageFiles, { beforeOpen, defaultService = '
   const contactTitle = form.querySelector('#quote-contact-title');
   const email = form.querySelector('.quote-email');
   const hint = form.querySelector('.quote-hint');
-  const car = form.elements.car;
+  const { car, contact } = form.elements;
+  const requiredFields = [car, contact];
+  const fieldErrors = new Map(requiredFields.map(field => [field, form.querySelector(`#quote-${field.name}-error`)]));
   const orderLink = form.querySelector('.quote-order-link');
   let activeDetail;
   let activeSelection;
@@ -43,6 +45,18 @@ export function initQuote(services, imageFiles, { beforeOpen, defaultService = '
     email.removeAttribute('href');
     hint.textContent = '';
     hint.hidden = true;
+  }
+
+  function showFieldError(field, invalid) {
+    const error = fieldErrors.get(field);
+    error.hidden = !invalid;
+    if (invalid) {
+      field.setAttribute('aria-invalid', 'true');
+      field.setAttribute('aria-describedby', error.id);
+    } else {
+      field.removeAttribute('aria-invalid');
+      field.removeAttribute('aria-describedby');
+    }
   }
 
   function renderOption(option) {
@@ -100,6 +114,7 @@ export function initQuote(services, imageFiles, { beforeOpen, defaultService = '
     service.value = serviceId;
     orderLink.hidden = Boolean(activeOrder) || !readOrder().draft.items.length;
     resetDraft();
+    for (const field of requiredFields) showFieldError(field, false);
 
     dialog.showModal();
     dialog.scrollTop = 0;
@@ -151,11 +166,19 @@ export function initQuote(services, imageFiles, { beforeOpen, defaultService = '
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
   });
-  form.addEventListener('input', () => {
+  form.addEventListener('input', ({ target }) => {
     if (!email.hidden) resetDraft();
+    if (fieldErrors.has(target) && target.value.trim()) showFieldError(target, false);
   });
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    const missing = requiredFields.filter(field => field.required && !field.value.trim());
+    for (const field of requiredFields) showFieldError(field, missing.includes(field));
+    if (missing.length) {
+      resetDraft();
+      missing[0].focus();
+      return;
+    }
     const fields = new FormData(form);
     const selection = new Set(fields.getAll('work'));
     const selectedTitles = activeDetail?.options.filter(option => selection.has(option.id)).map(option => option.title) ?? [];

@@ -331,11 +331,13 @@ img { display: block; }
 .quote-option-copy { display: grid; align-content: start; gap: 5px; padding: 12px 13px 14px; min-width: 0; }
 .quote-option-copy strong { font: 625 clamp(14px, 1.15vw, 18px)/1.18 var(--display-font); }
 .quote-option-copy > span { color: var(--gg-ink-2); font-size: 13px; line-height: 1.38; }
-.quote-option input { position: absolute; inset: 10px 10px auto auto; inline-size: 22px; block-size: 22px; margin: 0; accent-color: var(--action-red); cursor: pointer; }
+.quote-option input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .quote-contact-fields { display: grid; align-content: start; gap: 14px; min-width: 0; }
 .quote-dialog[data-direction-form] .quote-contact-fields { padding: clamp(15px, 1.65vw, 23px); border: 1px solid var(--rule); border-radius: 9px; background: var(--paper); }
-.quote-contact label { display: grid; gap: 5px; font-size: 14px; font-weight: 600; }
-.quote-contact :is(input, select, textarea) { width: 100%; min-height: 44px; padding: 8px 11px; border: 1px solid #aeb2b7; border-radius: 5px; background: var(--paper); font-size: 16px; }
+.quote-contact label { display: grid; gap: var(--gg-s2); font-size: 14px; font-weight: 600; }
+.quote-contact :is(input, select, textarea) { width: 100%; min-height: 52px; padding: var(--gg-s2) var(--gg-s3); border: 1px solid var(--gg-border-strong); border-radius: var(--gg-radius-md); background: var(--paper); font-size: 16px; }
+.quote-contact input[aria-invalid="true"] { border-color: var(--action-red); }
+.quote-field-error { color: var(--action-red); font-size: var(--gg-fs-small); font-weight: 400; }
 .quote-contact textarea { resize: vertical; }
 .quote-actions { display: grid; gap: 8px; justify-items: start; }
 .quote-actions .button { justify-self: stretch; white-space: normal; }
@@ -370,8 +372,7 @@ img { display: block; }
   .quote-option-list { grid-template-columns: 1fr; }
   .quote-option { grid-template: minmax(74px, auto) / minmax(62px, 24%) minmax(0, 1fr); }
   .quote-option img { position: absolute; grid-area: 1 / 1 / 2 / 2; inset: 0; block-size: 100%; }
-  .quote-option-copy { grid-column: 2; padding: 10px 34px 10px 12px; }
-  .quote-option input { inset: 9px 9px auto auto; inline-size: 18px; block-size: 18px; }
+  .quote-option-copy { grid-column: 2; padding: 10px var(--gg-s3); }
 }
 
 .intro { position: fixed; inset: 0; z-index: var(--gg-z-overlay); overflow: hidden; pointer-events: none; }

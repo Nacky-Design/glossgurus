@@ -12,8 +12,8 @@ function formatHtmlText(html) {
     part => part.startsWith('<') ? part : formatRussianText(part));
 }
 
-function renderMaintenanceOptions(html) {
-  return html.replace(/<!-- shared:(maintenance-(?:wash|care)-options) -->/g,
+function renderServiceOptions(html) {
+  return html.replace(/<!-- shared:(maintenance-(?:wash|care)-options|protection-(?:body|glass)-options) -->/g,
     (_, part) => readFileSync(resolve(root, 'templates', part + '.html'), 'utf8').trimStart());
 }
 
@@ -52,7 +52,7 @@ export default defineConfig({
       const html = readFileSync(file, 'utf8');
       const section = html.match(/<main\b[^>]*>[\s\S]*?(<section\b[\s\S]*?<\/section>)/i)?.[1];
       if (!section) this.error('Missing service editor section in ' + file);
-      return 'export default ' + JSON.stringify(formatHtmlText(renderMaintenanceOptions(section)));
+      return 'export default ' + JSON.stringify(formatHtmlText(renderServiceOptions(section)));
     },
   }, {
     name: 'glossgurus-layout',
@@ -61,7 +61,7 @@ export default defineConfig({
       handler(html, { filename }) {
         const homePrefix = filename === home ? '' : '%BASE_URL%';
         const hasShowcase = html.includes('<!-- shared:service-showcase -->');
-        const page = renderMaintenanceOptions(html).replace(/<!-- shared:(header|footer|quote) -->/g, (_, part) => {
+        const page = renderServiceOptions(html).replace(/<!-- shared:(header|footer|quote) -->/g, (_, part) => {
           const template = readFileSync(resolve(root, 'templates', part + '.html'), 'utf8').trimStart().replaceAll('%%HOME%%', homePrefix);
           return part === 'footer' && hasShowcase ? template.replace('<!-- shared:service-showcase -->', '') : template;
         })

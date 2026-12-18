@@ -59,6 +59,9 @@ const quote = find('.tint-quote');
 const share = find('.tint-share');
 const message = find('.tint-message');
 const urlField = find('.tint-url');
+const lighting = find('.tint-light');
+const lightNote = find('#tint-light-note');
+const viewControls = all('button[data-view]');
 const carDiagrams = {
   'front-car': { diagram: createCarZonePreview('front', ['windshield', 'front-side-glass', 'rear-glass']), zones: ['windshield', 'front', 'rear'] },
   'rear-car': { diagram: createCarZonePreview('rear', ['front-side-glass', 'rear-glass']), zones: ['front', 'rear'] },
@@ -97,10 +100,11 @@ function renderPreview() {
   for (const { diagram, zones: visibleZones } of Object.values(carDiagrams)) {
     for (const zone of visibleZones) diagram.show(zones[zone].part, shadeByValue.get(state[zone]).outside);
   }
-  for (const view of all('[data-view]')) view.setAttribute('aria-pressed', String(view.dataset.view === state.view));
+  for (const view of viewControls) view.setAttribute('aria-pressed', String(view.dataset.view === state.view));
   for (const scene of all('[data-scene]')) scene.hidden = scene.dataset.scene !== state.view;
   for (const light of all('[data-light]')) light.setAttribute('aria-pressed', String(light.dataset.light === state.light));
-  find('.tint-light').hidden = !inside;
+  lighting.disabled = !inside;
+  lightNote.textContent = inside ? 'Выберите освещение за окном.' : 'Доступно в ракурсе «Из салона».';
   insideFrames[0].hidden = state.light !== 'day';
   insideFrames[1].hidden = state.light !== 'evening';
 
@@ -117,7 +121,7 @@ function renderPreview() {
     .map(zone => `${zones[zone].label} ${state[zone]}%`);
   result.textContent = labels.join(' · ') || 'Без плёнки в этом ракурсе';
   quote.firstElementChild.textContent = clearsTint() ? 'Убрать тонировку из расчёта'
-    : actionLabel(chosenZones().length ? 'Рассчитать этот вариант' : 'Запросить консультацию');
+    : actionLabel(chosenZones().length ? 'Запросить расчёт' : 'Запросить консультацию');
   message.textContent = '';
   urlField.hidden = true;
   updateDivider();
@@ -136,11 +140,12 @@ for (const field of all('[data-windows]')) {
     const label = document.createElement('label');
     const input = document.createElement('input');
     const labelText = document.createElement('span');
+    label.className = 'service-choice';
     input.type = 'radio';
     input.name = zone;
     input.value = shade.value;
     input.checked = state[zone] === shade.value;
-    input.style.setProperty('--swatch', shade.swatch);
+    label.style.setProperty('--swatch', shade.swatch);
     input.setAttribute('aria-label', shade.label);
     labelText.textContent = shade.value === 'clear' ? 'Без' : shade.label;
     label.append(input, labelText);
@@ -157,7 +162,7 @@ for (const field of all('[data-windows]')) {
   });
 }
 
-for (const button of all('[data-view]')) button.addEventListener('click', () => {
+for (const button of viewControls) button.addEventListener('click', () => {
   state.view = button.dataset.view;
   commitPreview();
 });

@@ -10,16 +10,12 @@ const openQuote = initServicePage(serviceId);
 const form = document.querySelector('.dechrome-config');
 const fields = form.elements;
 const parts = form.querySelector('.dechrome-parts');
+const partsNote = form.querySelector('#dechrome-parts-note');
 const partOptions = [...parts.querySelectorAll('input')];
 const status = form.querySelector('.dechrome-saved');
 const error = form.querySelector('.dechrome-error');
 const request = form.querySelector('.dechrome-quote');
-const returnLink = form.querySelector('.dechrome-return');
 const remove = form.querySelector('.dechrome-remove');
-const fromVinyl = new URLSearchParams(location.search).get('from') === 'vinyl';
-const returnUrl = new URL(returnLink.href);
-const referrer = document.referrer && new URL(document.referrer);
-let canGoBack = fromVinyl && referrer && history.length > 1 && referrer.origin === returnUrl.origin && referrer.pathname === returnUrl.pathname;
 let committed = readDechrome();
 
 function renderDraft(draft) {
@@ -44,16 +40,14 @@ function savePreview() {
 
 function updateControls() {
   parts.disabled = fields.mode.value !== 'selected-parts';
-  parts.hidden = parts.disabled;
+  request.disabled = !parts.disabled && !partOptions.some(option => option.checked);
+  partsNote.textContent = parts.disabled ? 'Доступны при выборе «Отдельные детали».' : 'Отметьте нужные детали.';
   error.hidden = true;
   remove.hidden = !committed;
   status.hidden = !committed;
   status.textContent = committed ? `В расчёте — ${describeDechrome(committed)}.` : '';
-  const hasSelection = Boolean(fields.mode.value || fields.finish.value);
-  returnLink.hidden = !fromVinyl || !hasSelection;
-  request.firstElementChild.textContent = fromVinyl
-    ? (hasSelection ? 'Сохранить и вернуться' : 'Вернуться к винилу')
-    : actionLabel(hasSelection ? 'Запросить расчёт' : 'Запросить консультацию');
+  const configured = (fields.mode.value && fields.mode.value !== 'consultation') || fields.finish.value;
+  request.firstElementChild.textContent = actionLabel(configured ? 'Запросить расчёт' : 'Запросить консультацию');
 }
 
 function showError(message) {
@@ -61,16 +55,10 @@ function showError(message) {
   error.hidden = false;
 }
 
-function returnToVinyl() {
-  if (canGoBack) history.back();
-  else location.assign(returnUrl);
-}
-
 const preview = history.state?.dechromePreview;
 renderDraft(preview?.base === JSON.stringify(committed) ? preview.draft : committed);
 updateControls();
 form.hidden = false;
-if (!fromVinyl) request.setAttribute('aria-haspopup', 'dialog');
 
 form.addEventListener('change', () => {
   updateControls();
@@ -86,22 +74,11 @@ window.addEventListener('pageshow', () => {
   savePreview();
 });
 
-window.addEventListener('hashchange', () => { canGoBack = false; });
-returnLink.addEventListener('click', event => {
-  if (!canGoBack || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  returnToVinyl();
-});
-
 form.addEventListener('submit', event => {
   event.preventDefault();
+  if (request.disabled) return;
   const draft = currentDraft();
   const selection = normalizeDechrome({ ...draft, mode: draft.mode || 'consultation' });
-  if (!selection) {
-    showError('Отметьте хотя бы одну деталь или выберите помощь с подбором.');
-    partOptions[0].focus();
-    return;
-  }
   const hasSelection = Boolean(draft.mode || draft.finish);
   let saved = true;
   if (hasSelection || fromPicker) {
@@ -110,14 +87,7 @@ form.addEventListener('submit', event => {
       committed = selection;
       updateControls();
       savePreview();
-    } else if (fromVinyl) {
-      showError('Не получилось сохранить выбор в этой вкладке.');
-      return;
     }
-  }
-  if (fromVinyl) {
-    returnToVinyl();
-    return;
   }
   const description = describeDechrome(selection);
   finishSelection(openQuote, { serviceId, selection: hasSelection ? { summary: description + '.', lines: ['Отделка — ' + description] } : undefined }, undefined, saved);
@@ -132,12 +102,9 @@ remove.addEventListener('click', () => {
   renderDraft(null);
   updateControls();
   savePreview();
-  if (fromVinyl) returnToVinyl();
-  else {
-    status.hidden = false;
-    status.textContent = 'Антихром убран из расчёта.';
-    fields.mode[0].focus();
-  }
+  status.hidden = false;
+  status.textContent = 'Антихром убран из расчёта.';
+  fields.mode[0].focus();
 });
 
 initServiceCarPreview(form, serviceId);

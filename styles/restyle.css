@@ -17,16 +17,12 @@
 }
 .vinyl-preview .vinyl-preview-status { color: var(--paper); }
 .vinyl-preview:has(.vinyl-preview-status:not([hidden])) .vinyl-result { visibility: hidden; }
-.vinyl-colors, .vinyl-finishes { padding-block-end: var(--gg-s3); border-bottom: 1px solid var(--rule); }
-.vinyl-palette { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gg-s1); }
+.vinyl-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--gg-s2); }
+.vinyl-heading .config-title { min-width: 0; }
+.vinyl-palette { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .vinyl-palette .service-choice {
   justify-items: center;
-  gap: var(--gg-s2);
-  padding: var(--gg-s1) 0;
-  border: 0;
-  background: transparent;
-  color: var(--ink);
-  font-weight: 550;
+  padding-inline: var(--gg-s1);
 }
 .vinyl-palette .service-choice::before {
   content: '';
@@ -36,29 +32,14 @@
   border-radius: 50%;
   background: var(--swatch);
 }
-.vinyl-palette .service-choice:has(input:checked) { background: transparent; font-weight: 650; }
-.vinyl-palette .service-choice:has(input:checked)::before { outline: 2px solid var(--action-red); outline-offset: 2px; }
-@media (hover: hover) {
-  .vinyl-palette .service-choice:hover:not(:has(input:checked))::before { outline: 1px solid var(--gg-border-strong); outline-offset: 2px; }
-}
 .vinyl-finish-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .vinyl-finish-options svg { order: -1; width: var(--gg-s5); height: var(--gg-s5); justify-self: center; }
 .vinyl-parts { margin-block-start: var(--gg-s3); }
-.vinyl-dechrome { padding-block-start: var(--gg-s1); }
-.vinyl-reset {
-  justify-self: start;
-  min-height: var(--gg-hotspot-target);
-  padding: var(--gg-s1) var(--gg-s3);
-  border: 0;
-  border-radius: var(--gg-radius-pill);
-  background: transparent;
-  color: var(--ink);
-  font: 600 var(--gg-fs-small)/1.25 var(--gg-font);
-}
-.vinyl-reset:hover:not(:disabled) { color: var(--action-red); }
-.vinyl-reset:disabled { color: var(--gg-muted); cursor: default; }
+.vinyl-parts + .service-settings-note { margin-block-start: var(--gg-s2); }
 
-@container service-settings (min-width: 360px) {
+@container service-settings (min-width: 430px) {
   .vinyl-palette { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@container service-settings (min-width: 360px) {
   .vinyl-finish-options .service-choice { display: flex; justify-content: center; align-items: center; }
 }

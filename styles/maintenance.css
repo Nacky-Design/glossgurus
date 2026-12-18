@@ -1,5 +1,3 @@
-.maintenance-group + .maintenance-group { margin-block-start: var(--gg-s3); }
-.maintenance-group:not(:first-of-type) legend { font-size: var(--gg-fs-body); }
 .maintenance-group-header {
   display: flex;
   align-items: center;
@@ -8,30 +6,7 @@
   margin-block-end: var(--gg-s1);
 }
 .maintenance-group-header p { flex: 1; }
-.maintenance-clear {
-  flex: none;
-  min-height: var(--gg-hotspot-target);
-  padding: 0 var(--gg-s1);
-  border: 0;
-  background: transparent;
-  font-size: var(--gg-fs-small);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.maintenance-clear:disabled { color: var(--gg-muted); cursor: default; text-decoration: none; }
-.maintenance-clear:hover:enabled { color: var(--action-red); }
-.maintenance-group:disabled .service-choice {
-  border-color: var(--gg-border);
-  background: var(--gg-panel);
-  color: var(--gg-muted);
-  cursor: default;
-}
-.maintenance-actions {
-  display: grid;
-  gap: var(--gg-s2);
-  margin-block-start: var(--gg-s2);
-}
+.maintenance-clear { flex: none; }
 .maintenance-configurator .service-car-status {
   position: static;
   display: flex;
@@ -62,4 +37,7 @@
 }
 @container service-settings (min-width: 400px) {
   [data-maintenance-group="care"] .maintenance-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container service-settings (min-width: 480px) {
+  [data-maintenance-group="wash"] .maintenance-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

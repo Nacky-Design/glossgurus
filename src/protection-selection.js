@@ -31,10 +31,12 @@ export function protectionCoverage(draft) {
 }
 
 function normalizeProtection(draft) {
+  const zones = Array.isArray(draft?.zones) ? Object.keys(zoneLabels).filter(id => draft.zones.includes(id)) : [];
   return {
     packageId: protectionPackage(draft?.packageId)?.id ?? '',
     bodyZones: Array.isArray(draft?.bodyZones) ? Object.keys(bodyProtectionZones).filter(id => draft.bodyZones.includes(id)) : [],
-    zones: Array.isArray(draft?.zones) ? Object.keys(zoneLabels).filter(id => draft.zones.includes(id)) : [],
+    zones,
+    consultation: !zones.length && Boolean(draft?.consultation),
   };
 }
 
@@ -42,7 +44,7 @@ export function readProtection() {
   const choices = readOrder().draft.items;
   const body = choices.find(item => item.serviceId === 'body-wrap');
   const glass = choices.find(item => item.serviceId === 'glass-protection');
-  const current = { ...body?.options.config, ...glass?.options.config };
+  const current = { ...body?.options.config, ...glass?.options.config, consultation: Boolean(glass) };
   if (editorSession) return normalizeProtection(current);
   try {
     const legacy = sessionStorage.getItem(legacyKey);
@@ -57,11 +59,11 @@ export function readProtection() {
   return normalizeProtection(current);
 }
 
-export function saveProtection(draft, serviceId) {
+export function saveProtection(draft) {
   const normalized = normalizeProtection(draft);
   const coverage = protectionPackage(normalized.packageId);
   const { zones, bodyZones } = normalized;
-  const changes = {
+  return setOrderItems({
     'body-wrap': coverage ? {
       config: { packageId: coverage.id },
       parts: coverage.headlightScope === 'excluded' ? ['hood'] : ['body-paint', 'headlights'],
@@ -71,13 +73,12 @@ export function saveProtection(draft, serviceId) {
       parts: bodyZones,
       lines: ['Детали — ' + bodyZones.map(id => bodyProtectionZones[id]).join(', ')],
     } : null,
-    'glass-protection': zones.length || draft.consultation ? {
+    'glass-protection': zones.length || normalized.consultation ? {
       config: { zones },
       parts: zones.length ? zones : undefined,
       lines: zones.length ? ['Зоны — ' + describeGlassZones(zones).labels] : ['Нужна консультация'],
     } : null,
-  };
-  return setOrderItems(serviceId ? { [serviceId]: changes[serviceId] } : changes);
+  });
 }
 
 export function describeGlassZones(zones, coverage) {

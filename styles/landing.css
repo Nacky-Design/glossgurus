@@ -53,7 +53,6 @@
 
 /* The picker provides the heading, navigation and confirmation for embedded service editors. */
 html:has(.embedded-service) { overflow: hidden; scrollbar-gutter: auto; }
-.embedded-service main section a[href*="/uslugi/"]:not([data-picker-related]) { display: none !important; }
 .embedded-service.service-page main {
   --page-edge: clamp(12px, 3vw, 26px);
   --space-section: 0px;
@@ -63,8 +62,4 @@ html:has(.embedded-service) { overflow: hidden; scrollbar-gutter: auto; }
 .embedded-service main > section:first-of-type { margin-block: 0; }
 .embedded-service main button.button { white-space: normal; height: auto; }
 /* The picker header provides removal of the current service. */
-.embedded-service :is(.dechrome-remove, .glass-remove, .maintenance-remove) { display: none; }
-.embedded-service .vinyl-actions { position: static; margin-top: 14px; }
-@media (max-width: 390px) {
-  .embedded-service .vinyl-actions { grid-template-columns: 1fr; gap: 8px; }
-}
+.embedded-service .dechrome-remove { display: none; }

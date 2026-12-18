@@ -77,48 +77,50 @@
         </figure>
         <div class="tint-toolbar">
           <div class="tint-view" role="group" aria-label="Ракурс">
-            <button type="button" class="button button-outline" data-view="front-car" aria-pressed="true">Спереди</button>
-            <button type="button" class="button button-outline" data-view="rear-car" aria-pressed="false">Сзади</button>
-            <button type="button" class="button button-outline" data-view="outside" aria-pressed="false">Сбоку</button>
-            <button type="button" class="button button-outline" data-view="inside" aria-pressed="false">Из салона</button>
+            <button type="button" class="service-choice" data-view="front-car" aria-pressed="true">Спереди</button>
+            <button type="button" class="service-choice" data-view="rear-car" aria-pressed="false">Сзади</button>
+            <button type="button" class="service-choice" data-view="outside" aria-pressed="false">Сбоку</button>
+            <button type="button" class="service-choice" data-view="inside" aria-pressed="false">Из салона</button>
           </div>
-          <button class="button button-outline tint-compare" type="button" aria-pressed="false" aria-controls="comparison" disabled>Сравнить</button>
+          <button class="service-choice tint-compare" type="button" aria-pressed="false" aria-controls="comparison" disabled>Сравнить</button>
         </div>
-        <div class="tint-light" role="group" aria-label="Освещение за окном" hidden>
-          <button type="button" class="button button-outline" data-light="day" aria-pressed="true">День</button>
-          <button type="button" class="button button-outline" data-light="evening" aria-pressed="false">Вечер</button>
-        </div>
+        <fieldset class="tint-light service-option-group" aria-describedby="tint-light-note" disabled>
+          <legend>Освещение</legend>
+          <div class="tint-light-options">
+            <button type="button" class="service-choice" data-light="day" aria-pressed="true">День</button>
+            <button type="button" class="service-choice" data-light="evening" aria-pressed="false">Вечер</button>
+          </div>
+          <p class="service-settings-note" id="tint-light-note">Доступно в ракурсе «Из салона».</p>
+        </fieldset>
       </div>
 
       <div class="service-settings">
-        <h2 class="config-title" id="sim-title">Светопропускание плёнки</h2>
-        <p class="service-settings-note">Чем меньше процент, тем темнее плёнка.</p>
+        <div class="service-settings-heading">
+          <h2 class="config-title" id="sim-title">Светопропускание плёнки</h2>
+          <p class="service-settings-note">Чем меньше процент, тем темнее плёнка.</p>
+        </div>
         <fieldset class="tint-shades service-option-group" data-windows="front">
           <legend>Передние боковые стёкла</legend>
-          <div class="tint-scale"></div>
+          <div class="tint-scale service-option-grid"></div>
         </fieldset>
         <fieldset class="tint-shades service-option-group" data-windows="rear">
           <legend>Задняя полусфера</legend>
-          <div class="tint-scale"></div>
+          <div class="tint-scale service-option-grid"></div>
         </fieldset>
         <fieldset class="tint-shades service-option-group" data-windows="windshield">
           <legend>Лобовое стекло</legend>
-          <div class="tint-scale"></div>
+          <div class="tint-scale service-option-grid"></div>
           <p class="service-settings-note">Атермальная плёнка. Мастер проверит итоговое светопропускание.</p>
         </fieldset>
 
-        <div class="service-extras">
+        <div class="service-settings-footer">
           <p class="service-settings-note">Мастер уточнит стоимость и проверит светопропускание стёкол после осмотра.</p>
-          <div class="tint-actions">
-            <button class="button button-primary config-action tint-quote" type="button" aria-haspopup="dialog" aria-controls="quote" hidden>
-              <span>Запросить консультацию</span><span aria-hidden="true">→</span>
-            </button>
-            <button class="button button-outline tint-share" type="button" aria-label="Скопировать ссылку на вариант" title="Скопировать ссылку на вариант" hidden>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" width="21" height="21" aria-hidden="true"><path d="m9 15 6-6m-2.5-2.5L15 4a3.54 3.54 0 0 1 5 5l-4 4a3.54 3.54 0 0 1-5 0M11.5 17.5 9 20a3.54 3.54 0 0 1-5-5l4-4a3.54 3.54 0 0 1 5 0"/></svg>
-            </button>
-            <span class="tint-message" role="status"></span>
-            <input class="tint-url" aria-label="Ссылка на выбранный вариант" readonly hidden>
-          </div>
+          <button class="button button-primary config-action tint-quote" type="button" aria-haspopup="dialog" aria-controls="quote" hidden>
+            <span>Запросить консультацию</span><span aria-hidden="true">→</span>
+          </button>
+          <button class="service-settings-secondary tint-share" type="button" hidden>Скопировать ссылку на вариант</button>
+          <span class="tint-message" role="status"></span>
+          <input class="tint-url" aria-label="Ссылка на выбранный вариант" readonly hidden>
         </div>
       </div>
     </section>

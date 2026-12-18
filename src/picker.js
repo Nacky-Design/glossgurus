@@ -65,7 +65,7 @@ export function initPicker(shell, {
 
   function closeEditor(restoreFocus = false) {
     if (!editor) return;
-    editor.remove();
+    editor();
     editor = undefined;
     editorSlot.hidden = true;
     workspace.removeAttribute('data-editing');
@@ -128,16 +128,6 @@ export function initPicker(shell, {
     button.dataset.editor = serviceId;
     button.setAttribute('aria-expanded', 'false');
     return button;
-  }
-
-  function openService(id) {
-    closeEditor();
-    if (currentStep() !== 'services') go('services');
-    if (!find('#choose-' + id)) {
-      selectGoal('all');
-      render();
-    }
-    find('#choose-' + id).click();
   }
 
   function fillServiceList() {
@@ -290,7 +280,6 @@ export function initPicker(shell, {
       }
       editor = mountEditor(onServicesStep ? editorSlot : target.closest('li'), service, {
         cancel: () => closeEditor(true),
-        openRelated: openService,
         remove: removeItem,
         save(persisted) {
           closeEditor();

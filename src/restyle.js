@@ -13,6 +13,7 @@ const form = vinyl.querySelector('.vinyl-config');
 const fields = form.elements;
 const quoteLabel = vinyl.querySelector('.vinyl-quote span');
 const reset = vinyl.querySelector('.vinyl-reset');
+const partsNote = vinyl.querySelector('#vinyl-parts-note');
 const renderVinylPhoto = initVinylPreview(vinyl);
 const hexColor = /^#[0-9a-f]{6}$/i;
 const dechromeConsultation = 'детали и финиш уточним с мастером';
@@ -58,9 +59,11 @@ function updatePreview() {
 }
 
 function updateQuoteControls() {
-  fields.parts.closest('label').hidden = fields.coverage.value !== 'particular-parts';
+  fields.parts.disabled = fields.coverage.value !== 'particular-parts';
+  partsNote.textContent = fields.parts.disabled ? 'Доступно при выборе «Отдельные детали».' : 'Перечислите детали, которые хотите оклеить.';
   const hasVinylSelection = Boolean(selectedColor() || fields.finish.value || fields.coverage.value);
   reset.disabled = !hasVinylSelection && !unknownColor && !canResetDechrome;
+  quoteLabel.textContent = actionLabel(hasVinylSelection || fields.dechrome.checked ? 'Запросить расчёт' : 'Запросить консультацию');
 }
 
 function savePreview() {
@@ -167,7 +170,6 @@ form.addEventListener('submit', event => {
   finishSelection(openQuote, { serviceId: quoteService, selection: lines.length ? { summary: lines.join('. ') + '.', lines } : undefined }, undefined, saved);
 });
 
-quoteLabel.textContent = actionLabel(quoteLabel.textContent);
 updatePreview();
 syncDechrome();
 form.hidden = false;

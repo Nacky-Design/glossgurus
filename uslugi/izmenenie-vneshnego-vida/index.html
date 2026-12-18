@@ -33,7 +33,10 @@
       </figure>
 
       <form class="vinyl-config service-settings" aria-labelledby="vinyl-title" hidden>
-        <h2 class="config-title" id="vinyl-title">Настройте образ</h2>
+        <div class="vinyl-heading">
+          <h2 class="config-title" id="vinyl-title">Настройте образ</h2>
+          <button type="button" class="vinyl-reset service-settings-secondary" disabled>Сбросить</button>
+        </div>
 
         <fieldset class="vinyl-colors service-option-group">
           <legend>Цвет кузова</legend>
@@ -71,21 +74,18 @@
             <label class="service-choice"><input type="radio" name="coverage" value="particular-parts"><span>Отдельные детали</span></label>
             <label class="service-choice"><input type="radio" name="coverage" value="" checked><span>Уточнить с мастером</span></label>
           </div>
-          <label class="vinyl-parts service-text-field" hidden>Какие детали?
-            <input type="text" name="parts" maxlength="160" placeholder="Например, крыша и корпуса зеркал">
+          <label class="vinyl-parts service-text-field">Какие детали?
+            <input type="text" name="parts" maxlength="160" placeholder="Например, крыша и зеркала" aria-describedby="vinyl-parts-note" disabled>
           </label>
+          <p class="service-settings-note" id="vinyl-parts-note">Доступно при выборе «Отдельные детали».</p>
         </fieldset>
-        <div class="vinyl-dechrome service-extras">
-          <label class="service-addon">
-            <input type="checkbox" name="dechrome">
-            <svg class="service-addon-mark" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 10 3 3 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Добавить антихром к расчёту</span>
-          </label>
-        </div>
+        <label class="service-choice service-choice--tile">
+          <input type="checkbox" name="dechrome">
+          <span>Добавить антихром к расчёту</span>
+        </label>
 
-        <div class="vinyl-actions service-action-bar">
+        <div class="service-settings-footer">
           <button type="submit" class="button button-primary config-action vinyl-quote" aria-haspopup="dialog" aria-controls="quote"><span>Запросить консультацию</span><span aria-hidden="true">→</span></button>
-          <button type="button" class="vinyl-reset" disabled>Сбросить</button>
         </div>
       </form>
     </section>

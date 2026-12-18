@@ -3,7 +3,7 @@ import { OrderDraft } from './domain/order-draft.js';
 
 const editorUrl = import.meta.env.BASE_URL + 'podbor/editor.html';
 
-export function mountEditor(host, service, { save, cancel, openRelated, remove }) {
+export function mountEditor(host, service, { save, cancel, remove }) {
   const panel = document.createElement('section');
   panel.className = 'picker-editor';
   panel.id = 'picker-editor';
@@ -23,6 +23,25 @@ export function mountEditor(host, service, { save, cancel, openRelated, remove }
   const frame = panel.querySelector('iframe');
   const status = panel.querySelector('[role=status]');
   frame.title = service.title;
+  const scrollRegion = host.closest('.picker-dialog')?.querySelector('.picker-body');
+  const listeners = new AbortController();
+
+  // The outer picker scrolls while the editor iframe is as tall as its content.
+  function keepPreviewInView() {
+    const section = frame.contentDocument?.querySelector('.service-composition--configurator');
+    const preview = section?.querySelector('.service-media-preview');
+    const settings = section?.querySelector('.service-settings');
+    if (!preview || !settings) return;
+    const region = scrollRegion?.getBoundingClientRect();
+    const top = (region?.top ?? 0) + 16;
+    const bottom = region?.bottom ?? window.innerHeight;
+    const previewHeight = preview.offsetHeight;
+    const room = settings.offsetHeight - previewHeight;
+    const sectionTop = frame.getBoundingClientRect().top + section.getBoundingClientRect().top;
+    const offset = window.innerWidth >= 961 && frame.clientWidth >= 680 && previewHeight < bottom - top
+      ? Math.max(0, Math.min(top - sectionTop, room)) : 0;
+    preview.style.translate = offset ? `0 ${offset}px` : '';
+  }
 
   const session = {
     serviceId: service.id,
@@ -33,13 +52,9 @@ export function mountEditor(host, service, { save, cancel, openRelated, remove }
       save(persisted);
     },
     cancel,
-    openRelated(id, keepChanges = false) {
-      if (!panel.isConnected) return;
-      if (keepChanges) writeOrder(OrderDraft.restore(structuredClone(session.draft)));
-      openRelated(id);
-    },
     resize(height) {
       frame.style.height = height + 'px';
+      keepPreviewInView();
     },
     ready() {
       status.hidden = true;
@@ -63,7 +78,12 @@ export function mountEditor(host, service, { save, cancel, openRelated, remove }
     button.addEventListener('click', () => remove(item.itemId));
   }
   host.append(panel);
+  (scrollRegion ?? window).addEventListener('scroll', keepPreviewInView, { passive: true, signal: listeners.signal });
+  window.addEventListener('resize', keepPreviewInView, { signal: listeners.signal });
   title.focus({ preventScroll: true });
   panel.scrollIntoView({ block: matchMedia('(max-width: 989px)').matches ? 'start' : 'nearest' });
-  return panel;
+  return () => {
+    listeners.abort();
+    panel.remove();
+  };
 }

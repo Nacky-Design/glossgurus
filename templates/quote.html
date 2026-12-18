@@ -1,5 +1,5 @@
   <dialog class="quote-dialog" id="quote" aria-labelledby="dialog-title">
-    <form class="quote-form">
+    <form class="quote-form" novalidate>
       <button class="dialog-close" type="button" aria-label="Закрыть форму">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
@@ -15,9 +15,17 @@
         <div class="quote-contact">
           <h3 class="quote-column-title" id="quote-contact-title" hidden>Автомобиль и контакты</h3>
           <div class="quote-contact-fields">
-            <label>Марка и модель<input name="car" required maxlength="90" placeholder="Например, BMW X5"></label>
+            <label>
+              <span id="quote-car-label">Марка и модель</span>
+              <input name="car" aria-labelledby="quote-car-label" required maxlength="90" placeholder="Например, BMW X5">
+              <small id="quote-car-error" class="quote-field-error" hidden>Укажите марку и модель автомобиля.</small>
+            </label>
             <label class="quote-service-field">Услуга<select name="service"><option value="">Нужна консультация</option></select></label>
-            <label>Как с вами связаться?<input name="contact" required maxlength="100" placeholder="Телефон или электронная почта"></label>
+            <label>
+              <span id="quote-contact-label">Как с вами связаться?</span>
+              <input name="contact" aria-labelledby="quote-contact-label" required maxlength="100" placeholder="Телефон или электронная почта">
+              <small id="quote-contact-error" class="quote-field-error" hidden>Укажите телефон или электронную почту.</small>
+            </label>
             <label>Комментарий<textarea name="comment" maxlength="500" rows="3"></textarea></label>
             <div class="quote-actions">
               <button type="submit" class="button button-primary">Подготовить письмо <span class="icon-diagonal" aria-hidden="true"></span></button>

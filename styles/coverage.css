@@ -1,4 +1,6 @@
 .coverage-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.coverage-options button { text-wrap: balance; }
+.coverage-body { display: grid; gap: var(--gg-s4); }
 .coverage-visual {
   position: relative;
   aspect-ratio: 16 / 9;
@@ -22,7 +24,6 @@
 .coverage-key { display: inline-flex; gap: var(--gg-s2); align-items: center; }
 .coverage-key::before { content: ''; width: .72em; aspect-ratio: 1; border-radius: 50%; background: var(--car-zone-accent); }
 .coverage-details { display: grid; gap: var(--gg-s2); }
-.coverage-name { font: 650 var(--gg-fs-body)/1.25 var(--gg-font); letter-spacing: 0; }
 .coverage-description { font-size: var(--gg-fs-body); }
 .coverage-parts {
   display: grid;
@@ -34,7 +35,10 @@
 }
 .coverage-parts li { display: flex; align-items: baseline; gap: var(--gg-s2); color: var(--gg-ink-2); }
 .coverage-parts li::before { content: ''; flex: none; width: 6px; aspect-ratio: 1; border-radius: 50%; background: var(--action-red); }
-.coverage-glass { font-size: var(--gg-fs-small); }
-.coverage-glass a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 650; }
-.coverage-glass a:hover { color: var(--action-red); }
-.coverage-request:disabled { opacity: .6; cursor: default; }
+@container service-settings (min-width: 480px) {
+  :is(.coverage-options, .glass-options .service-option-grid) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .coverage-options:not(:has([data-variant="none"])) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@container service-settings (min-width: 540px) {
+  .coverage-options:has([data-variant="none"]) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
