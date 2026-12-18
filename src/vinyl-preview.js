@@ -12,7 +12,6 @@ export function initVinylPreview(vinyl) {
   const caption = vinyl.querySelector('.service-media-caption');
   const result = vinyl.querySelector('.vinyl-result');
   const status = vinyl.querySelector('.vinyl-preview-status');
-  const previewLink = vinyl.querySelector('.vinyl-preview-link');
   const original = { url: image.getAttribute('src'), alt: image.alt };
   let revision = 0;
 
@@ -27,18 +26,17 @@ export function initVinylPreview(vinyl) {
     image.alt = alt;
     result.textContent = label;
     result.hidden = !label;
-    previewLink.hidden = !label;
     showStatus(message);
   }
 
   return async ({ color, colorName, finish, finishName, unknownColor }) => {
     const request = ++revision;
     if (color === 'custom') {
-      showPhoto(original, 'На фото автомобиль до оклейки. Ваш оттенок передадим мастеру.');
+      showPhoto(original, 'На фото автомобиль до оклейки. Сохранённый оттенок передадим мастеру.');
       return;
     }
     if (unknownColor || (color && !shadeFiles.has(color))) {
-      showPhoto(original, 'Для сохранённого цвета нет фото. Выберите оттенок из палитры или укажите свой.');
+      showPhoto(original, 'Для сохранённого цвета нет фото. Выберите оттенок из палитры.');
       return;
     }
     if (!color && !finish) {
@@ -50,7 +48,6 @@ export function initVinylPreview(vinyl) {
     const surface = finish || 'gloss';
     const label = [colorName || 'Жемчуг', finishName || 'Глянец'].join(' · ');
     const url = import.meta.env.BASE_URL + `assets/vinyl/${shade}-${surface}.webp`;
-    previewLink.hidden = true;
     if (image.getAttribute('src') !== url) {
       showStatus(`Загружаем фото: ${label}.`);
       const next = new Image();
