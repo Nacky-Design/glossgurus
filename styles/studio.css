@@ -100,10 +100,11 @@
 .gg-about-consultation > p { margin-top: var(--gg-s6); max-width: 46ch; font-size: var(--gg-fs-body); }
 .gg-about-actions { display: flex; flex-wrap: wrap; gap: var(--gg-s2); margin-top: var(--gg-s6); }
 .gg-about-messengers { display: flex; gap: var(--gg-s2); }
+.gg-about-messengers img { width: 22px; height: 22px; }
+.gg-about-messengers a:is(:hover, :focus-visible) { background: var(--paper); border-color: var(--gg-focus); }
 .gg-about-messengers .button:disabled {
   border-color: var(--rule);
   background: transparent;
-  opacity: .6;
   cursor: default;
 }
 
@@ -129,6 +130,24 @@
 .gg-about-benefits svg { width: 40px; height: 40px; color: var(--gg-brand-red); }
 .gg-about-benefits p { color: var(--ink); font-size: var(--gg-fs-body); line-height: 1.38; }
 
+.gg-about-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gg-s6);
+  margin: 0;
+  padding-top: clamp(24px, 2.3vw, 44px);
+  border-top: 1px solid var(--rule);
+}
+
+.gg-about-stats div { display: grid; align-content: start; gap: var(--gg-s2); }
+.gg-about-stats dt { grid-row: 2; color: var(--gg-ink-2); font-size: var(--gg-fs-body); }
+.gg-about-stats dd {
+  grid-row: 1;
+  margin: 0;
+  font: var(--display-weight) clamp(25px, 3.12vw, 60px)/1.08 var(--display-font);
+  letter-spacing: var(--display-tracking);
+}
+
 @media (max-width: 1120px) {
   .gg-about-intro { grid-template-columns: minmax(0, 1fr); }
   .gg-about-founder, .gg-about-consultation { grid-column: 1; grid-row: auto; }
@@ -151,4 +170,7 @@
   .gg-about-benefits { grid-template-columns: minmax(0, 1fr); gap: var(--gg-s3); }
   .gg-about-benefits li { grid-template-columns: 34px minmax(0, 1fr); align-items: start; padding: var(--gg-s4); }
   .gg-about-benefits svg { width: 34px; height: 34px; }
+  .gg-about-stats { grid-template-columns: minmax(0, 1fr); gap: var(--gg-s4); }
+  .gg-about-stats div { grid-template-columns: max(104px, 30%) minmax(0, 1fr); align-items: baseline; gap: var(--gg-s3); }
+  .gg-about-stats dt { grid-column: 2; grid-row: 1; }
 }
