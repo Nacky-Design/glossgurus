@@ -12,9 +12,11 @@ const careLabels = {
 const leatherReview = 'Сверить уход за кожей с составом мойки. Совпавшие работы учесть один раз.';
 
 function normalizeMaintenance(draft) {
+  const procedures = Array.isArray(draft?.procedures) ? Object.keys(careLabels).filter(id => draft.procedures.includes(id)) : [];
   return {
     washType: Object.hasOwn(washLabels, draft?.washType) ? draft.washType : '',
-    procedures: Array.isArray(draft?.procedures) ? Object.keys(careLabels).filter(id => draft.procedures.includes(id)) : [],
+    procedures,
+    careConsultation: !procedures.length && Boolean(draft?.careConsultation),
   };
 }
 
@@ -22,7 +24,7 @@ export function readMaintenance() {
   const choices = readOrder().draft.items;
   const wash = choices.find(item => item.serviceId === 'wash');
   const care = choices.find(item => item.serviceId === 'care');
-  const current = { ...wash?.options.config, ...care?.options.config };
+  const current = { ...wash?.options.config, ...care?.options.config, careConsultation: Boolean(care) };
   try {
     const legacy = sessionStorage.getItem(legacyKey);
     if (legacy) {
@@ -36,20 +38,19 @@ export function readMaintenance() {
   return normalizeMaintenance(current);
 }
 
-export function saveMaintenance(draft, serviceId) {
-  const { washType, procedures } = normalizeMaintenance(draft);
-  const changes = {
+export function saveMaintenance(draft) {
+  const { washType, procedures, careConsultation } = normalizeMaintenance(draft);
+  return setOrderItems({
     wash: washType ? {
       config: { washType },
       lines: maintenanceQuote('wash', { washType }).selection.lines,
     } : null,
-    care: procedures.length || draft.careConsultation ? {
+    care: procedures.length || careConsultation ? {
       config: { procedures },
       lines: procedures.length ? maintenanceQuote('care', { procedures }).selection.lines : ['Нужна консультация'],
       parts: procedures.length ? procedures : undefined,
     } : null,
-  };
-  return setOrderItems(serviceId ? { [serviceId]: changes[serviceId] } : changes);
+  });
 }
 
 export function describeMaintenance({ washType, procedures }) {
@@ -70,9 +71,9 @@ export function maintenanceQuote(serviceId, draft) {
     lines.push('Предпочтение — ' + wash, 'Уточнить состав и стоимость мойки');
   }
   if (care) lines.push('Процедуры ухода — ' + care);
-  else if (serviceId === 'care' && wash) lines.push('Уход — консультация по выбору процедур');
-  if (review) lines.push(review);
+  else if (choice.careConsultation) lines.push('Уход — консультация по выбору процедур');
 
   const summary = lines.map(line => line.endsWith('.') ? line : line + '.').join(' ');
+  if (review) lines.push(review);
   return { serviceId, selection: lines.length ? { summary, lines } : undefined };
 }

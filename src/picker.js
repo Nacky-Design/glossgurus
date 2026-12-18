@@ -172,13 +172,12 @@ export function initPicker(shell, {
         if (labels) lines.push('Зоны — ' + labels);
         if (note) lines.push(note);
       }
-      if (item.serviceId === 'care') {
-        const { review } = describeMaintenance({ washType, procedures: config.procedures ?? [] });
-        if (review) lines.push(review);
-      }
+      const maintenanceReview = item.serviceId === 'care'
+        ? describeMaintenance({ washType, procedures: config.procedures ?? [] }).review
+        : '';
       const status = item.priceState === 'stale' ? 'Оценка для нового автомобиля'
         : item.selectionState === 'needs-review' ? 'Уточнить совместимость' : 'Оценит мастер';
-      return { ...item, title: services.get(item.serviceId).title, lines, status };
+      return { ...item, title: services.get(item.serviceId).title, lines, status, maintenanceReview };
     });
   }
 
@@ -359,7 +358,7 @@ export function initPicker(shell, {
     const vehicle = [brand, model, year].filter(Boolean).join(' ') || 'Уточнить с мастером';
     const items = describeOrder();
     if (!items.length) return;
-    const lines = items.flatMap(item => ['— ' + item.title, ...item.lines]);
+    const lines = items.flatMap(item => ['— ' + item.title, ...item.lines, item.maintenanceReview].filter(Boolean));
     closeEditor();
     openQuote({ order: { vehicle, lines } });
   });

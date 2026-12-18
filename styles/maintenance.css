@@ -1,20 +1,65 @@
-.maintenance-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
-.maintenance-summary p { flex-basis: 100%; padding-top: 6px; font-size: var(--gg-fs-small); }
-.maintenance-related { font-weight: 650; }
-.maintenance-review, .maintenance-status { color: var(--gg-muted); font-size: var(--gg-fs-small); }
-.maintenance-summary :is(a, button) {
-  display: inline-flex;
+.maintenance-group + .maintenance-group { margin-block-start: var(--gg-s3); }
+.maintenance-group:not(:first-of-type) legend { font-size: var(--gg-fs-body); }
+.maintenance-group-header {
+  display: flex;
   align-items: center;
-  min-height: 44px;
-  padding: 0;
+  justify-content: space-between;
+  gap: var(--gg-s2);
+  margin-block-end: var(--gg-s1);
+}
+.maintenance-group-header p { flex: 1; }
+.maintenance-clear {
+  flex: none;
+  min-height: var(--gg-hotspot-target);
+  padding: 0 var(--gg-s1);
   border: 0;
   background: transparent;
-  color: var(--ink);
-  text-align: start;
-  text-decoration: underline;
-  text-underline-offset: 3px;
   font-size: var(--gg-fs-small);
   font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-.maintenance-summary :is(a, button):hover { color: var(--action-red); }
-.maintenance-status:empty { display: none; }
+.maintenance-clear:disabled { color: var(--gg-muted); cursor: default; text-decoration: none; }
+.maintenance-clear:hover:enabled { color: var(--action-red); }
+.maintenance-group:disabled .service-choice {
+  border-color: var(--gg-border);
+  background: var(--gg-panel);
+  color: var(--gg-muted);
+  cursor: default;
+}
+.maintenance-actions {
+  display: grid;
+  gap: var(--gg-s2);
+  margin-block-start: var(--gg-s2);
+}
+.maintenance-configurator .service-car-status {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gg-s2);
+  margin-block-start: var(--gg-s3);
+}
+.maintenance-configurator .service-car-marker[data-active] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gg-s2);
+  width: auto;
+  min-width: 0;
+  aspect-ratio: auto;
+  padding: var(--gg-s2) var(--gg-s3);
+  border: 1px solid var(--gg-border);
+  border-radius: var(--gg-radius-pill);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--gg-fs-small);
+  line-height: 1.25;
+}
+.maintenance-configurator .service-car-marker svg {
+  flex: none;
+  width: var(--gg-s5);
+  height: var(--gg-s5);
+  color: var(--action-red);
+}
+@container service-settings (min-width: 400px) {
+  [data-maintenance-group="care"] .maintenance-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

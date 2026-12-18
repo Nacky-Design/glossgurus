@@ -5,18 +5,30 @@ const trimZones = ['window-trim', 'door-trim', 'grille', 'badges'];
 const finishLabels = { gloss: 'Глянец', satin: 'Сатин', matte: 'Мат' };
 
 const previews = {
-  wash: {
-    zones: ['bodywork', 'wheels', 'arches'],
+  maintenance: {
+    zones: ['bodywork', 'wheels', 'arches', 'windshield', 'front-side-glass'],
     icons: {
       vacuum: ['vacuum', 'Пылесос'],
-      wet: ['drop', 'Влажная уборка салона'],
+      wet: ['drop', 'Влажная уборка'],
       wheels: ['wheel', 'Диски и арки'],
+      'rain-treatment': ['drop', 'Антидождь'],
+      'leather-care': ['seat', 'Уход за кожей'],
+      'leather-ceramic': ['shield', 'Защита кожи'],
+      'dent-repair': ['inspect', 'Работа с вмятинами'],
     },
     selection(form) {
       const type = form.elements.washType.value;
-      if (type === 'complex') return { zones: { bodywork: bodyZoneOpacity }, icons: ['vacuum', 'wet'], gloss: true };
-      if (type === 'detailing') return { zones: { bodywork: .20, wheels: detailZoneOpacity, arches: detailZoneOpacity }, icons: ['wheels'], gloss: true };
-      return {};
+      const detailing = type === 'detailing';
+      const procedures = checked(form, 'procedure');
+      const glass = procedures.includes('rain-treatment') ? .58 : 0;
+      const wheel = detailing ? detailZoneOpacity : 0;
+      const bodywork = detailing ? .20 : type === 'complex' || procedures.includes('dent-repair') ? bodyZoneOpacity : 0;
+      const washIcons = { complex: ['vacuum', 'wet'], detailing: ['wheels'] };
+      return {
+        zones: { bodywork, wheels: wheel, arches: wheel, windshield: glass, 'front-side-glass': glass },
+        icons: [...(washIcons[type] ?? []), ...procedures],
+        gloss: Boolean(type),
+      };
     },
   },
   polish: {
@@ -52,21 +64,6 @@ const previews = {
       return { zones: Object.fromEntries(selected.map(zone => [zone, opacity])), icons: [finish.value] };
     },
   },
-  care: {
-    zones: ['windshield', 'front-side-glass', 'bodywork'],
-    icons: {
-      'rain-treatment': ['drop', 'Антидождь'],
-      'leather-care': ['seat', 'Уход за кожей'],
-      'leather-ceramic': ['shield', 'Керамическая защита кожи'],
-      'dent-repair': ['inspect', 'Удаление вмятин без покраски'],
-    },
-    selection(form) {
-      const icons = checked(form, 'procedure');
-      const glass = icons.includes('rain-treatment') ? .58 : 0;
-      const bodywork = icons.includes('dent-repair') ? bodyZoneOpacity : 0;
-      return { zones: { windshield: glass, 'front-side-glass': glass, bodywork }, icons };
-    },
-  },
   'interior-clean': {
     icons: {
       seats: ['seat', 'Сиденья'],
@@ -100,6 +97,7 @@ function checked(form, name) {
 
 export function initServiceCarPreview(form, serviceId) {
   const preview = previews[serviceId];
+  const labeledMarkers = serviceId === 'maintenance';
   const figure = form.closest('section').querySelector('[data-service-car-preview]');
   const originalImage = figure.querySelector('img');
   const original = originalImage.src;
@@ -120,6 +118,11 @@ export function initServiceCarPreview(form, serviceId) {
     marker.dataset.carMarker = id;
     marker.setAttribute('aria-hidden', 'true');
     marker.innerHTML = serviceIcon(symbol);
+    if (labeledMarkers) {
+      const caption = document.createElement('span');
+      caption.textContent = label;
+      marker.append(caption);
+    }
     summary.append(marker);
     return [id, marker];
   }));
@@ -136,18 +139,22 @@ export function initServiceCarPreview(form, serviceId) {
     for (const zone of zones) diagram.show(zone, active[zone] ?? 0);
     for (const [id, marker] of icons) {
       const enabled = selected.includes(id);
-      marker.hidden = serviceId !== 'wash' && !enabled;
+      marker.hidden = !enabled;
       marker.toggleAttribute('data-active', enabled);
     }
     const labels = selected.filter(id => icons.has(id)).map(id => icons.get(id).title).join(', ');
     if (announce.textContent !== labels) announce.textContent = labels;
+    if (labeledMarkers) summary.hidden = !labels;
   }
 
-  form.addEventListener('change', render);
-  form.addEventListener('input', event => {
-    if (event.target.name === 'other') render();
-  });
-  form.addEventListener('reset', () => requestAnimationFrame(render));
-  window.addEventListener('pageshow', render);
+  if (!labeledMarkers) {
+    form.addEventListener('change', render);
+    form.addEventListener('input', event => {
+      if (event.target.name === 'other') render();
+    });
+    form.addEventListener('reset', () => requestAnimationFrame(render));
+    window.addEventListener('pageshow', render);
+  }
   render();
+  return render;
 }
