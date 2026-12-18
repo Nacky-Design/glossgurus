@@ -2,7 +2,6 @@
 const photoPath = import.meta.env.BASE_URL + 'assets/photos/';
 export const directionOptions = {
   protect: {
-    description: 'Выберите зону оклейки. Бронирование стёкол можно добавить отдельно.',
     options: [
       {
         id: 'risk-areas', service: 'body-wrap', group: 'coverage', title: 'Зоны риска',
@@ -25,7 +24,6 @@ export const directionOptions = {
     ],
   },
   color: {
-    description: 'Отметьте, что хотите изменить во внешнем виде автомобиля.',
     options: [
       {
         id: 'color-film', service: 'restyle', title: 'Смена цвета',
@@ -43,7 +41,6 @@ export const directionOptions = {
     ],
   },
   shine: {
-    description: 'Отметьте нужные работы. Способ полировки подберём по состоянию кузова.',
     options: [
       {
         id: 'polish', service: 'polish', title: 'Полировка кузова',
@@ -66,7 +63,6 @@ export const directionOptions = {
     ],
   },
   interior: {
-    description: 'Выберите работы по уходу за салоном и защите его поверхностей.',
     options: [
       {
         id: 'deep-clean', service: 'interior-clean', title: 'Химчистка салона',

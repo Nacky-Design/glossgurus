@@ -37,16 +37,24 @@ index 18db2a4..1ef09f2 100644
 -                        ? 'border-accent bg-accent/20 text-white shadow-[0_0_12px_rgba(23,105,255,0.25)]'
 +                        ? 'border-accent bg-accent/20 text-white shadow-[0_0_12px_rgba(228,60,48,0.25)]'
 diff --git a/src/components/AppHeader.tsx b/src/components/AppHeader.tsx
-index 69281e2..e9adf19 100644
+index 69281e2..9311fe6 100644
 --- a/src/components/AppHeader.tsx
 +++ b/src/components/AppHeader.tsx
 @@ -1,2 +1 @@
 -import { X } from 'lucide-react';
 -import { CONTENT } from '../config/content';
-+import { RotateCcw } from 'lucide-react';
-@@ -12,0 +12 @@ export function AppHeader({ step, onClose, variant = 'default' }: AppHeaderProps
++import { RotateCcw, X } from 'lucide-react';
+@@ -12,0 +12,9 @@ export function AppHeader({ step, onClose, variant = 'default' }: AppHeaderProps
 +  const embedded = window.parent !== window;
-@@ -20,10 +20 @@ export function AppHeader({ step, onClose, variant = 'default' }: AppHeaderProps
++  const mobileClose = embedded && !overlay
++    ? 'fixed right-[max(20px,calc((100%_-_430px)/2_+_12px))] top-5 z-20 bg-bg-elevated md:top-9'
++    : '';
++
++  function close() {
++    if (embedded) window.parent.postMessage('glossgurus:carkviz-close', window.location.origin);
++    else onClose();
++  }
+@@ -20,10 +28 @@ export function AppHeader({ step, onClose, variant = 'default' }: AppHeaderProps
 -      <div className="flex min-w-0 items-center gap-2">
 -        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent text-xs font-bold text-white">
 -          {CONTENT.brandShort}
@@ -58,17 +66,16 @@ index 69281e2..e9adf19 100644
 -        </span>
 -      </div>
 +      <div />
-@@ -32 +23 @@ export function AppHeader({ step, onClose, variant = 'default' }: AppHeaderProps
--        <button
-+        {!embedded && <button
-@@ -34 +25 @@ export function AppHeader({ step, onClose, variant = 'default' }: AppHeaderProps
+@@ -34,3 +33,3 @@ export function AppHeader({ step, onClose, variant = 'default' }: AppHeaderProps
 -          aria-label="Закрыть"
-+          aria-label="Начать заново"
-@@ -42,2 +33,2 @@ export function AppHeader({ step, onClose, variant = 'default' }: AppHeaderProps
+-          onClick={onClose}
+-          className={`flex h-9 w-9 items-center justify-center rounded-full transition ${
++          aria-label={embedded ? 'Закрыть CarKviz' : 'Начать заново'}
++          onClick={close}
++          className={`flex h-11 w-11 items-center justify-center rounded-full transition ${mobileClose} ${
+@@ -42 +41 @@ export function AppHeader({ step, onClose, variant = 'default' }: AppHeaderProps
 -          <X size={18} />
--        </button>
-+          <RotateCcw size={18} />
-+        </button>}
++          {embedded ? <X size={20} /> : <RotateCcw size={18} />}
 diff --git a/src/components/AppShell.tsx b/src/components/AppShell.tsx
 index f9732a2..6927d22 100644
 --- a/src/components/AppShell.tsx
@@ -151,34 +158,42 @@ index 56c107d..0aa06c0 100644
 -          style={{ background: custom ? 'linear-gradient(135deg, #1769FF 0%, #D86A24 100%)' : hex }}
 +          style={{ background: custom ? 'linear-gradient(135deg, #E43C30 0%, #F3F3F3 100%)' : hex }}
 diff --git a/src/components/DesktopStagePhoto.tsx b/src/components/DesktopStagePhoto.tsx
-index 8bb1cb9..3d570d4 100644
+index 8bb1cb9..370e3a4 100644
 --- a/src/components/DesktopStagePhoto.tsx
 +++ b/src/components/DesktopStagePhoto.tsx
-@@ -1 +0,0 @@
--import { Upload } from 'lucide-react';
-@@ -9 +8 @@ export function DesktopStagePhoto({ screen }: { screen: Screen }) {
+@@ -9 +9 @@ export function DesktopStagePhoto({ screen }: { screen: Screen }) {
 -  const { state, dispatch, goTo } = useApp();
 +  const { state, dispatch } = useApp();
-@@ -12,13 +11 @@ export function DesktopStagePhoto({ screen }: { screen: Screen }) {
--    return (
+@@ -13,6 +13,2 @@ export function DesktopStagePhoto({ screen }: { screen: Screen }) {
 -      <button
 -        type="button"
 -        onClick={() => goTo(Screen.PhotoCheck)}
 -        className="flex h-full w-full flex-col items-center justify-center bg-bg-surface px-10 text-center transition hover:bg-bg-elevated"
 -      >
 -        <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-bg-elevated text-text-muted">
--          <Upload size={28} />
++      <div className="grid h-full w-full place-items-center bg-bg-surface text-text-muted" aria-hidden="true">
++        <span className="grid h-16 w-16 place-items-center rounded-2xl border border-dashed border-border">
+@@ -20,4 +16,2 @@ export function DesktopStagePhoto({ screen }: { screen: Screen }) {
 -        </div>
 -        <div className="whitespace-pre-line text-xl font-medium text-text-primary">{CONTENT.photoUpload.dropHint}</div>
 -        <div className="mt-2 text-sm text-text-muted">{CONTENT.photoUpload.formats}</div>
 -      </button>
--    );
-+    return <CarPhoto fill />;
-@@ -40 +27 @@ export function DesktopStagePhoto({ screen }: { screen: Screen }) {
++        </span>
++      </div>
+@@ -40 +34 @@ export function DesktopStagePhoto({ screen }: { screen: Screen }) {
 -    return <CarPhoto fill variant="orange" />;
 +    return <CarPhoto fill variant="result" />;
-@@ -48 +34,0 @@ export function DesktopStagePhoto({ screen }: { screen: Screen }) {
+@@ -45,6 +39 @@ export function DesktopStagePhoto({ screen }: { screen: Screen }) {
+-      <CarPhoto
+-        fill
+-        generationOverlay
 -        variant={state.generationProgress >= 100 ? 'orange' : 'white'}
+-        badge={CONTENT.generation.previewBadge}
+-      />
++      <CarPhoto fill generationOverlay />
+@@ -58 +47 @@ export function DesktopStagePhoto({ screen }: { screen: Screen }) {
+-      badge={screen === Screen.PhotoCheck ? CONTENT.photoCheck.carLabel : CONTENT.chooseChanges.originalBadge}
++      badge={screen === Screen.PhotoCheck ? undefined : CONTENT.chooseChanges.originalBadge}
 diff --git a/src/components/ServiceCard.tsx b/src/components/ServiceCard.tsx
 index 5d8d459..cc3573c 100644
 --- a/src/components/ServiceCard.tsx
@@ -201,7 +216,7 @@ index 76c0357..494bdc6 100644
 -  promoHero,
 -  promoHeroWide,
 diff --git a/src/config/content.ts b/src/config/content.ts
-index 6fa8aa8..c724a29 100644
+index 6fa8aa8..3f8a3f5 100644
 --- a/src/config/content.ts
 +++ b/src/config/content.ts
 @@ -4,12 +3,0 @@ export const CONTENT = {
@@ -217,7 +232,7 @@ index 6fa8aa8..c724a29 100644
 -    chips: ['AI-визуализация', 'За 3 минуты', 'Расчёт от мастера'],
 -  },
 -
-@@ -17,6 +5,3 @@ export const CONTENT = {
+@@ -17,6 +5,2 @@ export const CONTENT = {
 -    title: 'Примерьте новый образ\nна свой автомобиль',
 -    text: 'Загрузите фото — покажем, как будет выглядеть\nновый цвет, антихром или цвет дисков.',
 -    uploadCta: 'Загрузить фото',
@@ -225,49 +240,48 @@ index 6fa8aa8..c724a29 100644
 -    dropHint: 'Перетащите фото сюда\nили нажмите, чтобы выбрать',
 -    formats: 'JPG, PNG, HEIC · до 20 МБ',
 +    title: 'Фото автомобиля',
-+    text: 'Добавьте тестовый снимок, чтобы примерить изменения на автомобиле.',
-+    uploadCta: 'Добавить тестовое фото',
-@@ -29 +14 @@ export const CONTENT = {
++    uploadCta: 'Добавить фото',
+@@ -29 +13 @@ export const CONTENT = {
 -    validText: 'Кадр чёткий, автомобиль распознан.',
 +    validText: 'Автомобиль целиком в кадре.',
-@@ -32 +17 @@ export const CONTENT = {
+@@ -32 +15,0 @@ export const CONTENT = {
 -    carLabel: 'Lada Vesta',
-+    carLabel: 'Пример кадра',
-@@ -69 +54 @@ export const CONTENT = {
+@@ -50 +33 @@ export const CONTENT = {
+-    additionalHint: 'Добавим в расчёт мастера. Визуализацию не изменят.',
++    additionalHint: 'Добавим в расчёт мастера.',
+@@ -69 +51,0 @@ export const CONTENT = {
 -    text: 'AI создаст визуализацию по выбранным настройкам.',
-+    text: 'Применим выбранные настройки к тестовому снимку.',
-@@ -72,2 +57,2 @@ export const CONTENT = {
+@@ -72,17 +54 @@ export const CONTENT = {
 -    cta: 'Показать на моём автомобиле',
 -    timing: 'Визуализация обычно занимает до 40 секунд.',
-+    cta: 'Показать результат',
-+    timing: 'Результат появится на тестовом снимке.',
-@@ -77,6 +61,0 @@ export const CONTENT = {
+-  },
+-
+-  generation: {
 -    title: 'Создаём ваш образ',
 -    timing: 'Обычно занимает до 40 секунд',
 -    hint: 'Не закрывайте страницу — результат будет здесь.',
 -    tapHint: 'Нажмите, чтобы открыть результат',
 -    skipCta: 'Пропустить ожидание',
 -    viewCta: 'Смотреть результат',
-@@ -84,5 +62,0 @@ export const CONTENT = {
+-    previewBadge: 'Предварительный просмотр образа',
 -    statuses: [
 -      'Подготавливаем поверхность',
 -      'Подбираем цвет и фактуру покрытия',
 -      'Применяем выбранные изменения',
 -    ],
-@@ -96 +70 @@ export const CONTENT = {
++    cta: 'Показать результат',
+@@ -96 +61,0 @@ export const CONTENT = {
 -    hint: 'Отправим визуализацию и выбранные работы специалисту.',
-+    hint: 'Следующий шаг показывает форму запроса расчёта.',
-@@ -100,2 +74,2 @@ export const CONTENT = {
+@@ -100,3 +65 @@ export const CONTENT = {
 -    title: 'Отправьте конфигурацию мастеру',
 -    text: 'Передадим вашу визуализацию и выбранные работы.\nМастер уточнит стоимость, сроки и свяжется с вами.',
-+    title: 'Демонстрация заявки',
-+    text: 'Введите тестовый телефон, чтобы посмотреть последний шаг.',
-@@ -110,2 +84,2 @@ export const CONTENT = {
+-    attached: 'Визуализация и конфигурация прикреплены',
++    title: 'Контакты для расчёта',
+@@ -110,2 +73 @@ export const CONTENT = {
 -    privacy: 'Отправляя заявку, вы соглашаетесь на обработку персональных данных.',
 -    cta: 'Отправить конфигурацию мастеру',
-+    privacy: 'Введённые данные остаются внутри демо.',
 +    cta: 'Завершить примерку',
-@@ -116,10 +90,2 @@ export const CONTENT = {
+@@ -116,10 +78 @@ export const CONTENT = {
 -    title: 'Конфигурация отправлена',
 -    text: 'Мастер получил вашу визуализацию\nи выбранные работы.',
 -    rows: [
@@ -279,7 +293,6 @@ index 6fa8aa8..c724a29 100644
 -    call: 'Позвонить мастеру',
 -    telegram: 'Написать в Telegram',
 +    title: 'Примерка завершена',
-+    text: 'Вы посмотрели, как будет работать запрос расчёта.',
 diff --git a/src/context/AppContext.tsx b/src/context/AppContext.tsx
 index 65555c0..bed39ba 100644
 --- a/src/context/AppContext.tsx
@@ -295,8 +308,70 @@ index 65555c0..bed39ba 100644
 +    dispatch({ type: 'SHOW_RESULT', src });
 @@ -54 +52,0 @@ export function AppProvider({ children }: { children: ReactNode }) {
 -    dispatch({ type: 'SET_GENERATION_PROGRESS', progress: 0 });
+diff --git a/src/screens/BeforeAfterScreen.tsx b/src/screens/BeforeAfterScreen.tsx
+index 7f7e59a..0edce93 100644
+--- a/src/screens/BeforeAfterScreen.tsx
++++ b/src/screens/BeforeAfterScreen.tsx
+@@ -17,6 +17,3 @@ export function BeforeAfterScreen() {
+-        <div className="space-y-3">
+-          <p className="text-center text-sm text-text-muted">{CONTENT.result.hint}</p>
+-          <PrimaryButton onClick={() => goTo(Screen.MasterForm)}>
+-            {CONTENT.result.cta}
+-          </PrimaryButton>
+-        </div>
++        <PrimaryButton onClick={() => goTo(Screen.MasterForm)}>
++          {CONTENT.result.cta}
++        </PrimaryButton>
+diff --git a/src/screens/ConfigurationReviewScreen.tsx b/src/screens/ConfigurationReviewScreen.tsx
+index 15e3d43..c7dc551 100644
+--- a/src/screens/ConfigurationReviewScreen.tsx
++++ b/src/screens/ConfigurationReviewScreen.tsx
+@@ -17,6 +17,3 @@ export function ConfigurationReviewScreen() {
+-        <div className="space-y-3">
+-          <p className="text-center text-sm text-text-muted">{CONTENT.review.timing}</p>
+-          <PrimaryButton onClick={continueFromReview} icon={<Sparkles size={18} />}>
+-            {CONTENT.review.cta}
+-          </PrimaryButton>
+-        </div>
++        <PrimaryButton onClick={continueFromReview} icon={<Sparkles size={18} />}>
++          {CONTENT.review.cta}
++        </PrimaryButton>
+@@ -31 +27,0 @@ export function ConfigurationReviewScreen() {
+-          <p className="mt-3 text-base text-text-muted">{CONTENT.review.text}</p>
+diff --git a/src/screens/DesktopResultScreen.tsx b/src/screens/DesktopResultScreen.tsx
+index 986f867..d863651 100644
+--- a/src/screens/DesktopResultScreen.tsx
++++ b/src/screens/DesktopResultScreen.tsx
+@@ -20,4 +20 @@ export function DesktopResultScreen() {
+-        <div className="space-y-3">
+-          <p className="text-center text-xs text-text-muted">{CONTENT.form.privacy}</p>
+-          <PrimaryButton onClick={() => submitForm()}>{CONTENT.form.cta}</PrimaryButton>
+-        </div>
++        <PrimaryButton onClick={() => submitForm()}>{CONTENT.form.cta}</PrimaryButton>
+diff --git a/src/screens/DesktopWorkshopScreen.tsx b/src/screens/DesktopWorkshopScreen.tsx
+index 612aae3..2930b40 100644
+--- a/src/screens/DesktopWorkshopScreen.tsx
++++ b/src/screens/DesktopWorkshopScreen.tsx
+@@ -90,10 +90,7 @@ export function DesktopWorkshopScreen() {
+-        <div className="space-y-3">
+-          <p className="text-center text-xs text-text-muted">{CONTENT.review.timing}</p>
+-          <PrimaryButton
+-            disabled={state.selectedServices.length === 0}
+-            onClick={continueFromReview}
+-            icon={<Sparkles size={18} />}
+-          >
+-            {CONTENT.review.cta}
+-          </PrimaryButton>
+-        </div>
++        <PrimaryButton
++          disabled={state.selectedServices.length === 0}
++          onClick={continueFromReview}
++          icon={<Sparkles size={18} />}
++        >
++          {CONTENT.review.cta}
++        </PrimaryButton>
 diff --git a/src/screens/GenerationScreen.tsx b/src/screens/GenerationScreen.tsx
-index f04f77a..ed9a74e 100644
+index f04f77a..398584f 100644
 --- a/src/screens/GenerationScreen.tsx
 +++ b/src/screens/GenerationScreen.tsx
 @@ -1,3 +1,2 @@
@@ -396,24 +471,45 @@ index f04f77a..ed9a74e 100644
 +      {failed ? (
 +        <p role="alert">Не удалось показать примерку. Попробуйте ещё раз.</p>
 +      ) : (
-+        <p role="status">Применяем настройки к тестовому фото…</p>
++        <p role="status">Готовим образ…</p>
 +      )}
 diff --git a/src/screens/MasterFormScreen.tsx b/src/screens/MasterFormScreen.tsx
-index fd859d6..ab8ffb1 100644
+index fd859d6..2b3abb9 100644
 --- a/src/screens/MasterFormScreen.tsx
 +++ b/src/screens/MasterFormScreen.tsx
-@@ -21 +21 @@ export function MasterFormScreen() {
+@@ -14,4 +14 @@ export function MasterFormScreen() {
+-        <div className="space-y-3">
+-          <p className="text-center text-xs text-text-muted">{CONTENT.form.privacy}</p>
+-          <PrimaryButton onClick={() => submitForm()}>{CONTENT.form.cta}</PrimaryButton>
+-        </div>
++        <PrimaryButton onClick={() => submitForm()}>{CONTENT.form.cta}</PrimaryButton>
+@@ -21,10 +18,4 @@ export function MasterFormScreen() {
 -        <CarPhoto variant="orange" compact badge={CONTENT.form.attached} className="lg:hidden" />
-+        <CarPhoto variant="result" compact badge={CONTENT.form.attached} className="lg:hidden" />
+-        <div>
+-          <h1 className="text-[32px] font-bold leading-tight tracking-[-0.03em] text-text-primary">
+-            {CONTENT.form.title}
+-          </h1>
+-          <p className="mt-3 whitespace-pre-line text-base text-text-muted">{CONTENT.form.text}</p>
+-        </div>
+-        <div className="rounded-card border border-border bg-bg-surface px-4 py-3 text-sm text-text-muted">
+-          {CONTENT.form.attached}
+-        </div>
++        <CarPhoto variant="result" compact className="lg:hidden" />
++        <h1 className="text-[32px] font-bold leading-tight tracking-[-0.03em] text-text-primary">
++          {CONTENT.form.title}
++        </h1>
+diff --git a/src/screens/PhotoCheckScreen.tsx b/src/screens/PhotoCheckScreen.tsx
+index dc08fd1..2a88257 100644
+--- a/src/screens/PhotoCheckScreen.tsx
++++ b/src/screens/PhotoCheckScreen.tsx
+@@ -26 +26 @@ export function PhotoCheckScreen() {
+-        <CarPhoto showCropCorners badge={CONTENT.photoCheck.carLabel} />
++        <CarPhoto showCropCorners />
 diff --git a/src/screens/PhotoUploadScreen.tsx b/src/screens/PhotoUploadScreen.tsx
-index 8675d5e..5e6d982 100644
+index 8675d5e..06f11e7 100644
 --- a/src/screens/PhotoUploadScreen.tsx
 +++ b/src/screens/PhotoUploadScreen.tsx
-@@ -1,2 +1 @@
--import { Upload } from 'lucide-react';
--import { AppShell, PrimaryButton } from '../components';
-+import { AppShell, CarPhoto, PrimaryButton } from '../components';
-@@ -15,12 +14,3 @@ export function PhotoUploadScreen() {
+@@ -15,12 +15,3 @@ export function PhotoUploadScreen() {
 -        <div className="space-y-3">
 -          <PrimaryButton onClick={() => goTo(Screen.PhotoCheck)}>
 -            {CONTENT.photoUpload.uploadCta}
@@ -429,7 +525,20 @@ index 8675d5e..5e6d982 100644
 +        <PrimaryButton onClick={() => goTo(Screen.PhotoCheck)}>
 +          {CONTENT.photoUpload.uploadCta}
 +        </PrimaryButton>
-@@ -38,13 +28 @@ export function PhotoUploadScreen() {
+@@ -30,7 +21,5 @@ export function PhotoUploadScreen() {
+-        <div>
+-          <h1 className="whitespace-pre-line text-[32px] font-bold leading-tight tracking-[-0.03em] text-text-primary">
+-            {CONTENT.photoUpload.title}
+-          </h1>
+-          <p className="mt-3 whitespace-pre-line text-base leading-relaxed text-text-muted">
+-            {CONTENT.photoUpload.text}
+-          </p>
++        <h1 className="text-[32px] font-bold leading-tight tracking-[-0.03em] text-text-primary">
++          {CONTENT.photoUpload.title}
++        </h1>
++        <div className="grid min-h-[180px] place-items-center rounded-card border border-dashed border-border bg-bg-surface text-text-muted" aria-hidden="true">
++          <Upload size={28} />
+@@ -38,13 +26,0 @@ export function PhotoUploadScreen() {
 -        <button
 -          type="button"
 -          onClick={() => goTo(Screen.PhotoCheck)}
@@ -443,7 +552,13 @@ index 8675d5e..5e6d982 100644
 -          </div>
 -          <div className="mt-2 text-sm text-text-muted">{CONTENT.photoUpload.formats}</div>
 -        </button>
-+        <CarPhoto compact />
+@@ -54 +30 @@ export function PhotoUploadScreen() {
+-          {CONTENT.photoUpload.title.replace('\n', ' ')}
++          {CONTENT.photoUpload.title}
+@@ -56,3 +31,0 @@ export function PhotoUploadScreen() {
+-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-text-muted">
+-          {CONTENT.photoUpload.text.replace('\n', ' ')}
+-        </p>
 diff --git a/src/screens/PromoScreen.tsx b/src/screens/PromoScreen.tsx
 deleted file mode 100644
 index f4f1c0e..0000000
@@ -678,7 +793,7 @@ index f4f1c0e..0000000
 -  );
 -}
 diff --git a/src/screens/SuccessScreen.tsx b/src/screens/SuccessScreen.tsx
-index e89665e..075c492 100644
+index e89665e..7663622 100644
 --- a/src/screens/SuccessScreen.tsx
 +++ b/src/screens/SuccessScreen.tsx
 @@ -2,2 +2 @@ import { Check, CheckCircle2, MessageCircle, Phone, Sparkles, User } from 'lucid
@@ -688,7 +803,7 @@ index e89665e..075c492 100644
 @@ -20,0 +20,6 @@ export function SuccessScreen() {
 +  const embedded = window.parent !== window;
 +
-+  function finishDemo() {
++  function finish() {
 +    reset();
 +    if (embedded) window.parent.postMessage('glossgurus:carkviz-close', window.location.origin);
 +  }
@@ -708,7 +823,7 @@ index e89665e..075c492 100644
 -            {CONTENT.success.back}
 -          </button>
 -        </div>
-+        <PrimaryButton onClick={finishDemo}>
++        <PrimaryButton onClick={finish}>
 +          {embedded ? CONTENT.success.back : 'Начать заново'}
 +        </PrimaryButton>
 @@ -44 +36,0 @@ export function SuccessScreen() {
@@ -716,7 +831,9 @@ index e89665e..075c492 100644
 @@ -46 +38 @@ export function SuccessScreen() {
 -        <CarPhoto variant="orange" compact />
 +        <CarPhoto variant="result" compact />
-@@ -56,11 +47,0 @@ export function SuccessScreen() {
+@@ -54,11 +45,0 @@ export function SuccessScreen() {
+-          <p className="mt-3 whitespace-pre-line text-base text-text-muted">{CONTENT.success.text}</p>
+-        </div>
 -        <div className="rounded-card border border-border bg-bg-surface p-4 text-left">
 -          <ul className="space-y-3">
 -            {CONTENT.success.rows.map((row) => (
@@ -726,16 +843,19 @@ index e89665e..075c492 100644
 -              </li>
 -            ))}
 -          </ul>
--        </div>
+@@ -66 +46,0 @@ export function SuccessScreen() {
 -        <p className="whitespace-pre-line text-sm text-text-muted">{CONTENT.success.hint}</p>
-@@ -72 +53 @@ export function SuccessScreen() {
+@@ -72 +52 @@ export function SuccessScreen() {
 -          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent/15 text-accent shadow-[0_0_24px_rgba(23,105,255,0.25)]">
 +          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent/15 text-accent shadow-[0_0_24px_rgba(228,60,48,0.25)]">
-@@ -79 +60 @@ export function SuccessScreen() {
+@@ -76,6 +56 @@ export function SuccessScreen() {
+-            <div className="flex items-center gap-2">
+-              <h1 className="text-base font-bold tracking-tight text-white">{CONTENT.success.title}</h1>
+-              <span className="rounded-full bg-accent/20 px-2.5 py-0.5 text-[11px] font-semibold text-accent">
 -                Передано мастеру
-+                Демо
-@@ -81,0 +63 @@ export function SuccessScreen() {
-+            <p className="mt-1 text-xs text-text-muted">{CONTENT.success.text}</p>
+-              </span>
+-            </div>
++            <h1 className="text-base font-bold tracking-tight text-white">{CONTENT.success.title}</h1>
 diff --git a/src/screens/index.ts b/src/screens/index.ts
 index 1cbbaea..6e19384 100644
 --- a/src/screens/index.ts

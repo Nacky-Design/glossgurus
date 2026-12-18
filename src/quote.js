@@ -13,7 +13,7 @@ export function initQuote(services, imageFiles, { beforeOpen, defaultService = '
   const optionList = options.querySelector('.quote-option-list');
   const service = form.elements.service;
   const serviceField = form.querySelector('.quote-service-field');
-  const contactTitle = form.querySelector('.quote-contact-title');
+  const contactTitle = form.querySelector('#quote-contact-title');
   const email = form.querySelector('.quote-email');
   const hint = form.querySelector('.quote-hint');
   const car = form.elements.car;
@@ -21,6 +21,7 @@ export function initQuote(services, imageFiles, { beforeOpen, defaultService = '
   let activeDetail;
   let activeSelection;
   let activeOrder;
+  let returnFocusTo;
 
   for (const [id, entry] of services) service.add(new Option(entry.title, id));
 
@@ -40,7 +41,8 @@ export function initQuote(services, imageFiles, { beforeOpen, defaultService = '
   function resetDraft() {
     email.hidden = true;
     email.removeAttribute('href');
-    hint.textContent = 'Форма подготовит письмо для отправки в студию.';
+    hint.textContent = '';
+    hint.hidden = true;
   }
 
   function renderOption(option) {
@@ -73,11 +75,12 @@ export function initQuote(services, imageFiles, { beforeOpen, defaultService = '
     return label;
   }
 
-  function openQuote({ serviceId = defaultService, detail, selection, order } = {}) {
+  function openQuote({ serviceId = defaultService, detail, selection, order, opener } = {}) {
     if (dialog.open || typeof dialog.showModal !== 'function') return;
     beforeOpen?.();
 
     activeDetail = detail;
+    returnFocusTo = opener;
     activeSelection = selection ? { serviceId, lines: [...selection.lines] } : null;
     if (order) car.value = order.vehicle;
     else if (activeOrder) car.value = '';
@@ -87,8 +90,8 @@ export function initQuote(services, imageFiles, { beforeOpen, defaultService = '
     const hasDetail = Boolean(detail);
     dialog.toggleAttribute('data-direction-form', hasDetail);
     title.textContent = detail?.title ?? 'Запросить расчёт';
-    description.hidden = !hasDetail && !activeSelection && !activeOrder;
-    description.textContent = formatRussianText(detail?.description ?? selection?.summary ?? (order ? 'Мастер оценит выбранные работы и согласует стоимость.' : ''));
+    description.hidden = !activeSelection && !activeOrder;
+    description.textContent = formatRussianText(selection?.summary ?? (order ? 'Мастер оценит выбранные работы и согласует стоимость.' : ''));
     contactTitle.hidden = !hasDetail;
     options.hidden = !hasDetail;
     optionList.replaceChildren(...(detail?.options ?? []).map(renderOption));
@@ -141,6 +144,10 @@ export function initQuote(services, imageFiles, { beforeOpen, defaultService = '
   restoreQuote();
 
   dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => {
+    returnFocusTo?.focus({ preventScroll: true });
+    returnFocusTo = undefined;
+  });
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
   });
@@ -173,7 +180,8 @@ export function initQuote(services, imageFiles, { beforeOpen, defaultService = '
 
     email.href = 'mailto:tinting-msk@yandex.ru?subject=' + encodeURIComponent('Запрос расчёта · GlossGurus') + '&body=' + encodeURIComponent(message.join('\n'));
     email.hidden = false;
-    hint.textContent = 'Черновик готов. Откройте его в почте и отправьте письмо.';
+    hint.hidden = false;
+    hint.textContent = 'Письмо готово.';
     email.focus();
   });
 

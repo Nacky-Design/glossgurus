@@ -243,7 +243,7 @@ export function initPicker(shell, {
   }
 
   function write(orderDraft) {
-    if (!writeOrder(orderDraft)) status.textContent = 'Черновик доступен на этой странице. Сохранение в браузере отключено.';
+    if (!writeOrder(orderDraft)) status.textContent = 'Выбранные услуги доступны, пока открыта эта страница.';
   }
 
   function selectGoal(id) {
