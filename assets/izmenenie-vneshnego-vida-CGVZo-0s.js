@@ -1,7 +1,7 @@
 const e=`<section class="vinyl service-composition service-composition--configurator" id="vinyl" aria-labelledby="vinyl-title">
       <figure class="vinyl-preview service-media-preview" id="vinyl-preview">
         <div class="vinyl-frame service-media-frame">
-          <img src="/assets/hero/m4-film.jpg" alt="Автомобиль в студии GlossGurus" width="1280" height="720" fetchpriority="high">
+          <img src="/assets/car-zones/front.webp" alt="Зелёная BMW M4 до оклейки" width="1280" height="720" fetchpriority="high">
         </div>
         <figcaption class="service-media-caption" hidden>
           <span class="vinyl-result" hidden></span>

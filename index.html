@@ -6,14 +6,14 @@
   <meta name="description" content="GlossGurus — студия детейлинга в Москве. Защита кузова, полировка и уход за салоном.">
   <title>GlossGurus — студия детейлинга в Москве</title>
   <link rel="icon" href="/glossgurus/assets/brand/glossgurus-original.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="/glossgurus/assets/home-CvXwJbec.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/home-DVM-Hf2A.js"></script>
   <link rel="modulepreload" crossorigin href="/glossgurus/assets/order-store-Dl9GfFJ2.js">
-  <link rel="modulepreload" crossorigin href="/glossgurus/assets/service-showcase-C4zngPUv.js">
+  <link rel="modulepreload" crossorigin href="/glossgurus/assets/service-showcase-mQPoZDPw.js">
   <link rel="modulepreload" crossorigin href="/glossgurus/assets/navigation-BU6ViLuT.js">
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-showcase-AurLnRt0.css">
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-showcase-D3qkHD13.css">
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/navigation-prO-uxbs.css">
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/home-R1buBYmq.css">
-<meta name="glossgurus-revision" content="41aaa478ecada7b349abd8032f92c71328d2cb3f">
+<meta name="glossgurus-revision" content="db842634b51ff98f3c263f8a0e49fe16e919f9cc">
 </head>
 <body>
   <header class="site-header">
@@ -234,10 +234,6 @@
         <div class="works-head" data-reveal>
           <h2 class="section-title" id="works-title">Наши работы</h2>
           <div class="works-head-actions">
-            <div class="works-view" role="group" aria-label="Вид галереи" hidden>
-              <button class="button" type="button" data-works-view="video" aria-controls="works-film" aria-pressed="false">Видео</button>
-              <button class="button" type="button" data-works-view="photos" aria-controls="works-photos" aria-pressed="true">Фото</button>
-            </div>
             <div class="works-arrows">
               <button class="button button-outline" type="button" data-work-step="-1" aria-label="Предыдущий кадр"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
               <span id="work-count" aria-live="polite"></span>
@@ -245,7 +241,9 @@
             </div>
           </div>
         </div>
-        <div class="works-film" id="works-film" hidden>
+      </div>
+      <template id="works-film-template">
+        <div class="works-film" id="works-film">
           <div class="works-screen">
             <video id="works-video" playsinline muted preload="none" poster="/glossgurus/assets/works/glossgurus-poster.webp" aria-label="Видео работ GlossGurus">
               <source src="/glossgurus/assets/works/glossgurus-horizontal.webm" type='video/webm; codecs="vp9, opus"'>
@@ -270,8 +268,8 @@
             </button>
           </div>
         </div>
-      </div>
-      <div id="works-photos" role="region" aria-label="Фотографии работ" aria-roledescription="карусель">
+      </template>
+      <div id="works-gallery" role="region" aria-label="Видео и фотографии работ" aria-roledescription="карусель">
         <div class="works-gesture" data-reveal="media">
           <div class="works-track" id="work-track" aria-label="Кадры галереи" tabindex="0"></div>
         </div>

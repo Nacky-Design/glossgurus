@@ -1,6 +1,6 @@
 const e=`<section class="service-composition service-composition--configurator" id="interior-film-parts" aria-label="Подбор защиты деталей салона">
-      <figure class="service-media-preview service-media-frame service-media-photo">
-        <img src="/assets/photos/interior-film.webp" width="640" height="603" fetchpriority="high" alt="Мастер укладывает прозрачную плёнку на глянцевый пластик центральной консоли">
+      <figure class="service-media-preview service-media-frame service-media-photo" data-service-car-preview>
+        <img src="/assets/car-zones/front.webp" width="1280" height="720" fetchpriority="high" alt="Зелёная BMW M4">
       </figure>
 
       <form class="service-settings" id="interior-film-config" aria-labelledby="interior-film-title" hidden>

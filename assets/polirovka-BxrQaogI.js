@@ -1,6 +1,6 @@
 const e=`<section class="service-composition service-composition--configurator" id="polish-goal" aria-label="Подбор полировки кузова">
-      <figure class="service-media-preview service-media-frame service-media-photo">
-        <img src="/assets/photos/polish.webp" width="640" height="603" fetchpriority="high" alt="Мастер полирует серое крыло автомобиля машинкой в студии">
+      <figure class="service-media-preview service-media-frame service-media-photo" data-service-car-preview>
+        <img src="/assets/car-zones/front.webp" width="1280" height="720" fetchpriority="high" alt="Зелёная BMW M4">
       </figure>
 
       <form class="service-settings" id="polish-config" aria-labelledby="polish-title" hidden>

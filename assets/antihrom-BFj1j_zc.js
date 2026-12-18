@@ -1,6 +1,6 @@
 const e=`<section class="service-composition service-composition--configurator" id="dechrome-config" aria-label="Подбор антихрома">
-      <figure class="service-media-preview service-media-frame service-media-photo">
-        <img src="/assets/photos/dechrome.webp" width="621" height="621" fetchpriority="high" alt="Мастер укладывает чёрную плёнку на окантовку боковых стёкол">
+      <figure class="service-media-preview service-media-frame service-media-photo" data-service-car-preview>
+        <img src="/assets/car-zones/front.webp" width="1280" height="720" fetchpriority="high" alt="Зелёная BMW M4">
       </figure>
 
       <form class="dechrome-config service-settings" aria-labelledby="dechrome-title" hidden>
