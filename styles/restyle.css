@@ -51,9 +51,8 @@
 }
 .vinyl-extra { display: flex; align-items: center; gap: var(--gg-s2); min-height: var(--gg-hotspot-target); cursor: pointer; }
 .vinyl-extra input { width: var(--gg-s5); height: var(--gg-s5); margin: 0; accent-color: var(--action-red); }
-.vinyl-dechrome-link { display: inline-flex; align-items: center; gap: var(--gg-s2); min-height: var(--gg-hotspot-target); font-weight: 600; }
-.vinyl-dechrome-link:hover { color: var(--action-red); }
-.vinyl-dechrome-state { padding-block: var(--gg-s2); overflow-wrap: anywhere; }
+.vinyl-dechrome { gap: 0; }
+.vinyl-dechrome-note { padding-inline-start: calc(var(--gg-s5) + var(--gg-s2)); color: var(--gg-muted); }
 .vinyl-reset {
   justify-self: start;
   min-height: var(--gg-hotspot-target);
