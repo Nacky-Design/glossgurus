@@ -1,20 +1,14 @@
 const e=`<section class="service-composition service-composition--configurator" id="coverage" aria-labelledby="coverage-title">
       <figure class="coverage-visual service-media-preview service-media-frame">
         <img src="/assets/car-zones/front.webp" width="1280" height="720" fetchpriority="high" alt="Зелёная BMW M4 CSL">
-        <figcaption><span class="coverage-key">Зона оклейки</span></figcaption>
       </figure>
       <form class="protection-config service-settings" aria-labelledby="coverage-title" hidden>
         <h2 class="config-title" id="coverage-title">Варианты защиты кузова</h2>
         <fieldset class="coverage-body service-option-group">
   <legend>Защита кузова</legend>
   <div class="coverage-options service-option-grid"></div>
-  <div class="coverage-details" id="coverage-details">
-    <p class="coverage-description" aria-live="polite"></p>
-    <ul class="coverage-parts" aria-label="Зоны в пакете"></ul>
-  </div>
-  <fieldset class="coverage-zones service-option-group" aria-describedby="coverage-zones-note" disabled>
-    <legend>Детали кузова</legend>
-    <p class="service-settings-note" id="coverage-zones-note">Доступны при выборе «Отдельные детали».</p>
+  <fieldset class="coverage-zones service-option-group" disabled>
+    <legend>Зоны кузова</legend>
     <div class="coverage-zone-options service-option-grid service-option-grid--pair service-option-grid--zones"></div>
   </fieldset>
 </fieldset>
