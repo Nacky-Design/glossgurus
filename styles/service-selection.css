@@ -16,12 +16,6 @@
   border-radius: var(--gg-radius-md);
   background: var(--mist);
 }
-.service-selection-photo figcaption {
-  padding-block: 11px;
-  border-bottom: 1px solid var(--rule);
-  color: var(--gg-muted);
-  font-size: var(--gg-fs-small);
-}
 .service-selection-form h2 { margin-block-end: clamp(14px, 1.4vw, 24px); }
 .service-selection-options {
   min-width: 0;

@@ -19,7 +19,6 @@ const request = form.querySelector('.glass-request');
 const photo = document.querySelector('.glass-photo');
 const diagram = createCarZonePreview('front', options.map(option => option.value));
 photo.querySelector('img').replaceWith(diagram.element);
-photo.querySelector('figcaption').textContent = 'Схема зон защиты. Панорама обозначена на крыше.';
 
 let committed = readProtection();
 

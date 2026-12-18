@@ -27,11 +27,13 @@ const studioFields = {
   mapWidget,
 };
 const htmlEntities = { '&': '&amp;', '"': '&quot;', '<': '&lt;', '>': '&gt;' };
+const escapeHtml = value => String(value).replace(/[&"<>]/g, char => htmlEntities[char]);
 
 const { services } = JSON.parse(readFileSync(resolve(root, 'content/services-candidate.json'), 'utf8'));
 const servicePages = services
   .filter(service => service.path_is_live)
   .map(service => [service.id, resolve(root, '.' + service.planned_path, 'index.html')]);
+const serviceIdByPage = new Map(servicePages.map(([id, page]) => [page, id]));
 
 export default defineConfig({
   appType: 'mpa',
@@ -53,15 +55,26 @@ export default defineConfig({
       order: 'pre',
       handler(html, { filename }) {
         const homePrefix = filename === home ? '' : '%BASE_URL%';
-        const page = html.replace(/<!-- shared:(header|footer|quote) -->/g, (_, part) =>
-          readFileSync(resolve(root, 'templates', part + '.html'), 'utf8').trimStart().replaceAll('%%HOME%%', homePrefix))
-          .replace('<!-- shared:carkviz-banner -->', () => filename === home ? '' : readFileSync(resolve(root, 'templates/carkviz-banner.html'), 'utf8').trimStart())
+        const hasBanner = html.includes('<!-- shared:carkviz-banner -->');
+        const page = html.replace(/<!-- shared:(header|footer|quote) -->/g, (_, part) => {
+          const template = readFileSync(resolve(root, 'templates', part + '.html'), 'utf8').trimStart().replaceAll('%%HOME%%', homePrefix);
+          return part === 'footer' && hasBanner ? template.replace('<!-- shared:carkviz-banner -->', '') : template;
+        })
+          .replace('<!-- shared:service-process -->', () => {
+            const items = JSON.parse(readFileSync(resolve(root, 'content/service-process.json'), 'utf8'));
+            const process = items[serviceIdByPage.get(filename)];
+            if (!process) throw new Error('Missing service process in ' + filename);
+            const steps = process.steps.map(step => `<li><h3>${escapeHtml(step.title)}</h3><p>${escapeHtml(step.text)}</p></li>`);
+            return readFileSync(resolve(root, 'templates/service-process.html'), 'utf8').trimStart()
+              .replace(/%%(\w+)%%/g, (_, field) => field === 'steps' ? steps.join('\n          ') : escapeHtml(process[field]));
+          })
+          .replace('<!-- shared:carkviz-banner -->', () => readFileSync(resolve(root, 'templates/carkviz-banner.html'), 'utf8').trimStart())
           .replace(/<!-- shared:(carkviz-action|carkviz-dialog) -->/g, (_, part) => readFileSync(resolve(root, 'templates', part + '.html'), 'utf8').trimStart())
           .replaceAll('<!-- shared:picker -->', () => readFileSync(resolve(root, 'templates/picker.html'), 'utf8').trimStart())
           .replaceAll('%%CONTACTS_CURRENT%%', filename === contacts ? ' aria-current="page"' : '')
           .replace(/%%STUDIO_(\w+)%%/g, (_, field) => {
             if (!Object.hasOwn(studioFields, field)) throw new Error('Unknown studio field ' + field);
-            return studioFields[field].replace(/[&"<>]/g, char => htmlEntities[char]);
+            return escapeHtml(studioFields[field]);
           });
         return filename.includes('/ui-kit/') ? page : formatHtmlText(page);
       },

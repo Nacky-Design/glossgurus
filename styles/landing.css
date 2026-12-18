@@ -32,6 +32,9 @@
 .landing-steps { background: var(--mist); }
 .landing-steps .gg-workshop-media { aspect-ratio: 3 / 2; }
 .landing-steps img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 700px) {
+  .landing-steps .gg-workshop-copy { display: block; }
+}
 .config-title {
   font: var(--display-weight) clamp(23px, 2.2vw, 42px)/1.12 var(--display-font);
   letter-spacing: var(--display-tracking);
