@@ -28,23 +28,43 @@
   display: grid;
   grid-column: 2;
   grid-row: 1;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
   min-block-size: clamp(320px, 24.5vw, 478px);
   border-radius: var(--gg-radius-md);
   background: var(--paper);
+  overflow: hidden;
+}
+
+.gg-about-portrait {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  background: var(--gg-panel);
+}
+
+.gg-about-portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 64%;
 }
 
 .gg-about-quote {
   display: grid;
+  grid-column: 1;
+  grid-row: 1;
   align-content: center;
   gap: clamp(25px, 2.5vw, 48px);
-  padding: clamp(24px, 4.6vw, 88px);
+  padding: clamp(24px, 3.2vw, 60px);
 }
 
 .gg-about-quote blockquote { margin: 0; }
 .gg-about-quote blockquote p {
   max-width: 24ch;
   color: var(--ink);
-  font-size: clamp(29px, 3.36vw, 64px);
+  font-size: clamp(23px, 2.3vw, 44px);
   font-weight: 600;
   line-height: 1.11;
   letter-spacing: -.045em;
@@ -86,6 +106,13 @@
 .gg-about-commitments svg { width: 100%; margin-block-start: .06em; color: var(--gg-brand-red); }
 .gg-about-consultation > p { margin-top: var(--gg-s6); max-width: 46ch; font-size: var(--gg-fs-body); }
 .gg-about-actions { display: flex; flex-wrap: wrap; gap: var(--gg-s2); margin-top: var(--gg-s6); }
+.gg-about-messengers { display: flex; gap: var(--gg-s2); }
+.gg-about-messengers .button:disabled {
+  border-color: var(--rule);
+  background: transparent;
+  opacity: .6;
+  cursor: default;
+}
 
 .gg-about-benefits {
   display: grid;
@@ -120,7 +147,9 @@
   .gg-about-title { --section-title-size: clamp(21px, 6.1vw, 38px); }
   .gg-about-title em { margin-top: var(--gg-s3); }
   .gg-about-intro { gap: var(--gg-s6); }
-  .gg-about-founder { min-block-size: 0; }
+  .gg-about-founder { grid-template-columns: minmax(0, 1fr); min-block-size: 0; }
+  .gg-about-portrait, .gg-about-quote { grid-column: 1; grid-row: auto; }
+  .gg-about-portrait { aspect-ratio: 4 / 3; }
   .gg-about-quote { gap: var(--gg-s5); padding: var(--gg-s6) var(--gg-s5); }
   .gg-about-quote blockquote p { font-size: clamp(24px, 6.7vw, 35px); }
   .gg-about-consultation { padding-block: var(--gg-s4) 0; }

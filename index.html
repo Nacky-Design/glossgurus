@@ -136,6 +136,9 @@
 
       <div class="gg-about-intro" data-reveal>
         <figure class="gg-about-founder">
+          <div class="gg-about-portrait">
+            <img src="/assets/studio/founder-portrait.webp" width="640" height="720" alt="Основатель GlossGurus в студии" loading="lazy" decoding="async">
+          </div>
           <figcaption class="gg-about-quote">
             <blockquote><p>«К нам возвращаются. Это не случайность&nbsp;— это наша цель!»</p></blockquote>
             <p class="gg-about-founder-name"><strong>Баграт</strong><span>Основатель GlossGurus</span></p>
@@ -159,7 +162,14 @@
           <p>Мы заранее согласовываем материалы и стоимость работ, контролируем их качество и остаёмся на связи после выдачи автомобиля.</p>
           <div class="gg-about-actions">
             <a class="button button-primary" href="mailto:%%STUDIO_email%%" data-quote>Получить консультацию <span aria-hidden="true">→</span></a>
-            <a class="button button-outline" href="%%STUDIO_telegramLink%%" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <div class="gg-about-messengers" role="group" aria-label="Мессенджеры">
+              <a class="button button-outline messenger-button" href="%%STUDIO_telegramLink%%" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram" title="Telegram">
+                <img src="/assets/brand/telegram-pixel.svg" width="20" height="20" alt="">
+              </a>
+              <button class="button button-outline messenger-button" type="button" disabled aria-label="MAX — ссылка уточняется" title="Ссылка на MAX уточняется">
+                <img src="/assets/brand/max.svg" width="20" height="20" alt="">
+              </button>
+            </div>
           </div>
         </div>
       </div>
