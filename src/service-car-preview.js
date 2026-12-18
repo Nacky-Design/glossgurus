@@ -95,23 +95,10 @@ function checked(form, name) {
   return [...form.querySelectorAll(`input[name="${name}"]:checked`)].map(input => input.value);
 }
 
-export function initServiceCarPreview(form, serviceId) {
-  const preview = previews[serviceId];
-  const labeledMarkers = serviceId === 'maintenance';
-  const figure = form.closest('section').querySelector('[data-service-car-preview]');
-  const originalImage = figure.querySelector('img');
-  const original = originalImage.src;
-  const zones = preview.zones ?? [];
-  const diagram = createCarZonePreview('front', zones);
-  const image = diagram.element.querySelector('img');
-  const glossFrame = new URL('../vinyl/green-gloss.webp', original).href;
-  diagram.element.removeAttribute('aria-hidden');
-  image.alt = originalImage.alt;
-  originalImage.replaceWith(diagram.element);
-
+export function initServiceCarStatus(figure, entries, labeledMarkers = false) {
   const summary = document.createElement('figcaption');
   summary.className = 'service-car-status';
-  const icons = new Map(Object.entries(preview.icons).map(([id, [symbol, label]]) => {
+  const icons = new Map(Object.entries(entries).map(([id, [symbol, label]]) => {
     const marker = document.createElement('span');
     marker.className = 'service-car-marker';
     marker.title = label;
@@ -132,11 +119,7 @@ export function initServiceCarPreview(form, serviceId) {
   summary.append(announce);
   figure.append(summary);
 
-  function render() {
-    const { zones: active = {}, icons: selected = [], gloss } = preview.selection(form);
-    const frame = gloss ? glossFrame : original;
-    if (image.src !== frame) image.src = frame;
-    for (const zone of zones) diagram.show(zone, active[zone] ?? 0);
+  return function showStatus(selected) {
     for (const [id, marker] of icons) {
       const enabled = selected.includes(id);
       marker.hidden = !enabled;
@@ -145,6 +128,30 @@ export function initServiceCarPreview(form, serviceId) {
     const labels = selected.filter(id => icons.has(id)).map(id => icons.get(id).title).join(', ');
     if (announce.textContent !== labels) announce.textContent = labels;
     if (labeledMarkers) summary.hidden = !labels;
+  };
+}
+
+export function initServiceCarPreview(form, serviceId) {
+  const preview = previews[serviceId];
+  const labeledMarkers = serviceId === 'maintenance';
+  const figure = form.closest('section').querySelector('[data-service-car-preview]');
+  const originalImage = figure.querySelector('img');
+  const original = originalImage.src;
+  const zones = preview.zones ?? [];
+  const diagram = createCarZonePreview('front', zones);
+  const image = diagram.element.querySelector('img');
+  const glossFrame = new URL('../vinyl/green-gloss.webp', original).href;
+  diagram.element.removeAttribute('aria-hidden');
+  image.alt = originalImage.alt;
+  originalImage.replaceWith(diagram.element);
+  const showStatus = initServiceCarStatus(figure, preview.icons, labeledMarkers);
+
+  function render() {
+    const { zones: active = {}, icons: selected = [], gloss } = preview.selection(form);
+    const frame = gloss ? glossFrame : original;
+    if (image.src !== frame) image.src = frame;
+    for (const zone of zones) diagram.show(zone, active[zone] ?? 0);
+    showStatus(selected);
   }
 
   if (!labeledMarkers) {

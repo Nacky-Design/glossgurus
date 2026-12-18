@@ -1,15 +1,25 @@
 import '../styles/coverage.css';
 import { bodyZoneOpacity, createCarZonePreview, detailZoneOpacity } from './car-zone-preview.js';
 import {
-  bodyProtectionZones, coverageVariants, describeGlassZones, protectionCoverage,
+  bodyProtectionZones, coverageVariants, protectionCoverage,
   protectionPackage, protectionQuote, readProtection, saveProtection,
 } from './protection-selection.js';
 import { actionLabel, finishSelection, fromPicker } from './selection-entry.js';
+import { initServiceCarStatus } from './service-car-preview.js';
 import { initServicePage } from './service-page.js';
-import { formatRussianText } from './typography.js';
 
 const custom = { id: 'custom', title: 'Отдельные детали' };
 const glassOnly = { id: 'none', title: 'Без защиты кузова' };
+const packageZoneLabels = {
+  'front-pillars': 'Передние стойки',
+  'roof-leading-edge': 'Кромка крыши',
+  'front-section': 'Передняя часть',
+  doors: 'Двери',
+  'rear-fenders': 'Задние крылья',
+  'rear-bumper': 'Задний бампер',
+  'roof-and-pillars': 'Крыша и стойки',
+  'trunk-lid': 'Крышка багажника',
+};
 
 function checked(options) {
   return options.filter(input => input.checked).map(input => input.value);
@@ -25,43 +35,37 @@ export function initProtectionForm(serviceId) {
   const form = document.querySelector('.protection-config');
   form.querySelector(':scope > fieldset > legend').className = 'sr-only';
   const controls = form.querySelector('.coverage-options');
-  const details = form.querySelector('.coverage-details');
-  const description = form.querySelector('.coverage-description');
-  const parts = form.querySelector('.coverage-parts');
   const zonePicker = form.querySelector('.coverage-zones');
+  const zoneTitle = zonePicker.querySelector('legend');
   const zoneOptions = form.querySelector('.coverage-zone-options');
-  const zoneNote = form.querySelector('#coverage-zones-note');
   const headlightsNote = form.querySelector('#glass-headlights-note');
   const request = form.querySelector('.config-action');
   const glassOptions = [...form.querySelectorAll('[name="zone"]')];
   const headlights = glassOptions.find(input => input.value === 'headlights');
 
-  const bodyOptions = Object.entries(bodyProtectionZones).map(([id, title]) => {
-    const label = document.createElement('label');
-    label.className = 'service-choice';
-    const input = document.createElement('input');
-    input.type = 'checkbox';
-    input.value = id;
-    label.append(input, title);
-    zoneOptions.append(label);
-    return input;
-  });
   const previewZones = new Set([
     ...Object.keys(bodyProtectionZones),
     ...coverageVariants.flatMap(variant => variant.previewZones),
     ...glassOptions.map(input => input.value),
   ]);
-  const visual = form.closest('section').querySelector('.service-media-frame > img');
+  const figure = form.closest('section').querySelector('.service-media-frame');
+  const visual = figure.querySelector('img');
   const diagram = createCarZonePreview('front', previewZones);
   diagram.element.removeAttribute('aria-hidden');
-  diagram.element.querySelector('img').alt = visual.alt;
+  diagram.element.querySelector('img').alt = 'Зелёная BMW M4 CSL';
   visual.replaceWith(diagram.element);
+  const showStatus = initServiceCarStatus(figure, {
+    body: ['shield', 'Защита кузова'],
+    glass: ['glass', 'Защита стёкол'],
+    headlights: ['headlights', 'Защита фар'],
+  });
 
   const variants = [...coverageVariants, custom];
   if (!bodyPage) variants.push(glassOnly);
   const fallback = bodyPage ? protectionPackage('risk-areas') : glassOnly;
   let variant;
   let committed;
+  let bodyZones = [];
 
   const variantButtons = variants.map(option => {
     const button = document.createElement('button');
@@ -80,7 +84,7 @@ export function initProtectionForm(serviceId) {
   function readSelection() {
     return {
       packageId: protectionPackage(variant.id)?.id ?? '',
-      bodyZones: variant === custom ? checked(bodyOptions) : [],
+      bodyZones: variant === custom ? bodyZones : [],
       zones: checked(glassOptions),
     };
   }
@@ -97,25 +101,41 @@ export function initProtectionForm(serviceId) {
       const opacity = selectedGlass.has(zone) ? .68 : selectedBody.has(zone) ? bodyOpacity : 0;
       diagram.show(zone, opacity);
     }
+    showStatus([
+      coverage && 'body',
+      (selectedGlass.has('windshield') || selectedGlass.has('panorama')) && 'glass',
+      (selectedGlass.has('headlights') || choice.bodyZones.includes('headlights')) && 'headlights',
+    ]);
     headlights.disabled = headlightsIncluded;
-    const { note } = describeGlassZones(['headlights'], coverage);
-    headlightsNote.textContent = note || 'Защита наружной поверхности оптики';
+    headlightsNote.textContent = headlightsIncluded ? 'Уже входят в защиту кузова'
+      : coverage?.headlightScope === 'review' ? 'Мастер уточнит, входит ли защита фар в пакет' : 'Защита наружной поверхности оптики';
     request.disabled = variant === custom && !choice.bodyZones.length;
     request.firstElementChild.textContent = actionLabel(coverage || choice.zones.length ? 'Запросить расчёт' : 'Запросить консультацию');
+  }
+
+  function showZoneGrid(option) {
+    const included = new Set(option.zoneIds ?? option.previewZones);
+    const grouped = new Set(option.groupedZones);
+    const selectable = Object.keys(bodyProtectionZones).filter(id => !included.has(id) && !grouped.has(id));
+    zonePicker.disabled = option !== custom;
+    zoneTitle.textContent = option === custom ? 'Выберите детали' : included.size ? 'Что входит в пакет' : 'Зоны кузова';
+    zoneOptions.replaceChildren(...[...included, ...selectable].map(id => {
+      const label = document.createElement('label');
+      label.className = 'service-choice';
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      input.name = 'bodyZone';
+      input.value = id;
+      input.checked = option === custom ? bodyZones.includes(id) : included.has(id);
+      label.append(input, bodyProtectionZones[id] ?? packageZoneLabels[id]);
+      return label;
+    }));
   }
 
   function showVariant(option) {
     variant = option;
     for (const button of variantButtons) button.setAttribute('aria-pressed', String(button.dataset.variant === option.id));
-    zonePicker.disabled = option !== custom;
-    zoneNote.textContent = zonePicker.disabled ? 'Доступны при выборе «Отдельные детали».' : 'Отметьте нужные детали.';
-    details.hidden = !option.description;
-    description.textContent = formatRussianText(option.description ?? '');
-    parts.replaceChildren(...(option.parts ?? []).map(part => {
-      const item = document.createElement('li');
-      item.textContent = part;
-      return item;
-    }));
+    showZoneGrid(option);
     render();
   }
 
@@ -125,7 +145,7 @@ export function initProtectionForm(serviceId) {
       protectionPreview: {
         base: JSON.stringify(committed),
         variant: variant.id,
-        bodyZones: checked(bodyOptions),
+        bodyZones,
         zones: checked(glassOptions),
       },
     }, '');
@@ -143,12 +163,15 @@ export function initProtectionForm(serviceId) {
     } else if (!protectionPreview && glassPreview?.base === JSON.stringify(committed.zones)) {
       draft.zones = glassPreview.zones;
     }
-    restoreOptions(bodyOptions, draft.bodyZones);
+    bodyZones = draft.bodyZones;
     restoreOptions(glassOptions, draft.zones);
     showVariant(variants.find(option => option.id === draft.variant) ?? fallback);
   }
 
-  form.addEventListener('change', () => {
+  form.addEventListener('change', ({ target }) => {
+    if (target.name === 'bodyZone') {
+      bodyZones = [...zoneOptions.querySelectorAll('input:checked')].map(input => input.value);
+    }
     render();
     remember();
   });

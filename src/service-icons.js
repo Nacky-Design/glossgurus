@@ -5,6 +5,7 @@ const serviceIcons = {
   seat: '<path d="M8 4a2 2 0 1 1 4 0v2a2 2 0 1 1-4 0Zm-1 6 2 5h7a3 3 0 0 1 3 3v2H9a2 2 0 0 1-2-2l-2-6a1.6 1.6 0 0 1 2-2Z"/><path d="M5 20h15"/>',
   car: '<path d="M3 16v3m18-3v3M4 11l1.6-4.4A2 2 0 0 1 7.5 5h9a2 2 0 0 1 1.9 1.6L20 11M3 17h18v-4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2Zm3-3h2m8 0h2"/>',
   glass: '<path d="m5 5-3 13h20L19 5H5Z"/><path d="m6 15 5-6m3 5 3-3"/>',
+  headlights: '<path d="M13 5h-2a7 7 0 0 0 0 14h2V5Zm4 3 4-2m-4 6h5m-5 4 4 2"/>',
   palette: '<path d="M12 3a9 9 0 0 0 0 18h1a2 2 0 0 0 1.4-3.4 1.5 1.5 0 0 1 1-2.6H18a3 3 0 0 0 3-3 9 9 0 0 0-9-9Z"/><path d="M7 10h.01M10 7h.01M15 7h.01M18 11h.01" stroke-width="2.6"/>',
   trim: '<path d="M8 4h9l3 5v5l-6 6H7l-3-3v-7Z"/><path d="m3 21 18-18"/>',
   drop: '<path d="M12 3c-2.5 3.7-6 7.3-6 11a6 6 0 1 0 12 0c0-3.7-3.5-7.3-6-11Z"/><path d="M9 15a3 3 0 0 0 3 3"/>',
