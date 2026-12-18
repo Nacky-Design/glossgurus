@@ -2,8 +2,6 @@ export function initWorksVideo() {
   const works = document.querySelector('#works');
   const intro = document.querySelector('.intro');
   const film = works.querySelector('#works-film');
-  if (!film) return;
-  const slide = film.closest('.work-frame');
   const video = film.querySelector('video');
   if (matchMedia('(max-width: 900px)').matches) {
     const compactSource = document.createElement('source');
@@ -15,6 +13,12 @@ export function initWorksVideo() {
   const fallbackSource = video.querySelector('source[src]:last-of-type');
   if (!video.hasAttribute('src') && !fallbackSource) return;
 
+  const gallery = works.querySelector('#works-photos');
+  const switcher = works.querySelector('.works-view');
+  const modes = switcher.querySelectorAll('[data-works-view]');
+  const arrows = works.querySelectorAll('[data-work-step]');
+  const count = works.querySelector('#work-count');
+  let photoCount = count.textContent;
   const playButton = film.querySelector('[data-film-play]');
   const playIcon = playButton.querySelector('[data-film-play-icon]');
   const pauseIcon = playButton.querySelector('[data-film-pause-icon]');
@@ -38,13 +42,16 @@ export function initWorksVideo() {
   }
 
   function syncPlayback() {
-    if (!inView || !slide.hasAttribute('data-active') || document.hidden || !intro.hidden) video.pause();
+    if (!inView || document.hidden || !intro.hidden) video.pause();
     else if (!pausedByUser && video.paused) play();
   }
 
   function syncViewport() {
     viewportFrame = undefined;
-    const { top, bottom, height } = slide.getBoundingClientRect();
+    if (film.hidden) return;
+    const top = film.parentElement.getBoundingClientRect().top + film.offsetTop;
+    const height = film.offsetHeight;
+    const bottom = top + height;
     if (!height) return;
 
     const viewport = window.innerHeight;
@@ -67,6 +74,24 @@ export function initWorksVideo() {
 
   function scheduleViewportSync() {
     if (viewportFrame === undefined) viewportFrame = requestAnimationFrame(syncViewport);
+  }
+
+  function show(mode) {
+    const showVideo = mode === 'video';
+    if (works.dataset.worksMode === 'photos' || !works.dataset.worksMode) photoCount = count.textContent;
+    works.dataset.worksMode = mode;
+    film.hidden = !showVideo;
+    gallery.hidden = showVideo;
+    for (const button of modes) button.setAttribute('aria-pressed', String(button.dataset.worksView === mode));
+    for (const button of arrows) button.disabled = showVideo;
+    count.textContent = showVideo ? '01 / 01' : photoCount;
+    if (showVideo) {
+      scheduleViewportSync();
+    } else {
+      inView = false;
+      pausedByUser = false;
+      syncPlayback();
+    }
   }
 
   function formatTime(elapsed) {
@@ -92,6 +117,7 @@ export function initWorksVideo() {
     updatePosition();
   }
 
+  for (const button of modes) button.addEventListener('click', () => show(button.dataset.worksView));
   for (const button of seekButtons) button.addEventListener('click', () => seek(video.currentTime + Number(button.dataset.filmSeek)));
   progress.addEventListener('input', () => seek(progress.valueAsNumber));
   soundButton.addEventListener('click', () => { video.muted = !video.muted; });
@@ -108,7 +134,8 @@ export function initWorksVideo() {
   for (const event of ['play', 'pause', 'ended']) video.addEventListener(event, updatePlayButton);
   for (const event of ['durationchange', 'timeupdate', 'seeked']) video.addEventListener(event, updatePosition);
   function showPhotoFallback() {
-    if (slide.hasAttribute('data-active')) works.querySelector('[data-work-select="1"]').click();
+    show('photos');
+    switcher.hidden = true;
   }
   video.addEventListener('error', showPhotoFallback);
   fallbackSource?.addEventListener('error', showPhotoFallback);
@@ -118,9 +145,6 @@ export function initWorksVideo() {
   document.addEventListener('visibilitychange', syncPlayback);
   intro.addEventListener('introcomplete', syncPlayback, { once: true });
   document.fonts.ready.then(scheduleViewportSync);
-  new MutationObserver(() => {
-    film.inert = !slide.hasAttribute('data-active');
-    syncPlayback();
-  }).observe(slide, { attributes: true, attributeFilter: ['data-active'] });
-  scheduleViewportSync();
+  switcher.hidden = false;
+  show('video');
 }

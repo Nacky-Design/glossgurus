@@ -1,0 +1,51 @@
+@media (min-width: 1101px) {
+  .home-page > .site-header {
+    height: 66px;
+    --control-height: 48px;
+    transition: transform var(--gg-t-ui) var(--gg-ease-ui), opacity 280ms ease, translate 360ms var(--gg-ease-ui);
+  }
+  .home-page > .site-header::before {
+    background: rgb(246 248 250 / .8);
+    border-color: rgb(255 255 255 / .65);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 4px 16px rgb(24 31 42 / .09);
+  }
+  .home-page .site-header .wordmark img { max-width: 150px; }
+}
+
+@media (min-width: 1101px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html:has(.home-page[data-hero-stage]:not([data-hero-stage="complete"])) {
+    scrollbar-gutter: auto;
+    scrollbar-width: none;
+  }
+  .home-page[data-hero-stage] .hero { transition: height 580ms var(--gg-ease-ui); }
+  .home-page[data-hero-stage] .hero::after { transition: background-color 380ms ease; }
+  .home-page:is([data-hero-stage="film"], [data-hero-stage="interface"]) .hero { height: 100svh; }
+  .home-page[data-hero-stage="film"] .hero { --hero-tint: .22; }
+
+  .home-page[data-hero-stage] .hero h1 span,
+  .home-page[data-hero-stage] .hero-bottom,
+  .home-page[data-hero-stage] .showcase-intro > *,
+  .home-page[data-hero-stage] #services .service-tabs {
+    transition: opacity 460ms var(--gg-ease-ui), translate 560ms var(--gg-ease-ui);
+  }
+  .home-page[data-hero-stage="film"] > .site-header {
+    opacity: 0;
+    translate: 0 -10px;
+    visibility: hidden;
+  }
+  .home-page[data-hero-stage="film"] :is(.hero h1 span, .hero-bottom),
+  .home-page:is([data-hero-stage="film"], [data-hero-stage="interface"]) .showcase-intro > *,
+  .home-page[data-hero-stage]:not([data-hero-stage="complete"]) #services .service-tabs {
+    opacity: 0;
+    translate: 0 16px;
+    visibility: hidden;
+  }
+
+  .home-page[data-hero-stage] .hero h1 span:nth-child(1) { transition-delay: 140ms; }
+  .home-page[data-hero-stage] .hero h1 span:nth-child(2) { transition-delay: 290ms; }
+  .home-page[data-hero-stage] .hero h1 span:nth-child(3) { transition-delay: 440ms; }
+  .home-page[data-hero-stage] .hero-bottom { transition-delay: 590ms; }
+  .home-page[data-hero-stage] .showcase-intro h2 { transition-delay: 180ms; }
+  .home-page[data-hero-stage] .showcase-intro p { transition-delay: 340ms; }
+}

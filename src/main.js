@@ -2,10 +2,12 @@ import '../styles/site.css';
 import '../styles/navigation.css';
 import '../styles/closing.css';
 import '../styles/studio.css';
+import '../styles/home-entrance.css';
 import './carkviz-dialog.js';
 import './works-gallery.js';
 import { initWorksVideo } from './works-video.js';
 import { initHeroFilm } from './hero-film.js';
+import { initHomeEntrance } from './home-entrance.js';
 import { completeIntro } from './intro.js';
 import { services, imageFiles, servicePageHref } from './services.js';
 import { desktopNavigation, initNavigation } from './navigation.js';
@@ -20,7 +22,6 @@ const serviceCards = $('.service-cards');
 const servicePanel = $('#service-panel');
 const header = $('.site-header');
 const hero = $('.hero');
-const heroActions = $('.hero-bottom');
 const serviceSummary = servicePanel.querySelector('.service-summary');
 resetMobileReloadPosition();
 const initialDirection = history.state?.homeDirection;
@@ -44,13 +45,7 @@ function syncHeader() {
   const fadeDistance = headerHeight * 2.4;
   const fadeEnd = clearance + headerHeight + 34;
   const fadeStart = fadeEnd + fadeDistance;
-  const heroBottom = hero.getBoundingClientRect().bottom;
-  const heroFade = compact ? 0 : easedProgress((fadeStart - heroBottom) / fadeDistance);
   const panelFade = compact ? 0 : easedProgress((fadeStart - servicePanel.getBoundingClientRect().bottom) / fadeDistance);
-  const actionsOpacity = compact ? 1 : Math.min(easedProgress((heroActions.getBoundingClientRect().top - clearance) / 40), 1 - easedProgress(heroFade * 1.8));
-  hero.style.setProperty('--section-handoff', heroFade);
-  hero.style.setProperty('--hero-actions-opacity', actionsOpacity);
-  heroActions.inert = actionsOpacity === 0;
   servicePanel.style.setProperty('--section-handoff', panelFade);
   serviceSummary.inert = panelFade >= .5;
 }
@@ -173,6 +168,7 @@ if (typeof mapDialog.showModal === 'function') {
 }
 
 syncHeader();
+initHomeEntrance(hero, $('.intro'));
 initHeroFilm(hero);
 initWorksVideo();
 initReveals();

@@ -32,7 +32,7 @@ export function initHeroFilm(hero) {
     filmUnavailable = false;
     loadedFilm = name;
     hero.removeAttribute('data-film-visible');
-    video.preload = compact.matches ? 'auto' : 'none';
+    video.preload = 'auto';
     video.replaceChildren(...sources);
     video.load();
   }
@@ -59,7 +59,7 @@ export function initHeroFilm(hero) {
     }
 
     const name = filmName();
-    if (loadedFilm !== name && (compact.matches || intro.hidden)) loadFilm(name);
+    if (loadedFilm !== name) loadFilm(name);
     if (intro.hidden && video.paused && !filmUnavailable) playFilm();
   }
 
