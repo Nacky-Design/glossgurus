@@ -99,6 +99,7 @@
 }
 
 .gg-about-benefits {
+  --benefit-icon-size: clamp(48px, 3.15vw, 60px);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(12px, 1.3vw, 24px);
@@ -117,7 +118,7 @@
   .gg-about-benefits li:hover { background-color: var(--paper); }
 }
 
-.gg-about-benefits svg { width: 40px; height: 40px; color: var(--gg-brand-red); }
+.gg-about-benefits svg { width: var(--benefit-icon-size); height: var(--benefit-icon-size); color: var(--gg-brand-red); }
 .gg-about-benefits p { color: var(--ink); font-size: var(--gg-fs-body); line-height: 1.38; }
 
 .gg-studio-figures {
@@ -133,12 +134,12 @@
   margin: 0;
 }
 
-.gg-about-stats div { display: grid; align-content: start; gap: var(--gg-s2); }
+.gg-about-stats div { display: grid; align-content: start; justify-items: center; gap: var(--gg-s2); text-align: center; }
 .gg-about-stats dt { grid-row: 2; color: var(--gg-border); font-size: var(--gg-fs-body); }
 .gg-about-stats dd {
   grid-row: 1;
   margin: 0;
-  font: var(--display-weight) clamp(28px, 4.5vw, 86px)/1.08 var(--display-font);
+  font: var(--display-weight) clamp(34px, 5.6vw, 108px)/1.08 var(--display-font);
   letter-spacing: var(--display-tracking);
 }
 
@@ -160,11 +161,11 @@
   .gg-about-quote { gap: var(--gg-s5); padding: var(--gg-s6) var(--gg-s3); }
   .gg-about-quote blockquote p { font-size: clamp(24px, 6.7vw, 35px); }
   .gg-about-consultation { padding-block: var(--gg-s4) 0; }
-  .gg-about-benefits { grid-template-columns: minmax(0, 1fr); gap: var(--gg-s3); }
-  .gg-about-benefits li { grid-template-columns: 34px minmax(0, 1fr); align-items: start; padding: var(--gg-s4); }
-  .gg-about-benefits svg { width: 34px; height: 34px; }
+  .gg-about-benefits { --benefit-icon-size: 44px; grid-template-columns: minmax(0, 1fr); gap: var(--gg-s3); }
+  .gg-about-benefits li { grid-template-columns: var(--benefit-icon-size) minmax(0, 1fr); align-items: center; padding: var(--gg-s4); }
   .gg-studio-figures { padding-block: var(--gg-s12); }
-  .gg-about-stats { grid-template-columns: minmax(0, 1fr); gap: var(--gg-s4); }
-  .gg-about-stats div { grid-template-columns: max(104px, 30%) minmax(0, 1fr); align-items: baseline; gap: var(--gg-s3); }
-  .gg-about-stats dt { grid-column: 2; grid-row: 1; }
+  .gg-about-stats { grid-template-columns: minmax(0, 1fr); gap: var(--gg-s5); max-inline-size: 480px; margin-inline: auto; }
+  .gg-about-stats div { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: center; gap: var(--gg-s4); }
+  .gg-about-stats dt { grid-column: 2; grid-row: 1; justify-self: start; text-align: start; }
+  .gg-about-stats dd { font-size: clamp(32px, 8.4vw, 46px); }
 }
