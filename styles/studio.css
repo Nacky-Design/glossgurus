@@ -28,28 +28,20 @@
   display: grid;
   grid-column: 2;
   grid-row: 1;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-  min-block-size: clamp(320px, 24.5vw, 478px);
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
   border-radius: var(--gg-radius-md);
   background: var(--paper);
   overflow: hidden;
 }
 
 .gg-about-portrait {
-  position: relative;
   grid-column: 2;
   grid-row: 1;
+  align-self: center;
   background: var(--gg-panel);
 }
 
-.gg-about-portrait img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 64%;
-}
+.gg-about-portrait img { width: 100%; height: auto; }
 
 .gg-about-quote {
   display: grid;
@@ -57,17 +49,18 @@
   grid-row: 1;
   align-content: center;
   gap: clamp(25px, 2.5vw, 48px);
-  padding: clamp(24px, 3.2vw, 60px);
+  padding: clamp(24px, 3.2vw, 60px) clamp(20px, 2.5vw, 44px);
 }
 
 .gg-about-quote blockquote { margin: 0; }
 .gg-about-quote blockquote p {
   max-width: 24ch;
   color: var(--ink);
+  font-family: var(--display-font);
   font-size: clamp(23px, 2.3vw, 44px);
-  font-weight: 600;
+  font-weight: var(--display-weight);
   line-height: 1.11;
-  letter-spacing: -.045em;
+  letter-spacing: var(--display-tracking);
   text-wrap: balance;
 }
 
@@ -136,9 +129,12 @@
 .gg-about-benefits svg { width: 40px; height: 40px; color: var(--gg-brand-red); }
 .gg-about-benefits p { color: var(--ink); font-size: var(--gg-fs-body); line-height: 1.38; }
 
-@media (max-width: 940px) {
+@media (max-width: 1120px) {
   .gg-about-intro { grid-template-columns: minmax(0, 1fr); }
   .gg-about-founder, .gg-about-consultation { grid-column: 1; grid-row: auto; }
+}
+
+@media (max-width: 940px) {
   .gg-about-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -147,10 +143,9 @@
   .gg-about-title { --section-title-size: clamp(21px, 6.1vw, 38px); }
   .gg-about-title em { margin-top: var(--gg-s3); }
   .gg-about-intro { gap: var(--gg-s6); }
-  .gg-about-founder { grid-template-columns: minmax(0, 1fr); min-block-size: 0; }
+  .gg-about-founder { grid-template-columns: minmax(0, 1fr); }
   .gg-about-portrait, .gg-about-quote { grid-column: 1; grid-row: auto; }
-  .gg-about-portrait { aspect-ratio: 4 / 3; }
-  .gg-about-quote { gap: var(--gg-s5); padding: var(--gg-s6) var(--gg-s5); }
+  .gg-about-quote { gap: var(--gg-s5); padding: var(--gg-s6) var(--gg-s3); }
   .gg-about-quote blockquote p { font-size: clamp(24px, 6.7vw, 35px); }
   .gg-about-consultation { padding-block: var(--gg-s4) 0; }
   .gg-about-benefits { grid-template-columns: minmax(0, 1fr); gap: var(--gg-s3); }
