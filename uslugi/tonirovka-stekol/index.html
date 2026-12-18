@@ -7,17 +7,17 @@
   <meta name="description" content="Сравните тонировку лобового, передних боковых стёкол и задней полусферы на симуляторе GlossGurus. Подбор плёнки и индивидуальный расчёт в Москве.">
   <link rel="icon" href="/glossgurus/assets/brand/glossgurus-original.svg" type="image/svg+xml">
   <script type="module" crossorigin src="/glossgurus/assets/order-store-Dl9GfFJ2.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/service-showcase-BEZWbEdj.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/service-showcase-D7pmDJjV.js"></script>
   <script type="module" crossorigin src="/glossgurus/assets/navigation-BU6ViLuT.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/service-page-D3CZwHRo.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/service-page-CnI86nhT.js"></script>
   <script type="module" crossorigin src="/glossgurus/assets/car-zone-preview-Cp1B1WV2.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/tint-Cp0pBeLg.js"></script>
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-showcase-D3qkHD13.css">
+  <script type="module" crossorigin src="/glossgurus/assets/tint-CKC_vRzb.js"></script>
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-showcase-BufvbmGU.css">
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/navigation-prO-uxbs.css">
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-page-ZwAzVEzu.css">
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-page-BL8RH2dX.css">
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/car-zone-preview-e6oMWKI8.css">
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/tint-CZws0Vu0.css">
-<meta name="glossgurus-revision" content="4b930fdb8859703438b8899cf1210b33302885ab">
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/tint-DsfTTko_.css">
+<meta name="glossgurus-revision" content="b5b91d08dd3a6e2e43d5a764af6c00ac901a7eb4">
 </head>
 <body class="service-page" data-service="tint">
   <header class="site-header">
@@ -233,48 +233,50 @@
         </figure>
         <div class="tint-toolbar">
           <div class="tint-view" role="group" aria-label="Ракурс">
-            <button type="button" class="button button-outline" data-view="front-car" aria-pressed="true">Спереди</button>
-            <button type="button" class="button button-outline" data-view="rear-car" aria-pressed="false">Сзади</button>
-            <button type="button" class="button button-outline" data-view="outside" aria-pressed="false">Сбоку</button>
-            <button type="button" class="button button-outline" data-view="inside" aria-pressed="false">Из салона</button>
+            <button type="button" class="service-choice" data-view="front-car" aria-pressed="true">Спереди</button>
+            <button type="button" class="service-choice" data-view="rear-car" aria-pressed="false">Сзади</button>
+            <button type="button" class="service-choice" data-view="outside" aria-pressed="false">Сбоку</button>
+            <button type="button" class="service-choice" data-view="inside" aria-pressed="false">Из салона</button>
           </div>
-          <button class="button button-outline tint-compare" type="button" aria-pressed="false" aria-controls="comparison" disabled>Сравнить</button>
+          <button class="service-choice tint-compare" type="button" aria-pressed="false" aria-controls="comparison" disabled>Сравнить</button>
         </div>
-        <div class="tint-light" role="group" aria-label="Освещение за окном" hidden>
-          <button type="button" class="button button-outline" data-light="day" aria-pressed="true">День</button>
-          <button type="button" class="button button-outline" data-light="evening" aria-pressed="false">Вечер</button>
-        </div>
+        <fieldset class="tint-light service-option-group" aria-describedby="tint-light-note" disabled>
+          <legend>Освещение</legend>
+          <div class="tint-light-options">
+            <button type="button" class="service-choice" data-light="day" aria-pressed="true">День</button>
+            <button type="button" class="service-choice" data-light="evening" aria-pressed="false">Вечер</button>
+          </div>
+          <p class="service-settings-note" id="tint-light-note">Доступно в ракурсе «Из салона».</p>
+        </fieldset>
       </div>
 
       <div class="service-settings">
-        <h2 class="config-title" id="sim-title">Светопропускание плёнки</h2>
-        <p class="service-settings-note">Чем меньше процент, тем темнее плёнка.</p>
+        <div class="service-settings-heading">
+          <h2 class="config-title" id="sim-title">Светопропускание плёнки</h2>
+          <p class="service-settings-note">Чем меньше процент, тем темнее плёнка.</p>
+        </div>
         <fieldset class="tint-shades service-option-group" data-windows="front">
           <legend>Передние боковые стёкла</legend>
-          <div class="tint-scale"></div>
+          <div class="tint-scale service-option-grid"></div>
         </fieldset>
         <fieldset class="tint-shades service-option-group" data-windows="rear">
           <legend>Задняя полусфера</legend>
-          <div class="tint-scale"></div>
+          <div class="tint-scale service-option-grid"></div>
         </fieldset>
         <fieldset class="tint-shades service-option-group" data-windows="windshield">
           <legend>Лобовое стекло</legend>
-          <div class="tint-scale"></div>
+          <div class="tint-scale service-option-grid"></div>
           <p class="service-settings-note">Атермальная плёнка. Мастер проверит итоговое светопропускание.</p>
         </fieldset>
 
-        <div class="service-extras">
+        <div class="service-settings-footer">
           <p class="service-settings-note">Мастер уточнит стоимость и проверит светопропускание стёкол после осмотра.</p>
-          <div class="tint-actions">
-            <button class="button button-primary config-action tint-quote" type="button" aria-haspopup="dialog" aria-controls="quote" hidden>
-              <span>Запросить консультацию</span><span aria-hidden="true">→</span>
-            </button>
-            <button class="button button-outline tint-share" type="button" aria-label="Скопировать ссылку на вариант" title="Скопировать ссылку на вариант" hidden>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" width="21" height="21" aria-hidden="true"><path d="m9 15 6-6m-2.5-2.5L15 4a3.54 3.54 0 0 1 5 5l-4 4a3.54 3.54 0 0 1-5 0M11.5 17.5 9 20a3.54 3.54 0 0 1-5-5l4-4a3.54 3.54 0 0 1 5 0"/></svg>
-            </button>
-            <span class="tint-message" role="status"></span>
-            <input class="tint-url" aria-label="Ссылка на выбранный вариант" readonly hidden>
-          </div>
+          <button class="button button-primary config-action tint-quote" type="button" aria-haspopup="dialog" aria-controls="quote" hidden>
+            <span>Запросить консультацию</span><span aria-hidden="true">→</span>
+          </button>
+          <button class="service-settings-secondary tint-share" type="button" hidden>Скопировать ссылку на вариант</button>
+          <span class="tint-message" role="status"></span>
+          <input class="tint-url" aria-label="Ссылка на выбранный вариант" readonly hidden>
         </div>
       </div>
     </section>
@@ -395,7 +397,7 @@
 
 
   <dialog class="quote-dialog" id="quote" aria-labelledby="dialog-title">
-    <form class="quote-form">
+    <form class="quote-form" novalidate>
       <button class="dialog-close" type="button" aria-label="Закрыть форму">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
@@ -411,9 +413,17 @@
         <div class="quote-contact">
           <h3 class="quote-column-title" id="quote-contact-title" hidden>Автомобиль и контакты</h3>
           <div class="quote-contact-fields">
-            <label>Марка и модель<input name="car" required maxlength="90" placeholder="Например, BMW X5"></label>
+            <label>
+              <span id="quote-car-label">Марка и модель</span>
+              <input name="car" aria-labelledby="quote-car-label" required maxlength="90" placeholder="Например, BMW X5">
+              <small id="quote-car-error" class="quote-field-error" hidden>Укажите марку и модель автомобиля.</small>
+            </label>
             <label class="quote-service-field">Услуга<select name="service"><option value="">Нужна консультация</option></select></label>
-            <label>Как с вами связаться?<input name="contact" required maxlength="100" placeholder="Телефон или электронная почта"></label>
+            <label>
+              <span id="quote-contact-label">Как с вами связаться?</span>
+              <input name="contact" aria-labelledby="quote-contact-label" required maxlength="100" placeholder="Телефон или электронная почта">
+              <small id="quote-contact-error" class="quote-field-error" hidden>Укажите телефон или электронную почту.</small>
+            </label>
             <label>Комментарий<textarea name="comment" maxlength="500" rows="3"></textarea></label>
             <div class="quote-actions">
               <button type="submit" class="button button-primary">Подготовить письмо <span class="icon-diagonal" aria-hidden="true"></span></button>

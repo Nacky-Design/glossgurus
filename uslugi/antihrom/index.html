@@ -8,17 +8,17 @@
   <link rel="icon" href="/glossgurus/assets/brand/glossgurus-original.svg" type="image/svg+xml">
   <script type="module" crossorigin src="/glossgurus/assets/order-store-Dl9GfFJ2.js"></script>
   <script type="module" crossorigin src="/glossgurus/assets/car-zone-preview-Cp1B1WV2.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/service-showcase-BEZWbEdj.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/service-car-preview-BWQQk1tv.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/service-showcase-D7pmDJjV.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/service-car-preview-C1yYeig9.js"></script>
   <script type="module" crossorigin src="/glossgurus/assets/navigation-BU6ViLuT.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/service-page-D3CZwHRo.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/dechrome-DDCy5mfs.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/service-page-CnI86nhT.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/dechrome-L27ikSnC.js"></script>
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/car-zone-preview-e6oMWKI8.css">
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-showcase-D3qkHD13.css">
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-showcase-BufvbmGU.css">
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/navigation-prO-uxbs.css">
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-page-ZwAzVEzu.css">
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/dechrome-BDkRfrrI.css">
-<meta name="glossgurus-revision" content="4b930fdb8859703438b8899cf1210b33302885ab">
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-page-BL8RH2dX.css">
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/dechrome-BF-Oqlkw.css">
+<meta name="glossgurus-revision" content="b5b91d08dd3a6e2e43d5a764af6c00ac901a7eb4">
 </head>
 <body class="service-page" data-service="dechrome">
   <header class="site-header">
@@ -196,30 +196,32 @@
           </div>
         </fieldset>
 
-        <fieldset class="dechrome-parts service-option-group service-option-grid service-option-grid--pair" aria-describedby="dechrome-error" hidden disabled>
+        <fieldset class="dechrome-parts service-option-group" aria-describedby="dechrome-parts-note" disabled>
           <legend>Что оформить в чёрном цвете?</legend>
-          <label class="service-choice service-choice--row"><input type="checkbox" name="parts" value="window-trim"><span>Окантовка стёкол</span></label>
-          <label class="service-choice service-choice--row"><input type="checkbox" name="parts" value="door-trim"><span>Молдинги дверей</span></label>
-          <label class="service-choice service-choice--row"><input type="checkbox" name="parts" value="grille"><span>Декор решётки</span></label>
-          <label class="service-choice service-choice--row"><input type="checkbox" name="parts" value="badges"><span>Эмблемы и шильдики</span></label>
+          <p class="service-settings-note" id="dechrome-parts-note">Доступны при выборе «Отдельные детали».</p>
+          <div class="service-option-grid service-option-grid--pair">
+            <label class="service-choice"><input type="checkbox" name="parts" value="window-trim"><span>Окантовка стёкол</span></label>
+            <label class="service-choice"><input type="checkbox" name="parts" value="door-trim"><span>Молдинги дверей</span></label>
+            <label class="service-choice"><input type="checkbox" name="parts" value="grille"><span>Декор решётки</span></label>
+            <label class="service-choice"><input type="checkbox" name="parts" value="badges"><span>Эмблемы и шильдики</span></label>
+          </div>
         </fieldset>
-        <p class="dechrome-error service-settings-error" id="dechrome-error" role="alert" hidden></p>
 
         <fieldset class="service-option-group">
           <legend>Финиш</legend>
           <div class="dechrome-finishes service-option-grid">
-            <label class="service-choice"><input type="radio" name="finish" value="" checked><span>Помогите подобрать</span></label>
+            <label class="service-choice"><input type="radio" name="finish" value="" checked><span>Уточнить с мастером</span></label>
             <label class="service-choice"><input type="radio" name="finish" value="gloss"><span>Глянец</span></label>
             <label class="service-choice"><input type="radio" name="finish" value="satin"><span>Сатин</span></label>
             <label class="service-choice"><input type="radio" name="finish" value="matte"><span>Мат</span></label>
           </div>
         </fieldset>
 
-        <p class="service-settings-note">Мастер проверит, какие детали можно оклеить на вашем автомобиле, и рассчитает стоимость.</p>
-        <button class="button button-primary config-action dechrome-quote" type="submit"><span>Запросить консультацию</span><span aria-hidden="true">→</span></button>
-        <div class="dechrome-actions">
-          <a class="dechrome-return" href="/glossgurus/uslugi/izmenenie-vneshnego-vida/#vinyl" hidden>Вернуться к виниловой оклейке</a>
-          <button class="dechrome-remove" type="button" hidden>Убрать антихром из расчёта</button>
+        <div class="service-settings-footer">
+          <p class="service-settings-note">Мастер проверит, какие детали можно оклеить на вашем автомобиле, и рассчитает стоимость.</p>
+          <p class="dechrome-error service-settings-error" role="alert" hidden></p>
+          <button class="button button-primary config-action dechrome-quote" type="submit" aria-haspopup="dialog" aria-controls="quote"><span>Запросить консультацию</span><span aria-hidden="true">→</span></button>
+          <button class="dechrome-remove service-settings-secondary" type="button" hidden>Убрать антихром из расчёта</button>
         </div>
       </form>
     </section>
@@ -268,7 +270,7 @@
       <div class="gg-answers">
         <details><summary>Можно убрать хром только вокруг окон?</summary><p>Да, в подборе отметьте «Окантовка стёкол». Мастер проверит геометрию и состояние деталей на вашем автомобиле.</p></details>
         <details><summary>Почему стоимость уточняет мастер?</summary><p>Цена зависит от количества элементов, состояния покрытия и сложности формы. Перед работой согласуем перечень деталей и материал.</p></details>
-        <details><summary>Можно совместить антихром с оклейкой кузова?</summary><p>Да. Выберите цвет кузова и настройте антихром со страницы виниловой оклейки, чтобы запросить оба расчёта одним письмом.</p></details>
+        <details><summary>Можно совместить антихром с оклейкой кузова?</summary><p>Да. В форме виниловой оклейки можно добавить антихром к общему расчёту. Настройки, сохранённые здесь, попадут в заявку.</p></details>
       </div>
     </section>
 
@@ -339,7 +341,7 @@
 
 
   <dialog class="quote-dialog" id="quote" aria-labelledby="dialog-title">
-    <form class="quote-form">
+    <form class="quote-form" novalidate>
       <button class="dialog-close" type="button" aria-label="Закрыть форму">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
@@ -355,9 +357,17 @@
         <div class="quote-contact">
           <h3 class="quote-column-title" id="quote-contact-title" hidden>Автомобиль и контакты</h3>
           <div class="quote-contact-fields">
-            <label>Марка и модель<input name="car" required maxlength="90" placeholder="Например, BMW X5"></label>
+            <label>
+              <span id="quote-car-label">Марка и модель</span>
+              <input name="car" aria-labelledby="quote-car-label" required maxlength="90" placeholder="Например, BMW X5">
+              <small id="quote-car-error" class="quote-field-error" hidden>Укажите марку и модель автомобиля.</small>
+            </label>
             <label class="quote-service-field">Услуга<select name="service"><option value="">Нужна консультация</option></select></label>
-            <label>Как с вами связаться?<input name="contact" required maxlength="100" placeholder="Телефон или электронная почта"></label>
+            <label>
+              <span id="quote-contact-label">Как с вами связаться?</span>
+              <input name="contact" aria-labelledby="quote-contact-label" required maxlength="100" placeholder="Телефон или электронная почта">
+              <small id="quote-contact-error" class="quote-field-error" hidden>Укажите телефон или электронную почту.</small>
+            </label>
             <label>Комментарий<textarea name="comment" maxlength="500" rows="3"></textarea></label>
             <div class="quote-actions">
               <button type="submit" class="button button-primary">Подготовить письмо <span class="icon-diagonal" aria-hidden="true"></span></button>

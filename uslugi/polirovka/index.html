@@ -8,16 +8,16 @@
   <link rel="icon" href="/glossgurus/assets/brand/glossgurus-original.svg" type="image/svg+xml">
   <script type="module" crossorigin src="/glossgurus/assets/order-store-Dl9GfFJ2.js"></script>
   <script type="module" crossorigin src="/glossgurus/assets/car-zone-preview-Cp1B1WV2.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/service-showcase-BEZWbEdj.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/service-car-preview-BWQQk1tv.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/service-showcase-D7pmDJjV.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/service-car-preview-C1yYeig9.js"></script>
   <script type="module" crossorigin src="/glossgurus/assets/navigation-BU6ViLuT.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/service-page-D3CZwHRo.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/polish-Bm-Dqdqd.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/service-page-CnI86nhT.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/polish-Bs1b2WCF.js"></script>
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/car-zone-preview-e6oMWKI8.css">
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-showcase-D3qkHD13.css">
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-showcase-BufvbmGU.css">
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/navigation-prO-uxbs.css">
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-page-ZwAzVEzu.css">
-<meta name="glossgurus-revision" content="4b930fdb8859703438b8899cf1210b33302885ab">
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-page-BL8RH2dX.css">
+<meta name="glossgurus-revision" content="b5b91d08dd3a6e2e43d5a764af6c00ac901a7eb4">
 </head>
 <body class="service-page" data-service="polish">
   <header class="site-header">
@@ -186,28 +186,27 @@
         <h2 class="config-title" id="polish-title">Какой результат нужен?</h2>
         <fieldset class="service-option-group service-option-grid">
           <legend class="sr-only">Цель полировки</legend>
-          <label class="service-choice service-choice--row">
+          <label class="service-choice service-choice--tile">
             <input type="radio" name="goal" value="restore-shine" aria-labelledby="polish-shine" aria-describedby="polish-shine-note">
             <span><strong id="polish-shine">Вернуть блеск</strong><small id="polish-shine-note">Если покрытие потускнело</small></span>
           </label>
-          <label class="service-choice service-choice--row">
+          <label class="service-choice service-choice--tile">
             <input type="radio" name="goal" value="defect-correction" aria-labelledby="polish-defects" aria-describedby="polish-defects-note">
             <span><strong id="polish-defects">Оценить царапины</strong><small id="polish-defects-note">Мастер проверит, какие дефекты можно убрать</small></span>
           </label>
-          <label class="service-choice service-choice--row">
+          <label class="service-choice service-choice--tile">
             <input type="radio" name="goal" value="consultation" aria-labelledby="polish-consultation" aria-describedby="polish-consultation-note">
             <span><strong id="polish-consultation">Посоветоваться с мастером</strong><small id="polish-consultation-note">Поможем выбрать работы после осмотра кузова</small></span>
           </label>
         </fieldset>
-        <div class="service-extras">
-          <label class="service-addon">
-            <input type="checkbox" name="ceramic">
-            <svg class="service-addon-mark" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 10 3 3 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Обсудить керамическое покрытие</span>
-          </label>
+        <label class="service-choice service-choice--tile">
+          <input type="checkbox" name="ceramic">
+          <span>Обсудить керамическое покрытие</span>
+        </label>
+        <div class="service-settings-footer">
+          <p class="service-settings-note">Мастер согласует объём работ и стоимость с учётом состояния кузова.</p>
+          <button class="button button-primary config-action service-selection-request" type="submit" aria-haspopup="dialog" aria-controls="quote"><span>Запросить консультацию</span><span aria-hidden="true">→</span></button>
         </div>
-        <p class="service-settings-note">Мастер согласует объём работ и стоимость с учётом состояния кузова.</p>
-        <button class="button button-primary config-action service-selection-request" type="submit" aria-haspopup="dialog" aria-controls="quote"><span>Запросить консультацию</span><span aria-hidden="true">→</span></button>
       </form>
     </section>
 
@@ -327,7 +326,7 @@
 
 
   <dialog class="quote-dialog" id="quote" aria-labelledby="dialog-title">
-    <form class="quote-form">
+    <form class="quote-form" novalidate>
       <button class="dialog-close" type="button" aria-label="Закрыть форму">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
@@ -343,9 +342,17 @@
         <div class="quote-contact">
           <h3 class="quote-column-title" id="quote-contact-title" hidden>Автомобиль и контакты</h3>
           <div class="quote-contact-fields">
-            <label>Марка и модель<input name="car" required maxlength="90" placeholder="Например, BMW X5"></label>
+            <label>
+              <span id="quote-car-label">Марка и модель</span>
+              <input name="car" aria-labelledby="quote-car-label" required maxlength="90" placeholder="Например, BMW X5">
+              <small id="quote-car-error" class="quote-field-error" hidden>Укажите марку и модель автомобиля.</small>
+            </label>
             <label class="quote-service-field">Услуга<select name="service"><option value="">Нужна консультация</option></select></label>
-            <label>Как с вами связаться?<input name="contact" required maxlength="100" placeholder="Телефон или электронная почта"></label>
+            <label>
+              <span id="quote-contact-label">Как с вами связаться?</span>
+              <input name="contact" aria-labelledby="quote-contact-label" required maxlength="100" placeholder="Телефон или электронная почта">
+              <small id="quote-contact-error" class="quote-field-error" hidden>Укажите телефон или электронную почту.</small>
+            </label>
             <label>Комментарий<textarea name="comment" maxlength="500" rows="3"></textarea></label>
             <div class="quote-actions">
               <button type="submit" class="button button-primary">Подготовить письмо <span class="icon-diagonal" aria-hidden="true"></span></button>

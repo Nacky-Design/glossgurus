@@ -6,16 +6,16 @@
   <title>Контакты GlossGurus — адрес, телефон и маршрут</title>
   <meta name="description" content="Студия детейлинга GlossGurus. Москва, Головинское шоссе, 10, строение 2. Ежедневно, 9:00–21:00. Телефон +7 (968) 768-96-66.">
   <link rel="icon" href="/glossgurus/assets/brand/glossgurus-original.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="/glossgurus/assets/contacts-lOnr2tgL.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/contacts-Cnf0Y_Hb.js"></script>
   <link rel="modulepreload" crossorigin href="/glossgurus/assets/order-store-Dl9GfFJ2.js">
-  <link rel="modulepreload" crossorigin href="/glossgurus/assets/service-showcase-BEZWbEdj.js">
+  <link rel="modulepreload" crossorigin href="/glossgurus/assets/service-showcase-D7pmDJjV.js">
   <link rel="modulepreload" crossorigin href="/glossgurus/assets/navigation-BU6ViLuT.js">
-  <link rel="modulepreload" crossorigin href="/glossgurus/assets/service-page-D3CZwHRo.js">
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-showcase-D3qkHD13.css">
+  <link rel="modulepreload" crossorigin href="/glossgurus/assets/service-page-CnI86nhT.js">
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-showcase-BufvbmGU.css">
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/navigation-prO-uxbs.css">
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-page-ZwAzVEzu.css">
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-page-BL8RH2dX.css">
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/contacts-CK4bhX6v.css">
-<meta name="glossgurus-revision" content="4b930fdb8859703438b8899cf1210b33302885ab">
+<meta name="glossgurus-revision" content="b5b91d08dd3a6e2e43d5a764af6c00ac901a7eb4">
 </head>
 <body class="contacts-page">
   <header class="site-header">
@@ -322,7 +322,7 @@
 
 
   <dialog class="quote-dialog" id="quote" aria-labelledby="dialog-title">
-    <form class="quote-form">
+    <form class="quote-form" novalidate>
       <button class="dialog-close" type="button" aria-label="Закрыть форму">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
@@ -338,9 +338,17 @@
         <div class="quote-contact">
           <h3 class="quote-column-title" id="quote-contact-title" hidden>Автомобиль и контакты</h3>
           <div class="quote-contact-fields">
-            <label>Марка и модель<input name="car" required maxlength="90" placeholder="Например, BMW X5"></label>
+            <label>
+              <span id="quote-car-label">Марка и модель</span>
+              <input name="car" aria-labelledby="quote-car-label" required maxlength="90" placeholder="Например, BMW X5">
+              <small id="quote-car-error" class="quote-field-error" hidden>Укажите марку и модель автомобиля.</small>
+            </label>
             <label class="quote-service-field">Услуга<select name="service"><option value="">Нужна консультация</option></select></label>
-            <label>Как с вами связаться?<input name="contact" required maxlength="100" placeholder="Телефон или электронная почта"></label>
+            <label>
+              <span id="quote-contact-label">Как с вами связаться?</span>
+              <input name="contact" aria-labelledby="quote-contact-label" required maxlength="100" placeholder="Телефон или электронная почта">
+              <small id="quote-contact-error" class="quote-field-error" hidden>Укажите телефон или электронную почту.</small>
+            </label>
             <label>Комментарий<textarea name="comment" maxlength="500" rows="3"></textarea></label>
             <div class="quote-actions">
               <button type="submit" class="button button-primary">Подготовить письмо <span class="icon-diagonal" aria-hidden="true"></span></button>

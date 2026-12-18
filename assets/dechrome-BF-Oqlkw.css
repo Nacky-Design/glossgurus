@@ -1,0 +1,1 @@
+.dechrome-finishes{grid-template-columns:repeat(2,minmax(0,1fr))}@container service-settings (min-width: 400px){.dechrome-finishes{grid-template-columns:repeat(4,minmax(0,1fr))}}.dechrome-saved{padding-inline-start:10px;border-inline-start:2px solid var(--action-red);overflow-wrap:anywhere;font-size:var(--gg-fs-small)}

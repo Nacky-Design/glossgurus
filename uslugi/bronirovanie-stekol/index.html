@@ -7,17 +7,18 @@
   <meta name="description" content="Прозрачная защитная плёнка для лобового стекла, панорамной крыши и фар. Выберите зоны и запросите расчёт в GlossGurus.">
   <link rel="icon" href="/glossgurus/assets/brand/glossgurus-original.svg" type="image/svg+xml">
   <script type="module" crossorigin src="/glossgurus/assets/order-store-Dl9GfFJ2.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/service-showcase-BEZWbEdj.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/navigation-BU6ViLuT.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/service-page-D3CZwHRo.js"></script>
   <script type="module" crossorigin src="/glossgurus/assets/car-zone-preview-Cp1B1WV2.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/glass-protection-DDH58Oh2.js"></script>
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-showcase-D3qkHD13.css">
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/navigation-prO-uxbs.css">
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-page-ZwAzVEzu.css">
+  <script type="module" crossorigin src="/glossgurus/assets/service-showcase-D7pmDJjV.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/navigation-BU6ViLuT.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/service-page-CnI86nhT.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/protection-form-BZYfVsTs.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/glass-protection-xIhtMFVj.js"></script>
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/car-zone-preview-e6oMWKI8.css">
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/glass-protection-BCu2wVT8.css">
-<meta name="glossgurus-revision" content="4b930fdb8859703438b8899cf1210b33302885ab">
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-showcase-BufvbmGU.css">
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/navigation-prO-uxbs.css">
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-page-BL8RH2dX.css">
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/protection-form-DK0dTP2V.css">
+<meta name="glossgurus-revision" content="b5b91d08dd3a6e2e43d5a764af6c00ac901a7eb4">
 </head>
 <body class="service-page" data-service="glass-protection">
   <header class="site-header">
@@ -182,32 +183,44 @@
         <img src="/glossgurus/assets/photos/glass-protection.webp" width="762" height="506" fetchpriority="high" alt="Прозрачная защитная плёнка на лобовом стекле во время установки">
       </figure>
 
-      <form class="glass-config service-settings" aria-labelledby="glass-title" hidden>
+      <form class="glass-config protection-config service-settings" aria-labelledby="glass-title" hidden>
         <h2 class="config-title" id="glass-title">Что защитить?</h2>
-        <fieldset class="glass-options service-option-group service-option-grid">
-          <legend class="sr-only">Зоны защиты</legend>
-          <label class="service-choice service-choice--row">
-            <input type="checkbox" name="zone" value="windshield" aria-labelledby="glass-windshield" aria-describedby="glass-windshield-note">
-            <span><strong id="glass-windshield">Лобовое стекло</strong><small id="glass-windshield-note">Подбор плёнки с учётом состояния стекла</small></span>
-          </label>
-          <label class="service-choice service-choice--row">
-            <input type="checkbox" name="zone" value="panorama" aria-labelledby="glass-panorama" aria-describedby="glass-panorama-note">
-            <span><strong id="glass-panorama">Панорамная крыша</strong><small id="glass-panorama-note">Проверка совместимости плёнки с панорамой</small></span>
-          </label>
-          <label class="service-choice service-choice--row">
-            <input type="checkbox" name="zone" value="headlights" aria-labelledby="glass-headlights" aria-describedby="glass-headlights-note">
-            <span><strong id="glass-headlights">Фары</strong><small id="glass-headlights-note">Защита наружной поверхности оптики</small></span>
-          </label>
-        </fieldset>
-        <div class="glass-package" hidden>
-          <p class="glass-package-name" aria-live="polite"></p>
-          <a href="/glossgurus/uslugi/okleyka-kuzova/#coverage">Изменить пакет</a>
-          <button type="button" class="glass-remove">Убрать пакет</button>
+        <fieldset class="glass-options service-option-group">
+  <legend>Защита стёкол и фар</legend>
+  <div class="service-option-grid">
+    <label class="service-choice service-choice--tile">
+      <input type="checkbox" name="zone" value="windshield" aria-labelledby="glass-windshield" aria-describedby="glass-windshield-note">
+      <span><strong id="glass-windshield">Лобовое стекло</strong><small id="glass-windshield-note">Подбор плёнки с учётом состояния стекла</small></span>
+    </label>
+    <label class="service-choice service-choice--tile">
+      <input type="checkbox" name="zone" value="panorama" aria-labelledby="glass-panorama" aria-describedby="glass-panorama-note">
+      <span><strong id="glass-panorama">Панорамная крыша</strong><small id="glass-panorama-note">Проверка совместимости плёнки с панорамой</small></span>
+    </label>
+    <label class="service-choice service-choice--tile">
+      <input type="checkbox" name="zone" value="headlights" aria-labelledby="glass-headlights" aria-describedby="glass-headlights-note">
+      <span><strong id="glass-headlights">Фары</strong><small id="glass-headlights-note">Защита наружной поверхности оптики</small></span>
+    </label>
+  </div>
+</fieldset>
+
+        <fieldset class="coverage-body service-option-group">
+  <legend>Защита кузова</legend>
+  <div class="coverage-options service-option-grid"></div>
+  <div class="coverage-details" id="coverage-details">
+    <p class="coverage-description" aria-live="polite"></p>
+    <ul class="coverage-parts" aria-label="Зоны в пакете"></ul>
+  </div>
+  <fieldset class="coverage-zones service-option-group" aria-describedby="coverage-zones-note" disabled>
+    <legend>Детали кузова</legend>
+    <p class="service-settings-note" id="coverage-zones-note">Доступны при выборе «Отдельные детали».</p>
+    <div class="coverage-zone-options service-option-grid service-option-grid--pair service-option-grid--zones"></div>
+  </fieldset>
+</fieldset>
+
+        <div class="service-settings-footer">
+          <p class="service-settings-note">Стоимость зависит от автомобиля, материала и площади оклейки.</p>
+          <button class="button button-primary config-action glass-request" type="submit" aria-haspopup="dialog" aria-controls="quote"><span>Запросить консультацию</span><span aria-hidden="true">→</span></button>
         </div>
-        <p class="sr-only glass-status" role="status"></p>
-        <p class="glass-error service-settings-error" role="alert" hidden></p>
-        <p class="service-settings-note">Стоимость зависит от автомобиля, материала и площади оклейки.</p>
-        <button class="button button-primary config-action glass-request service-selection-request" type="submit" aria-haspopup="dialog" aria-controls="quote"><span>Запросить консультацию</span><span aria-hidden="true">→</span></button>
       </form>
     </section>
 
@@ -327,7 +340,7 @@
 
 
   <dialog class="quote-dialog" id="quote" aria-labelledby="dialog-title">
-    <form class="quote-form">
+    <form class="quote-form" novalidate>
       <button class="dialog-close" type="button" aria-label="Закрыть форму">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
@@ -343,9 +356,17 @@
         <div class="quote-contact">
           <h3 class="quote-column-title" id="quote-contact-title" hidden>Автомобиль и контакты</h3>
           <div class="quote-contact-fields">
-            <label>Марка и модель<input name="car" required maxlength="90" placeholder="Например, BMW X5"></label>
+            <label>
+              <span id="quote-car-label">Марка и модель</span>
+              <input name="car" aria-labelledby="quote-car-label" required maxlength="90" placeholder="Например, BMW X5">
+              <small id="quote-car-error" class="quote-field-error" hidden>Укажите марку и модель автомобиля.</small>
+            </label>
             <label class="quote-service-field">Услуга<select name="service"><option value="">Нужна консультация</option></select></label>
-            <label>Как с вами связаться?<input name="contact" required maxlength="100" placeholder="Телефон или электронная почта"></label>
+            <label>
+              <span id="quote-contact-label">Как с вами связаться?</span>
+              <input name="contact" aria-labelledby="quote-contact-label" required maxlength="100" placeholder="Телефон или электронная почта">
+              <small id="quote-contact-error" class="quote-field-error" hidden>Укажите телефон или электронную почту.</small>
+            </label>
             <label>Комментарий<textarea name="comment" maxlength="500" rows="3"></textarea></label>
             <div class="quote-actions">
               <button type="submit" class="button button-primary">Подготовить письмо <span class="icon-diagonal" aria-hidden="true"></span></button>
