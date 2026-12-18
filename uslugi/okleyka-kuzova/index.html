@@ -7,17 +7,17 @@
   <meta name="description" content="Выберите зоны защиты кузова антигравийной плёнкой. Схемы оклейки капота, зон риска и всего кузова. Индивидуальный расчёт в GlossGurus.">
   <link rel="icon" href="/glossgurus/assets/brand/glossgurus-original.svg" type="image/svg+xml">
   <script type="module" crossorigin src="/glossgurus/assets/order-store-Dl9GfFJ2.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/quote-CgO1Ij-H.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/quote-DHAQTyvQ.js"></script>
   <script type="module" crossorigin src="/glossgurus/assets/navigation-BU6ViLuT.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/service-page-wgBaT8Z9.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/service-page-CCxzVlvT.js"></script>
   <script type="module" crossorigin src="/glossgurus/assets/car-zone-preview-27Cct9_P.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/body-wrap-BD5puLFE.js"></script>
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/quote-BBlC5QgV.css">
+  <script type="module" crossorigin src="/glossgurus/assets/body-wrap-DDvqPouo.js"></script>
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/quote-45OHa_5W.css">
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/navigation-prO-uxbs.css">
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-page-Bflh_xv_.css">
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/car-zone-preview-Pi62GoVh.css">
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/body-wrap-DxdUodd4.css">
-<meta name="glossgurus-revision" content="beb6a3efd94fc8541f59de0b5728ea6e00e50c15">
+<meta name="glossgurus-revision" content="8a4b791959716981e192e890ebe2fec7776e0fc6">
 </head>
 <body class="service-page" data-service="body-wrap">
   <header class="site-header">
@@ -244,7 +244,6 @@
       <p class="carkviz-banner-kicker">Премиум‑детейлинг</p>
       <h2 id="carkviz-banner-title">Сделайте из тачки конфетку</h2>
       <p>Примерьте новый цвет, антихром и диски до того, как решитесь на детейлинг.</p>
-      <p class="carkviz-banner-features">В полной версии — AI-визуализация за три минуты и расчёт от мастера.</p>
       <a class="button button-primary carkviz-action" id="carkviz-launch" href="/glossgurus/carkviz-demo/" data-carkviz>Примерить образ <span aria-hidden="true">→</span></a>
 
     </div>
@@ -331,17 +330,8 @@
       <a href="#top">Наверх <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
-  <dialog class="carkviz-dialog" id="carkviz-dialog" aria-labelledby="carkviz-dialog-title">
-    <div class="carkviz-dialog-header">
-      <h2 id="carkviz-dialog-title">Демо CarKviz</h2>
-      <a class="carkviz-standalone" href="/glossgurus/carkviz-demo/" target="_blank" rel="noopener">Открыть отдельно</a>
-      <form method="dialog">
-        <button class="button button-outline carkviz-close" aria-label="Закрыть демонстрацию" autofocus>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
-        </button>
-      </form>
-    </div>
-    <iframe title="Демонстрация настройки автомобиля"></iframe>
+  <dialog class="carkviz-dialog" id="carkviz-dialog" aria-label="CarKviz">
+    <iframe title="Настройка автомобиля"></iframe>
   </dialog>
 
 
@@ -355,21 +345,23 @@
         <p class="quote-description" hidden></p>
       </div>
       <div class="quote-layout">
-        <fieldset class="quote-options" hidden>
-          <legend>Работы для расчёта</legend>
+        <div class="quote-options" role="group" aria-labelledby="quote-options-title" hidden>
+          <h3 class="quote-column-title" id="quote-options-title">Работы для расчёта</h3>
           <div class="quote-option-list"></div>
-        </fieldset>
+        </div>
         <div class="quote-contact">
-          <h3 class="quote-contact-title" hidden>Автомобиль и контакты</h3>
-          <label>Марка и модель<input name="car" required maxlength="90" placeholder="Например, BMW X5"></label>
-          <label class="quote-service-field">Услуга<select name="service"><option value="">Нужна консультация</option></select></label>
-          <label>Как с вами связаться?<input name="contact" required maxlength="100" placeholder="Телефон или электронная почта"></label>
-          <label>Комментарий <span>(необязательно)</span><textarea name="comment" maxlength="500" rows="3"></textarea></label>
-          <div class="quote-actions">
-            <button type="submit" class="button button-primary">Подготовить письмо <span class="icon-diagonal" aria-hidden="true"></span></button>
-            <p class="quote-hint" role="status">Форма подготовит письмо для отправки в студию.</p>
-            <a class="text-link quote-email" target="_blank" rel="noopener noreferrer" hidden>Открыть письмо в почте <span class="icon-diagonal" aria-hidden="true"></span></a>
-            <a class="text-link quote-order-link" id="quote-picker" data-picker-origin href="/glossgurus/podbor/?from=site#review" hidden>Перейти к общему расчёту <span aria-hidden="true">→</span></a>
+          <h3 class="quote-column-title" id="quote-contact-title" hidden>Автомобиль и контакты</h3>
+          <div class="quote-contact-fields">
+            <label>Марка и модель<input name="car" required maxlength="90" placeholder="Например, BMW X5"></label>
+            <label class="quote-service-field">Услуга<select name="service"><option value="">Нужна консультация</option></select></label>
+            <label>Как с вами связаться?<input name="contact" required maxlength="100" placeholder="Телефон или электронная почта"></label>
+            <label>Комментарий<textarea name="comment" maxlength="500" rows="3"></textarea></label>
+            <div class="quote-actions">
+              <button type="submit" class="button button-primary">Подготовить письмо <span class="icon-diagonal" aria-hidden="true"></span></button>
+              <p class="quote-hint" role="status" hidden></p>
+              <a class="text-link quote-email" target="_blank" rel="noopener noreferrer" hidden>Открыть письмо в почте <span class="icon-diagonal" aria-hidden="true"></span></a>
+              <a class="text-link quote-order-link" id="quote-picker" data-picker-origin href="/glossgurus/podbor/?from=site#review" hidden>Перейти к общему расчёту <span aria-hidden="true">→</span></a>
+            </div>
           </div>
         </div>
       </div>
