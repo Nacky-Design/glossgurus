@@ -1,0 +1,118 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index 145d298..e49ee95 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -0,0 +1 @@
++import { useLayoutEffect } from 'react';
+@@ -32,0 +34,4 @@ export default function App() {
++  useLayoutEffect(() => {
++    window.scrollTo(0, 0);
++  }, [state.screen]);
++
+diff --git a/src/components/ServiceCard.tsx b/src/components/ServiceCard.tsx
+index 5d8d459..cabdd81 100644
+--- a/src/components/ServiceCard.tsx
++++ b/src/components/ServiceCard.tsx
+@@ -15,0 +16 @@ export function ServiceCard({ title, selected, onClick, icon, compact = false }:
++      aria-pressed={selected}
+diff --git a/src/config/content.ts b/src/config/content.ts
+index 6fa8aa8..1f84d7d 100644
+--- a/src/config/content.ts
++++ b/src/config/content.ts
+@@ -18,2 +18,2 @@ export const CONTENT = {
+-    text: 'Загрузите фото — покажем, как будет выглядеть\nновый цвет, антихром или цвет дисков.',
+-    uploadCta: 'Загрузить фото',
++    text: 'В рабочей версии вы загрузите своё фото. В демо используем готовый снимок Lada Vesta.',
++    uploadCta: 'Показать пример загрузки',
+@@ -21,2 +21,2 @@ export const CONTENT = {
+-    dropHint: 'Перетащите фото сюда\nили нажмите, чтобы выбрать',
+-    formats: 'JPG, PNG, HEIC · до 20 МБ',
++    dropHint: 'Посмотреть, как проверяется фото',
++    formats: 'Демонстрационный снимок',
+@@ -69 +69 @@ export const CONTENT = {
+-    text: 'AI создаст визуализацию по выбранным настройкам.',
++    text: 'Посмотрите, как будет выглядеть шаг с результатом визуализации.',
+@@ -72,2 +72,2 @@ export const CONTENT = {
+-    cta: 'Показать на моём автомобиле',
+-    timing: 'Визуализация обычно занимает до 40 секунд.',
++    cta: 'Показать демонстрацию',
++    timing: 'В демо используется готовый результат.',
+@@ -96 +96 @@ export const CONTENT = {
+-    hint: 'Отправим визуализацию и выбранные работы специалисту.',
++    hint: 'Следующий шаг показывает форму запроса расчёта.',
+@@ -100,2 +100,2 @@ export const CONTENT = {
+-    title: 'Отправьте конфигурацию мастеру',
+-    text: 'Передадим вашу визуализацию и выбранные работы.\nМастер уточнит стоимость, сроки и свяжется с вами.',
++    title: 'Демонстрация заявки',
++    text: 'Введите тестовый телефон, чтобы посмотреть последний шаг.',
+@@ -110,2 +110,2 @@ export const CONTENT = {
+-    privacy: 'Отправляя заявку, вы соглашаетесь на обработку персональных данных.',
+-    cta: 'Отправить конфигурацию мастеру',
++    privacy: 'Введённые данные остаются внутри демо.',
++    cta: 'Завершить примерку',
+@@ -116,10 +116,2 @@ export const CONTENT = {
+-    title: 'Конфигурация отправлена',
+-    text: 'Мастер получил вашу визуализацию\nи выбранные работы.',
+-    rows: [
+-      'Свяжемся с вами по телефону или в Telegram',
+-      'Уточним стоимость и сроки работ',
+-      'Подготовим персональное предложение',
+-    ],
+-    hint: 'Позвоните или напишите в Telegram, чтобы быстрее\nуточнить стоимость и сроки.',
+-    call: 'Позвонить мастеру',
+-    telegram: 'Написать в Telegram',
++    title: 'Примерка завершена',
++    text: 'Вы посмотрели, как будет работать запрос расчёта.',
+diff --git a/src/screens/SuccessScreen.tsx b/src/screens/SuccessScreen.tsx
+index e89665e..581ed9c 100644
+--- a/src/screens/SuccessScreen.tsx
++++ b/src/screens/SuccessScreen.tsx
+@@ -2,2 +2 @@ import { Check, CheckCircle2, MessageCircle, Phone, Sparkles, User } from 'lucid
+-import { AppShell, CarPhoto, PrimaryButton, SecondaryButton } from '../components';
+-import { LINKS } from '../config/assets';
++import { AppShell, CarPhoto, PrimaryButton } from '../components';
+@@ -20,0 +20,6 @@ export function SuccessScreen() {
++  const embedded = window.parent !== window;
++
++  function finishDemo() {
++    reset();
++    if (embedded) window.parent.postMessage('glossgurus:carkviz-close', window.location.origin);
++  }
+@@ -27,15 +32,3 @@ export function SuccessScreen() {
+-        <div className="space-y-3">
+-          <PrimaryButton onClick={() => (window.location.href = LINKS.phone)}>
+-            {CONTENT.success.call}
+-          </PrimaryButton>
+-          <SecondaryButton onClick={() => window.open(LINKS.telegram, '_blank')}>
+-            {CONTENT.success.telegram}
+-          </SecondaryButton>
+-          <button
+-            type="button"
+-            onClick={reset}
+-            className="w-full py-2 text-sm text-text-muted transition hover:text-white"
+-          >
+-            {CONTENT.success.back}
+-          </button>
+-        </div>
++        <PrimaryButton onClick={finishDemo}>
++          {embedded ? CONTENT.success.back : 'Начать заново'}
++        </PrimaryButton>
+@@ -44 +36,0 @@ export function SuccessScreen() {
+-      {/* Mobile view (preserved unchanged) */}
+@@ -56,11 +47,0 @@ export function SuccessScreen() {
+-        <div className="rounded-card border border-border bg-bg-surface p-4 text-left">
+-          <ul className="space-y-3">
+-            {CONTENT.success.rows.map((row) => (
+-              <li key={row} className="flex items-start gap-3 text-sm text-text-primary">
+-                <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-accent" />
+-                <span>{row}</span>
+-              </li>
+-            ))}
+-          </ul>
+-        </div>
+-        <p className="whitespace-pre-line text-sm text-text-muted">{CONTENT.success.hint}</p>
+@@ -79 +60 @@ export function SuccessScreen() {
+-                Передано мастеру
++                Демо
+@@ -81,0 +63 @@ export function SuccessScreen() {
++            <p className="mt-1 text-xs text-text-muted">{CONTENT.success.text}</p>

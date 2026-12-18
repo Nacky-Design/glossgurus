@@ -54,7 +54,7 @@
   .config-title { font-size: clamp(18px, 6.4vw, 23px); }
 }
 
-/* CarKviz provides its own heading, navigation and confirmation context. */
+/* The picker provides the heading, navigation and confirmation for embedded service editors. */
 html:has(.embedded-service) { overflow: hidden; scrollbar-gutter: auto; }
 .embedded-service main section a[href*="/uslugi/"]:not([data-picker-related]) { display: none !important; }
 .embedded-service.service-page main {

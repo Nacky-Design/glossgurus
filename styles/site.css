@@ -136,10 +136,45 @@ img { display: block; }
 .service-summary :is(h2, h3) { max-width: 20ch; font: var(--display-weight) clamp(26px, 3.1vw, 62px)/1.06 var(--display-font); letter-spacing: var(--display-tracking); }
 .service-panel[data-featured] h3 { max-width: none; }
 .service-summary p { margin-top: clamp(15px, 1.65vw, 29px); max-width: 31ch; font-size: var(--gg-fs-body); line-height: 1.45; color: #fff; }
-.button-light { color: var(--ink); background: #f7f8fa; }
-.carkviz-banner { min-height: clamp(345px, 43vw, 530px); }
+.carkviz-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 34%);
+  margin: clamp(24px, 4vw, 64px) var(--page-edge);
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: var(--gg-radius-md);
+  background: var(--paper);
+}
+.carkviz-banner-copy {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--gg-s3);
+  min-width: 0;
+  padding: clamp(20px, 3.2vw, 52px);
+}
+.carkviz-banner h2 {
+  font: var(--display-weight) clamp(20px, 2.2vw, 38px)/1.12 var(--display-font);
+  letter-spacing: var(--display-tracking);
+  text-wrap: balance;
+}
+.carkviz-banner p { max-width: 51ch; font-size: var(--gg-fs-body); }
+.carkviz-banner-image { width: 100%; height: 100%; object-fit: cover; }
+.carkviz-action { scroll-margin-block-start: calc(var(--anchor-offset) + 16px); }
+.carkviz-banner .carkviz-action {
+  max-width: 100%;
+  margin-block-start: var(--gg-s1);
+  border-color: var(--gg-border-strong);
+  white-space: normal;
+}
+.carkviz-banner .carkviz-action:is(:hover, :focus-visible) { border-color: var(--action-red); }
+.service-panel .carkviz-action { color: var(--ink); background: #f7f8fa; }
 .carkviz-actions { display: flex; flex-wrap: wrap; gap: var(--gg-s2); }
 .carkviz-details { border-color: rgb(255 255 255 / .55); color: var(--paper); }
+@media (max-width: 620px) {
+  .carkviz-banner { grid-template-columns: minmax(0, 1fr); }
+  .carkviz-banner-image { grid-row: 1; height: auto; aspect-ratio: 1.95; }
+}
 
 .selection, .works { scroll-margin-block-start: calc(-1 * var(--anchor-offset)); }
 .selection {
@@ -303,8 +338,15 @@ img { display: block; }
 .carkviz-standalone { display: inline-grid; align-items: center; min-height: 44px; font-size: clamp(12px, 1vw, 15px); text-decoration: underline; text-underline-offset: 3px; }
 .carkviz-close { width: 44px; min-height: 44px; padding: 0; }
 .carkviz-dialog iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--mist); }
-@media (max-width: 700px) {
-  .carkviz-dialog { width: 100%; height: 100dvh; max-height: none; border-radius: 0; }
+@media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
+  .carkviz-dialog {
+    width: 100%;
+    height: 100dvh;
+    max-height: none;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-radius: 0;
+  }
+  .carkviz-dialog-header { padding-top: max(6px, env(safe-area-inset-top)); }
 }
 .map-dialog { width: min(860px, calc(100vw - 28px)); }
 .map-dialog-heading { display: grid; gap: 8px; padding: clamp(17px, 1.7vw, 25px) 68px 16px clamp(17px, 1.7vw, 25px); }

@@ -3,7 +3,7 @@ import { OrderDraft } from './domain/order-draft.js';
 
 const editorUrl = import.meta.env.BASE_URL + 'podbor/editor.html';
 
-export function mountEditor(host, service, { save, cancel, photoUrl, photoColor, openRelated, remove }) {
+export function mountEditor(host, service, { save, cancel, openRelated, remove }) {
   const panel = document.createElement('section');
   panel.className = 'picker-editor';
   panel.id = 'picker-editor';
@@ -27,8 +27,6 @@ export function mountEditor(host, service, { save, cancel, photoUrl, photoColor,
   const session = {
     serviceId: service.id,
     draft: readOrder().draft,
-    photoUrl,
-    photoColor,
     save() {
       if (!panel.isConnected) return;
       const persisted = writeOrder(OrderDraft.restore(structuredClone(session.draft)));

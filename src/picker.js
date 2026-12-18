@@ -1,6 +1,5 @@
 import '../styles/podbor.css';
 import { mountEditor } from './picker-editor.js';
-import { initPhotoPreview } from './photo-preview.js';
 import { services } from './services.js';
 import { readOrder, writeOrder } from './order-store.js';
 import { describeGlassZones, protectionCoverage, readProtection } from './protection-selection.js';
@@ -9,7 +8,7 @@ import { readDechrome } from './dechrome-selection.js';
 import { formatRussianText } from './typography.js';
 
 const base = import.meta.env.BASE_URL;
-const steps = ['goal', 'vehicle', 'services', 'review', 'photo'];
+const steps = ['goal', 'vehicle', 'services', 'review'];
 const goals = {
   protect: ['Защитить кузов и стёкла', 'direction-protect.webp', ['body-wrap', 'glass-protection', 'tint']],
   color: ['Изменить внешний вид', 'direction-color.webp', ['restyle', 'dechrome']],
@@ -24,24 +23,12 @@ export function initPicker(shell, {
 }) {
   const find = selector => shell.querySelector(selector);
   const scrollRegion = shell.closest('.picker-dialog') ? find('.picker-body') : document.scrollingElement;
-  const photoLabel = find('.picker-photo-label');
   const stepPanels = [...shell.querySelectorAll('[data-stage]')];
   const goalList = find('.picker-goals');
   const cards = find('.picker-service-list');
   const vehicleForm = find('#picker-vehicle');
   const workspace = find('.picker-workspace');
   const editorSlot = find('.picker-editor-slot');
-  const photoInput = find('.picker-photo input');
-  const photoImage = find('.picker-photo-image');
-  const photoRemove = find('.picker-photo-remove');
-  const photoStatus = find('.picker-photo-status');
-  const photoPanel = find('.picker-photo');
-  const photoLink = find('.picker-open-photo');
-  const photoContinue = find('.picker-photo-continue');
-  const setPreviewImage = initPhotoPreview(find('.photo-preview'), color => {
-    photoColor = color;
-    openService('restyle');
-  });
   const reviewList = find('.picker-review-list');
   const summary = find('.picker-summary');
   const reviewLink = find('.picker-review-link');
@@ -53,10 +40,7 @@ export function initPicker(shell, {
   let restoredFocus;
   let editor;
   let editingButton;
-  let photoUrl;
-  let photoAttempt = 0;
   let renderedStep;
-  let photoColor;
 
   // Import choices that were already saved by the previous service pages.
   readProtection();
@@ -205,7 +189,6 @@ export function initPicker(shell, {
     find('#picker-car').textContent = vehicle.join(' ') || 'Данные не указаны';
     find('.picker-edit-car').textContent = vehicle.length ? 'Изменить данные автомобиля' : 'Указать автомобиль';
     const hasItems = items.length > 0;
-    find('.picker-review-photo').hidden = !photoUrl || !hasItems;
     find('.picker-empty').hidden = hasItems;
     find('.picker-review-hint').hidden = !hasItems;
     summary.hidden = !hasItems || !['services', 'review'].includes(step);
@@ -237,8 +220,6 @@ export function initPicker(shell, {
   function render(focus = false) {
     order = readOrder();
     const step = currentStep();
-    const photoSlot = find(step === 'photo' ? '.picker-visual-photo' : '.picker-vehicle-photo');
-    if (photoPanel.parentElement !== photoSlot) photoSlot.append(photoPanel);
     const notice = undo.parentElement;
     const noticeSlot = find(step === 'services' ? '.picker-services-notice' : '.picker-review-notice');
     if (notice.parentElement !== noticeSlot) noticeSlot.append(notice);
@@ -309,8 +290,6 @@ export function initPicker(shell, {
         workspace.setAttribute('data-editing', '');
       }
       editor = mountEditor(onServicesStep ? editorSlot : target.closest('li'), service, {
-        photoUrl,
-        photoColor,
         cancel: () => closeEditor(true),
         openRelated: openService,
         remove: removeItem,
@@ -333,7 +312,6 @@ export function initPicker(shell, {
           updated?.scrollIntoView({ block: 'nearest' });
         },
       });
-      photoColor = undefined;
     } else if (target.dataset.remove) {
       removeItem(target.dataset.remove);
     }
@@ -343,58 +321,6 @@ export function initPicker(shell, {
     if (event.key !== 'Escape' || !editor) return;
     event.preventDefault();
     closeEditor(true);
-  });
-
-  photoInput.addEventListener('change', async () => {
-    const [file] = photoInput.files;
-    if (!file) return;
-    photoInput.value = '';
-    const attempt = ++photoAttempt;
-    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 15 * 1024 * 1024) {
-      photoStatus.textContent = 'Выберите JPG, PNG или WebP до 15 МБ.';
-      return;
-    }
-    const url = URL.createObjectURL(file);
-    const image = new Image();
-    image.src = url;
-    try {
-      await image.decode();
-      if (attempt !== photoAttempt) return;
-      if (photoUrl) URL.revokeObjectURL(photoUrl);
-      photoUrl = url;
-      photoImage.src = url;
-      photoImage.hidden = false;
-      photoRemove.hidden = false;
-      photoLink.hidden = false;
-      photoLabel.textContent = 'Заменить фото';
-      photoStatus.textContent = 'Фото добавлено.';
-      photoContinue.textContent = 'Перейти к услугам';
-      setPreviewImage(image);
-      if (currentStep() === 'photo') {
-        const canvas = find('.photo-preview-canvas');
-        canvas.focus({ preventScroll: true });
-        canvas.scrollIntoView({ block: 'nearest' });
-      }
-    } catch {
-      if (attempt === photoAttempt) photoStatus.textContent = 'Фото не открылось. Попробуйте другой файл.';
-    } finally {
-      if (url !== photoUrl) URL.revokeObjectURL(url);
-    }
-  });
-
-  photoRemove.addEventListener('click', () => {
-    photoAttempt++;
-    URL.revokeObjectURL(photoUrl);
-    photoUrl = undefined;
-    photoImage.removeAttribute('src');
-    photoImage.hidden = true;
-    photoRemove.hidden = true;
-    photoLink.hidden = true;
-    photoLabel.textContent = 'Добавить фото';
-    photoStatus.textContent = 'Фото убрано.';
-    photoContinue.textContent = 'Продолжить без фото';
-    setPreviewImage();
-    photoInput.focus();
   });
 
   find('.picker-show-all').addEventListener('click', () => {
@@ -435,7 +361,7 @@ export function initPicker(shell, {
     if (!items.length) return;
     const lines = items.flatMap(item => ['— ' + item.title, ...item.lines]);
     closeEditor();
-    openQuote({ order: { vehicle, lines, hasPhoto: Boolean(photoUrl) } });
+    openQuote({ order: { vehicle, lines } });
   });
 
   function resetScroll() { scrollRegion.scrollTop = 0; }

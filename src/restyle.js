@@ -33,10 +33,6 @@ if (saved) {
   fields.parts.value = saved.parts;
   fields.dechrome.checked = saved.dechrome;
 }
-if (editorSession?.photoColor) {
-  fields.color.value = 'custom';
-  fields.custom.value = editorSession.photoColor;
-}
 
 function updatePreview() {
   const color = fields.color.value;
@@ -155,67 +151,63 @@ form.addEventListener('submit', event => {
   finishSelection(openQuote, { serviceId: quoteService, selection: lines.length ? { summary: lines.join('. ') + '.', lines } : undefined }, undefined, saved);
 });
 
-const reference = vinyl.querySelector('.vinyl-reference');
-const photoInput = reference.querySelector('input');
-const photoLabel = reference.querySelector('.vinyl-photo-label');
-const photo = reference.querySelector('.vinyl-photo');
-const photoMessage = reference.querySelector('.vinyl-photo-message');
-const removePhoto = reference.querySelector('.vinyl-remove-photo');
-const acceptedPhotos = new Set(['image/jpeg', 'image/png', 'image/webp']);
-let photoUrl;
-let photoAttempt = 0;
+if (editorSession) {
+  vinyl.querySelector('.vinyl-reference').remove();
+} else {
+  const reference = vinyl.querySelector('.vinyl-reference');
+  const photoInput = reference.querySelector('input');
+  const photoLabel = reference.querySelector('.vinyl-photo-label');
+  const photo = reference.querySelector('.vinyl-photo');
+  const photoMessage = reference.querySelector('.vinyl-photo-message');
+  const removePhoto = reference.querySelector('.vinyl-remove-photo');
+  const acceptedPhotos = new Set(['image/jpeg', 'image/png', 'image/webp']);
+  let photoUrl;
+  let photoAttempt = 0;
 
-if (editorSession?.photoUrl) {
-  photo.src = editorSession.photoUrl;
-  photo.hidden = false;
-  reference.open = true;
-  photoLabel.textContent = 'Выбрать другое фото';
-  photoMessage.textContent = 'Фото из шага «Автомобиль».';
+  photoInput.addEventListener('change', async () => {
+    const file = photoInput.files[0];
+    if (!file) return;
+    photoInput.value = '';
+    const attempt = ++photoAttempt;
+    if (!acceptedPhotos.has(file.type) || file.size > 15 * 1024 * 1024) {
+      photoMessage.textContent = 'Выберите JPG, PNG или WebP до 15 МБ.';
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    const candidate = new Image();
+    candidate.src = url;
+    try {
+      await candidate.decode();
+      if (attempt !== photoAttempt) return;
+      if (photoUrl) URL.revokeObjectURL(photoUrl);
+      photoUrl = url;
+      photo.src = url;
+      photo.hidden = false;
+      removePhoto.hidden = false;
+      photoLabel.textContent = 'Заменить фото';
+      photoMessage.textContent = 'Фото открыто для сравнения.';
+    } catch {
+      if (attempt === photoAttempt) photoMessage.textContent = 'Фото не открылось. Попробуйте другой файл.';
+    } finally {
+      if (url !== photoUrl) URL.revokeObjectURL(url);
+    }
+  });
+
+  removePhoto.addEventListener('click', () => {
+    photoAttempt++;
+    URL.revokeObjectURL(photoUrl);
+    photoUrl = undefined;
+    photo.removeAttribute('src');
+    photo.hidden = true;
+    photoLabel.textContent = 'Добавить фото';
+    photoMessage.textContent = 'Фото убрано.';
+    removePhoto.hidden = true;
+    photoInput.focus();
+  });
+  reference.hidden = false;
 }
-
-photoInput.addEventListener('change', async () => {
-  const file = photoInput.files[0];
-  if (!file) return;
-  photoInput.value = '';
-  const attempt = ++photoAttempt;
-  if (!acceptedPhotos.has(file.type) || file.size > 15 * 1024 * 1024) {
-    photoMessage.textContent = 'Выберите JPG, PNG или WebP до 15 МБ.';
-    return;
-  }
-  const url = URL.createObjectURL(file);
-  const candidate = new Image();
-  candidate.src = url;
-  try {
-    await candidate.decode();
-    if (attempt !== photoAttempt) return;
-    if (photoUrl) URL.revokeObjectURL(photoUrl);
-    photoUrl = url;
-    photo.src = url;
-    photo.hidden = false;
-    removePhoto.hidden = false;
-    photoLabel.textContent = 'Заменить фото';
-    photoMessage.textContent = 'Фото открыто для сравнения.';
-  } catch {
-    if (attempt === photoAttempt) photoMessage.textContent = 'Фото не открылось. Попробуйте другой файл.';
-  } finally {
-    if (url !== photoUrl) URL.revokeObjectURL(url);
-  }
-});
-
-removePhoto.addEventListener('click', () => {
-  photoAttempt++;
-  URL.revokeObjectURL(photoUrl);
-  photoUrl = undefined;
-  photo.removeAttribute('src');
-  photo.hidden = true;
-  photoLabel.textContent = 'Добавить фото';
-  photoMessage.textContent = 'Фото убрано.';
-  removePhoto.hidden = true;
-  photoInput.focus();
-});
 
 updatePreview();
 syncDechrome();
 form.hidden = false;
-reference.hidden = false;
 original.hidden = false;

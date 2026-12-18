@@ -1,6 +1,6 @@
 # GlossGurus
 
-[Сайт с видео BMW M4](https://nacky-design.github.io/glossgurus/) · [CarKviz](https://nacky-design.github.io/glossgurus/podbor/) · [Рабочая ветка gg-02/site-build](https://github.com/Nacky-Design/glossgurus/tree/gg-02/site-build)
+[Сайт с видео BMW M4](https://nacky-design.github.io/glossgurus/) · [Подбор услуг](https://nacky-design.github.io/glossgurus/podbor/) · [Демо CarKviz](https://nacky-design.github.io/glossgurus/carkviz-demo/) · [Рабочая ветка gg-02/site-build](https://github.com/Nacky-Design/glossgurus/tree/gg-02/site-build)
 
 ## Локальный запуск
 
@@ -17,6 +17,7 @@ npm run dev -- --host 0.0.0.0 --port 3000 --strictPort
 
 - [Сводка сборки и карта маршрутов](docs/engineering/GLOSSGURUS_SITE_BUILD.md)
 - [Полный UI Kit v1](https://github.com/Nacky-Design/glossgurus/blob/aabc518ac8fe437643fe567798d2f9c6076b81ee/docs/archives/GG-02/ui-kit-v1-candidate/standalone-preview.html) · [Индекс документов](https://github.com/Nacky-Design/glossgurus/blob/aabc518ac8fe437643fe567798d2f9c6076b81ee/docs/PROJECT_INDEX.md)
-- [CarKviz](docs/engineering/GLOSSGURUS_SITE_BUILD.md#carkviz) — настройка десяти услуг внутри подбора. Сверить опции и автомобиль с прототипами, проверить действия на узких экранах и при открытой клавиатуре.
+- [CarKviz](docs/engineering/GLOSSGURUS_SITE_BUILD.md#carkviz) открывается из сквозного баннера. Сейчас это демонстрация на Lada Vesta. Следующий этап — рабочая визуализация по фото автомобиля.
+- [Подбор услуг](docs/engineering/GLOSSGURUS_SITE_BUILD.md#общий-подбор-услуг) позволяет вручную настроить до десяти услуг и собрать общий запрос на расчёт без фото.
 
 Расчёт хранится в текущей вкладке. Запрос готовит письмо, которое пользователь отправляет через почтовое приложение.

@@ -1,4 +1,5 @@
 import '../styles/site.css';
+import './carkviz-dialog.js';
 import { initPicker } from './picker.js';
 import { initQuote } from './quote.js';
 import { services, imageFiles } from './services.js';
