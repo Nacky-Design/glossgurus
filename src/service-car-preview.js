@@ -80,17 +80,6 @@ const previews = {
       return {};
     },
   },
-  'interior-film': {
-    icons: {
-      display: ['screen', 'Экран мультимедиа'],
-      console: ['console', 'Центральная консоль'],
-      'door-trim': ['door', 'Вставки на дверях'],
-      other: ['shield', 'Другая деталь салона'],
-    },
-    selection(form) {
-      return { icons: [...checked(form, 'part'), form.elements.other.value.trim() && 'other'] };
-    },
-  },
 };
 
 function checked(form, name) {

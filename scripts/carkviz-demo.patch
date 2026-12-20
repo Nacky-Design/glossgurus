@@ -8,22 +8,37 @@ index fdade25..38d1f0a 100644
 +    <meta name="theme-color" content="#171719" />
 +    <title>CarKviz · GlossGurus</title>
 diff --git a/src/App.tsx b/src/App.tsx
-index 145d298..0fd680c 100644
+index 145d298..1ec0f4f 100644
 --- a/src/App.tsx
 +++ b/src/App.tsx
 @@ -0,0 +1 @@
 +import { useLayoutEffect } from 'react';
 @@ -15 +15,0 @@ import {
 -  PromoScreen,
-@@ -32,0 +33,4 @@ export default function App() {
+@@ -20,9 +19,0 @@ import { Screen } from './types';
+-const WORKSHOP_SCREENS = new Set([
+-  Screen.ChooseChanges,
+-  Screen.Configuration,
+-  Screen.AntiChrome,
+-  Screen.ConfigurationReview,
+-]);
+-
+-const RESULT_SCREENS = new Set([Screen.BeforeAfter, Screen.MasterForm]);
+-
+@@ -32,0 +24,4 @@ export default function App() {
 +  useLayoutEffect(() => {
 +    window.scrollTo(0, 0);
 +  }, [state.screen]);
 +
-@@ -39,2 +42,0 @@ export default function App() {
+@@ -34,2 +29,2 @@ export default function App() {
+-    if (WORKSHOP_SCREENS.has(state.screen)) return <DesktopWorkshopScreen />;
+-    if (RESULT_SCREENS.has(state.screen)) return <DesktopResultScreen />;
++    if (state.screen === Screen.Configuration) return <DesktopWorkshopScreen />;
++    if (state.screen === Screen.MasterForm) return <DesktopResultScreen />;
+@@ -39,2 +33,0 @@ export default function App() {
 -    case Screen.Promo:
 -      return <PromoScreen />;
-@@ -62 +64 @@ export default function App() {
+@@ -62 +55 @@ export default function App() {
 -      return <PromoScreen />;
 +      return <PhotoUploadScreen />;
 diff --git a/src/components/AdditionalServicesList.tsx b/src/components/AdditionalServicesList.tsx
@@ -77,62 +92,249 @@ index 69281e2..9311fe6 100644
 -          <X size={18} />
 +          {embedded ? <X size={20} /> : <RotateCcw size={18} />}
 diff --git a/src/components/AppShell.tsx b/src/components/AppShell.tsx
-index f9732a2..6927d22 100644
+index f9732a2..1dc5ee6 100644
 --- a/src/components/AppShell.tsx
 +++ b/src/components/AppShell.tsx
-@@ -40 +40 @@ export function AppShell({ screen, onClose, children, footer, className = '' }:
+@@ -3,0 +4 @@ import { useDockEnter } from '../hooks/useDockEnter';
++import { useDesktop } from '../hooks/useDesktop';
+@@ -16,0 +18 @@ export function AppShell({ screen, onClose, children, footer, className = '' }:
++  const desktop = useDesktop();
+@@ -18,3 +20,3 @@ export function AppShell({ screen, onClose, children, footer, className = '' }:
+-  return (
+-    <>
+-      <div className="min-h-screen bg-bg-page px-4 py-4 md:flex md:items-start md:justify-center md:py-8 lg:hidden">
++  if (!desktop) {
++    return (
++      <div className="min-h-screen bg-bg-page px-4 py-4 md:flex md:items-start md:justify-center md:py-8">
+@@ -28,0 +31,2 @@ export function AppShell({ screen, onClose, children, footer, className = '' }:
++    );
++  }
+@@ -30,7 +34,7 @@ export function AppShell({ screen, onClose, children, footer, className = '' }:
+-      <div className="relative hidden h-dvh flex-col overflow-hidden bg-black lg:flex">
+-        <section className="relative min-h-0 flex-1">
+-          <DesktopStagePhoto screen={screen} />
+-          <div className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-black/60 to-transparent px-8 pb-16 pt-6">
+-            <div className="pointer-events-auto">
+-              <AppHeader step={getStepNumber(screen)} onClose={onClose} variant="overlay" />
+-            </div>
++  return (
++    <div className="relative flex h-dvh flex-col overflow-hidden bg-black">
++      <section className="relative min-h-0 flex-1">
++        <DesktopStagePhoto screen={screen} />
++        <div className="pointer-events-none absolute inset-x-0 top-0 z-20 bg-gradient-to-b from-black/60 to-transparent px-8 pb-16 pt-6">
++          <div className="pointer-events-auto">
++            <AppHeader step={getStepNumber(screen)} onClose={onClose} variant="overlay" />
+@@ -38,15 +42,15 @@ export function AppShell({ screen, onClose, children, footer, className = '' }:
+-        </section>
+-        <aside
 -          className={`relative z-10 flex shrink-0 overflow-hidden border-t border-white/10 bg-[#0B1020]/95 backdrop-blur-xl ${
-+          className={`relative z-10 flex shrink-0 overflow-hidden border-t border-white/10 bg-bg-primary/95 backdrop-blur-xl ${
+-            dockEnter ? 'dock-slide-up' : ''
+-          }`}
+-        >
+-          <div className={`min-w-0 flex-1 overflow-hidden px-8 py-4 screen-enter ${className}`}>{children}</div>
+-          {footer ? (
+-            <div className="flex w-[22rem] shrink-0 flex-col justify-center border-l border-white/10 px-6 py-4">
+-              {footer}
+-            </div>
+-          ) : null}
+-        </aside>
+-      </div>
+-    </>
++        </div>
++      </section>
++      <aside
++        className={`relative z-10 flex max-h-[55dvh] shrink-0 overflow-hidden border-t border-white/10 bg-bg-primary/95 backdrop-blur-xl ${
++          dockEnter ? 'dock-slide-up' : ''
++        }`}
++      >
++        <div className={`min-w-0 flex-1 overflow-auto px-8 py-4 screen-enter ${className}`}>{children}</div>
++        {footer ? (
++          <div className="flex w-[22rem] shrink-0 flex-col justify-center border-l border-white/10 px-6 py-4">
++            {footer}
++          </div>
++        ) : null}
++      </aside>
++    </div>
 diff --git a/src/components/BeforeAfterSlider.tsx b/src/components/BeforeAfterSlider.tsx
-index 46c463d..648f791 100644
+index 46c463d..13820dd 100644
 --- a/src/components/BeforeAfterSlider.tsx
 +++ b/src/components/BeforeAfterSlider.tsx
-@@ -2,0 +3 @@ import { ASSETS } from '../config/assets';
+@@ -1 +0,0 @@
+-import { useRef } from 'react';
+@@ -2,0 +2,2 @@ import { ASSETS } from '../config/assets';
 +import { useApp } from '../context/AppContext';
-@@ -20,0 +22,2 @@ export function BeforeAfterSlider({
-+  const { state } = useApp();
-+  const result = state.resultSrc || ASSETS.carOriginal;
-@@ -33 +36 @@ export function BeforeAfterSlider({
++import { CONTENT } from '../config/content';
+@@ -4,18 +5,4 @@ import { ASSETS } from '../config/assets';
+-interface BeforeAfterSliderProps {
+-  position: number;
+-  onChange: (position: number) => void;
+-  beforeLabel: string;
+-  afterLabel: string;
+-  fill?: boolean;
+-  className?: string;
+-}
+-
+-export function BeforeAfterSlider({
+-  position,
+-  onChange,
+-  beforeLabel,
+-  afterLabel,
+-  fill = false,
+-  className = '',
+-}: BeforeAfterSliderProps) {
+-  const containerRef = useRef<HTMLDivElement>(null);
++export function BeforeAfterSlider({ fill = false }: { fill?: boolean }) {
++  const { state, dispatch } = useApp();
++  const result = state.previews[state.previewIndex];
++  if (!result) return null;
+@@ -23,6 +10,4 @@ export function BeforeAfterSlider({
+-  const updatePosition = (clientX: number) => {
+-    const rect = containerRef.current?.getBoundingClientRect();
+-    if (!rect) return;
+-    const next = ((clientX - rect.left) / rect.width) * 100;
+-    onChange(Math.min(100, Math.max(0, next)));
+-  };
++  const position = state.sliderPosition;
++  const pictureStyle = 'absolute inset-0 h-full w-full object-cover object-[center_56%]';
++  const badgeStyle = 'pointer-events-none absolute rounded-full bg-black/65 px-3 py-1 text-xs font-medium text-white';
++  const badgeTop = fill ? 'top-16' : 'top-3';
+@@ -30,2 +15,26 @@ export function BeforeAfterSlider({
+-  if (fill) {
+-    return (
++  return (
++    <div className={`relative overflow-hidden bg-bg-surface focus-within:ring-2 focus-within:ring-inset focus-within:ring-accent ${fill ? 'h-full w-full' : 'aspect-video rounded-card'}`}>
++      <img src={result.src} alt={CONTENT.result.after} className={pictureStyle} draggable={false} />
++      <img
++        src={ASSETS.carOriginal}
++        alt={CONTENT.result.before}
++        className={pictureStyle}
++        style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
++        draggable={false}
++      />
++      <input
++        type="range"
++        min={0}
++        max={100}
++        step={1}
++        value={position}
++        onChange={(event) => dispatch({ type: 'SET_SLIDER_POSITION', position: event.currentTarget.valueAsNumber })}
++        onPointerDown={(event) => {
++          const rect = event.currentTarget.getBoundingClientRect();
++          const next = Math.round((event.clientX - rect.left) / rect.width * 100);
++          dispatch({ type: 'SET_SLIDER_POSITION', position: Math.max(0, Math.min(100, next)) });
++        }}
++        aria-label="Сравнить до и после"
++        aria-valuetext={`До ${position}%, после ${100 - position}%`}
++        className="absolute inset-0 z-10 m-0 h-full w-full cursor-ew-resize touch-pan-y opacity-0"
++      />
+@@ -33 +42,3 @@ export function BeforeAfterSlider({
 -        className={`relative flex h-full w-full items-center justify-center overflow-hidden bg-[#070B18] touch-none select-none ${className}`}
-+        className={`relative flex h-full w-full items-center justify-center overflow-hidden bg-bg-primary touch-none select-none ${className}`}
-@@ -37 +40 @@ export function BeforeAfterSlider({
++        className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white/90"
++        style={{ left: `${position}%` }}
++        aria-hidden
+@@ -35,93 +46,2 @@ export function BeforeAfterSlider({
+-        {/* Ambient atmospheric backdrop */}
+-        <img
 -          src={ASSETS.carOrange}
-+          src={result}
-@@ -62 +65 @@ export function BeforeAfterSlider({
+-          alt=""
+-          aria-hidden="true"
+-          className="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-20 blur-3xl"
+-        />
+-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/60" />
+-
+-        {/* Stage glow beneath car */}
+-        <div className="pointer-events-none absolute bottom-8 h-32 w-3/4 rounded-full bg-accent/5 blur-3xl" />
+-
+-        {/* Stage photo container */}
+-        <div className="relative flex h-full w-full items-center justify-center p-4 lg:p-6">
+-          <div
+-            ref={containerRef}
+-            className="relative max-h-[calc(100vh-180px)] max-w-full overflow-hidden rounded-2xl shadow-2xl drop-shadow-[0_25px_50px_rgba(0,0,0,0.85)]"
+-            onPointerDown={(event) => {
+-              event.currentTarget.setPointerCapture(event.pointerId);
+-              updatePosition(event.clientX);
+-            }}
+-            onPointerMove={(event) => {
+-              if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+-                updatePosition(event.clientX);
+-              }
+-            }}
+-          >
 -            {/* Base layer (After / Orange) */}
-+            {/* Configured sample */}
-@@ -64 +67 @@ export function BeforeAfterSlider({
+-            <img
 -              src={ASSETS.carOrange}
-+              src={result}
-@@ -69,2 +72,2 @@ export function BeforeAfterSlider({
+-              alt="После"
+-              className="block max-h-[calc(100vh-180px)] w-auto max-w-full object-contain"
+-            />
+-
 -            {/* Clipped overlay layer (Before / White) */}
 -            <div className="absolute inset-0 overflow-hidden" style={{ width: `${position}%` }}>
-+            {/* Original sample aligned with the result */}
-+            <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>
-@@ -72 +75 @@ export function BeforeAfterSlider({
+-              <img
 -                src={ASSETS.carWhite}
-+                src={ASSETS.carOriginal}
-@@ -74,2 +77 @@ export function BeforeAfterSlider({
+-                alt="До"
 -                className="h-full max-w-none object-cover object-left"
 -                style={{ width: containerRef.current?.clientWidth ?? '100%' }}
-+                className="h-full w-full object-contain"
-@@ -105 +107 @@ export function BeforeAfterSlider({
+-              />
+-            </div>
+-
+-            {/* Divider bar and handle */}
+-            <div
+-              className="absolute inset-y-0 z-20 w-0.5 bg-white/90 shadow-[0_0_12px_rgba(255,255,255,0.6)]"
+-              style={{ left: `${position}%` }}
+-            >
+-              <div className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-black/60 shadow-xl backdrop-blur-md transition-transform active:scale-95">
+-                <span className="text-xs font-bold text-white">↔</span>
+-              </div>
+-            </div>
+-
+-            {/* Badges */}
+-            <span className="absolute left-4 top-4 z-20 rounded-full border border-white/10 bg-black/70 px-3.5 py-1 text-xs font-semibold text-white shadow-md backdrop-blur-md">
+-              {beforeLabel}
+-            </span>
+-            <span className="absolute right-4 top-4 z-20 rounded-full border border-white/10 bg-black/70 px-3.5 py-1 text-xs font-semibold text-white shadow-md backdrop-blur-md">
+-              {afterLabel}
+-            </span>
+-          </div>
+-        </div>
+-      </div>
+-    );
+-  }
+-
+-  return (
+-    <div
+-      ref={containerRef}
 -      className={`relative overflow-hidden bg-bg-surface touch-none select-none aspect-[4/3] rounded-card ${className}`}
-+      className={`relative overflow-hidden bg-bg-surface touch-none select-none aspect-video rounded-card ${className}`}
-@@ -116,2 +118,2 @@ export function BeforeAfterSlider({
+-      onPointerDown={(event) => {
+-        event.currentTarget.setPointerCapture(event.pointerId);
+-        updatePosition(event.clientX);
+-      }}
+-      onPointerMove={(event) => {
+-        if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+-          updatePosition(event.clientX);
+-        }
+-      }}
+-    >
 -      <img src={ASSETS.carOrange} alt="После" className="absolute inset-0 h-full w-full object-cover object-[center_bottom]" />
 -      <div className="absolute inset-0 overflow-hidden" style={{ width: `${position}%` }}>
-+      <img src={result} alt="После" className="absolute inset-0 h-full w-full object-cover object-[center_bottom]" />
-+      <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>
-@@ -119 +121 @@ export function BeforeAfterSlider({
+-        <img
 -          src={ASSETS.carWhite}
-+          src={ASSETS.carOriginal}
-@@ -121,2 +123 @@ export function BeforeAfterSlider({
+-          alt="До"
 -          className="h-full w-full max-w-none object-cover object-[center_bottom]"
 -          style={{ width: containerRef.current?.clientWidth ?? '100%' }}
-+          className="h-full w-full object-cover object-[center_bottom]"
+-        />
+-      </div>
+-      <div className="absolute inset-y-0 z-10 w-0.5 bg-white/90" style={{ left: `${position}%` }}>
+-        <div className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-black/35 backdrop-blur-sm">
+-          <span className="text-xs text-white">↔</span>
++        <div className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-black/60 text-sm font-semibold text-white shadow-lg">
++          ↔
+@@ -130,2 +50,2 @@ export function BeforeAfterSlider({
+-      <span className="absolute left-3 top-3 rounded-full bg-black/55 px-3 py-1 text-xs text-white">{beforeLabel}</span>
+-      <span className="absolute right-3 top-3 rounded-full bg-black/55 px-3 py-1 text-xs text-white">{afterLabel}</span>
++      <span className={`${badgeStyle} ${badgeTop} left-3`}>{CONTENT.result.before}</span>
++      <span className={`${badgeStyle} ${badgeTop} right-3`}>{CONTENT.result.after}</span>
 diff --git a/src/components/CarPhoto.tsx b/src/components/CarPhoto.tsx
-index 72a5937..00bec6a 100644
+index 72a5937..806773f 100644
 --- a/src/components/CarPhoto.tsx
 +++ b/src/components/CarPhoto.tsx
 @@ -1,0 +2 @@ import { ASSETS } from '../config/assets';
@@ -143,45 +345,114 @@ index 72a5937..00bec6a 100644
 @@ -14 +15 @@ export function CarPhoto({
 -  variant = 'white',
 +  variant = 'original',
-@@ -22 +23,2 @@ export function CarPhoto({
+@@ -22,53 +23,4 @@ export function CarPhoto({
 -  const src = variant === 'orange' ? ASSETS.carOrange : ASSETS.carWhite;
-+  const { state } = useApp();
-+  const src = variant === 'result' && state.resultSrc ? state.resultSrc : ASSETS.carOriginal;
-@@ -27 +29 @@ export function CarPhoto({
+-
+-  if (fill) {
+-    return (
+-      <div
 -        className={`relative flex h-full w-full items-center justify-center overflow-hidden bg-[#070B18] ${className}`}
-+        className={`relative flex h-full w-full items-center justify-center overflow-hidden bg-bg-primary ${className}`}
-@@ -46 +48 @@ export function CarPhoto({
+-      >
+-        {/* Atmospheric ambient lighting matching the photo */}
+-        <img
+-          src={src}
+-          alt=""
+-          aria-hidden="true"
+-          className="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-20 blur-3xl"
+-        />
+-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/60" />
+-
+-        {/* Stage glow beneath car */}
+-        <div className="pointer-events-none absolute bottom-8 h-32 w-3/4 rounded-full bg-accent/5 blur-3xl" />
+-
+-        {/* Main photo: object-contain with frame ensures car and all 4 wheels are 100% fully visible */}
+-        <div className="relative flex h-full w-full items-center justify-center p-4 lg:p-6">
+-          <div className="relative max-h-full max-w-full">
+-            <img
+-              src={src}
 -              alt="Lada Vesta"
-+              alt="BMW M4"
-@@ -69 +71 @@ export function CarPhoto({
+-              className="max-h-[calc(100vh-180px)] w-auto max-w-full rounded-2xl object-contain shadow-2xl drop-shadow-[0_25px_50px_rgba(0,0,0,0.85)]"
+-            />
+-
+-            {showCropCorners ? (
+-              <div className="pointer-events-none absolute -inset-2 lg:-inset-3 z-10">
+-                <span className="absolute left-0 top-0 h-6 w-6 border-l-2 border-t-2 border-accent" />
+-                <span className="absolute right-0 top-0 h-6 w-6 border-r-2 border-t-2 border-accent" />
+-                <span className="absolute bottom-0 left-0 h-6 w-6 border-b-2 border-l-2 border-accent" />
+-                <span className="absolute bottom-0 right-0 h-6 w-6 border-b-2 border-r-2 border-accent" />
+-              </div>
+-            ) : null}
+-
+-            {badge ? (
+-              <span className="absolute bottom-3 left-3 z-10 rounded-full border border-white/10 bg-black/70 px-3.5 py-1 text-xs font-medium text-white shadow-lg backdrop-blur-md">
+-                {badge}
+-              </span>
+-            ) : null}
+-          </div>
+-        </div>
+-
+-        {generationOverlay ? (
+-          <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
 -            <div className="generation-sweep absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-[#D86A24]/35 to-transparent" />
-+            <div className="generation-sweep absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-accent/35 to-transparent" />
-@@ -79 +81 @@ export function CarPhoto({
+-          </div>
+-        ) : null}
+-      </div>
+-    );
+-  }
++  const { state } = useApp();
++  const preview = state.previews[state.previewIndex];
++  const src = variant === 'result' && preview ? preview.src : ASSETS.carOriginal;
++  const frame = fill ? 'h-full w-full' : compact ? 'aspect-[16/10] rounded-card' : 'aspect-video rounded-card';
+@@ -77,13 +29,9 @@ export function CarPhoto({
+-    <div
+-      className={`relative overflow-hidden bg-bg-surface ${
 -        compact ? 'aspect-[16/10] rounded-card' : 'aspect-[4/3] rounded-card'
-+        compact ? 'aspect-[16/10] rounded-card' : 'aspect-video rounded-card'
-@@ -82 +84 @@ export function CarPhoto({
+-      } ${className}`}
+-    >
 -      <img src={src} alt="Lada Vesta" className="h-full w-full object-cover object-[center_bottom]" />
-+      <img src={src} alt="BMW M4" className="h-full w-full object-cover object-[center_bottom]" />
-@@ -93 +95 @@ export function CarPhoto({
+-      {showCropCorners ? (
+-        <>
+-          <span className="absolute left-4 top-4 h-6 w-6 border-l-2 border-t-2 border-accent" />
+-          <span className="absolute right-4 top-4 h-6 w-6 border-r-2 border-t-2 border-accent" />
+-          <span className="absolute bottom-4 left-4 h-6 w-6 border-b-2 border-l-2 border-accent" />
+-          <span className="absolute bottom-4 right-4 h-6 w-6 border-b-2 border-r-2 border-accent" />
+-        </>
++    <div className={`relative overflow-hidden bg-bg-surface ${frame} ${className}`}>
++      <img src={src} alt="BMW M4" className="absolute inset-0 h-full w-full object-cover object-[center_56%]" />
++      {showCropCorners && !fill ? (
++        <div className="pointer-events-none absolute inset-4" aria-hidden>
++          <span className="absolute left-0 top-0 h-6 w-6 border-l-2 border-t-2 border-accent" />
++          <span className="absolute right-0 top-0 h-6 w-6 border-r-2 border-t-2 border-accent" />
++          <span className="absolute bottom-0 left-0 h-6 w-6 border-b-2 border-l-2 border-accent" />
++          <span className="absolute bottom-0 right-0 h-6 w-6 border-b-2 border-r-2 border-accent" />
++        </div>
+@@ -92,2 +40,2 @@ export function CarPhoto({
+-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
 -          <div className="generation-sweep absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-[#D86A24]/35 to-transparent" />
++        <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden" aria-hidden>
 +          <div className="generation-sweep absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-accent/35 to-transparent" />
+@@ -97 +45 @@ export function CarPhoto({
+-        <span className="absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-xs text-text-primary backdrop-blur-sm">
++        <span className="absolute bottom-3 left-3 rounded-full bg-black/65 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
 diff --git a/src/components/ColorSwatch.tsx b/src/components/ColorSwatch.tsx
-index 56c107d..0aa06c0 100644
+index 56c107d..b75d42e 100644
 --- a/src/components/ColorSwatch.tsx
 +++ b/src/components/ColorSwatch.tsx
-@@ -21 +21 @@ export function ColorSwatch({ label, hex, selected = false, onClick, custom = fa
+@@ -15,0 +16 @@ export function ColorSwatch({ label, hex, selected = false, onClick, custom = fa
++      aria-pressed={selected}
+@@ -21 +22 @@ export function ColorSwatch({ label, hex, selected = false, onClick, custom = fa
 -            ? 'border-accent shadow-[0_0_14px_rgba(23,105,255,0.4)] ring-2 ring-accent/30'
 +            ? 'border-accent shadow-[0_0_14px_rgba(228,60,48,0.4)] ring-2 ring-accent/30'
-@@ -27 +27 @@ export function ColorSwatch({ label, hex, selected = false, onClick, custom = fa
+@@ -27 +28 @@ export function ColorSwatch({ label, hex, selected = false, onClick, custom = fa
 -          style={{ background: custom ? 'linear-gradient(135deg, #1769FF 0%, #D86A24 100%)' : hex }}
 +          style={{ background: custom ? 'linear-gradient(135deg, #E43C30 0%, #F3F3F3 100%)' : hex }}
 diff --git a/src/components/DesktopStagePhoto.tsx b/src/components/DesktopStagePhoto.tsx
-index 8bb1cb9..52f4bce 100644
+index 8bb1cb9..a00b97f 100644
 --- a/src/components/DesktopStagePhoto.tsx
 +++ b/src/components/DesktopStagePhoto.tsx
 @@ -9 +9 @@ export function DesktopStagePhoto({ screen }: { screen: Screen }) {
 -  const { state, dispatch, goTo } = useApp();
-+  const { state, dispatch } = useApp();
++  const { state } = useApp();
 @@ -13,6 +13,2 @@ export function DesktopStagePhoto({ screen }: { screen: Screen }) {
 -      <button
 -        type="button"
@@ -198,12 +469,21 @@ index 8bb1cb9..52f4bce 100644
 -      </button>
 +        </span>
 +      </div>
-@@ -27,0 +22 @@ export function DesktopStagePhoto({ screen }: { screen: Screen }) {
-+    if (!state.resultSrc) return <CarPhoto fill badge={CONTENT.chooseChanges.originalBadge} />;
-@@ -40 +35 @@ export function DesktopStagePhoto({ screen }: { screen: Screen }) {
+@@ -28,9 +22 @@ export function DesktopStagePhoto({ screen }: { screen: Screen }) {
+-    return (
+-      <BeforeAfterSlider
+-        fill
+-        position={state.sliderPosition}
+-        onChange={(position) => dispatch({ type: 'SET_SLIDER_POSITION', position })}
+-        beforeLabel={CONTENT.result.before}
+-        afterLabel={CONTENT.result.after}
+-      />
+-    );
++    return state.previews.length ? <BeforeAfterSlider fill /> : <CarPhoto fill badge={CONTENT.chooseChanges.originalBadge} />;
+@@ -40 +26 @@ export function DesktopStagePhoto({ screen }: { screen: Screen }) {
 -    return <CarPhoto fill variant="orange" />;
 +    return <CarPhoto fill variant="result" />;
-@@ -45,6 +40 @@ export function DesktopStagePhoto({ screen }: { screen: Screen }) {
+@@ -45,6 +31 @@ export function DesktopStagePhoto({ screen }: { screen: Screen }) {
 -      <CarPhoto
 -        fill
 -        generationOverlay
@@ -211,7 +491,7 @@ index 8bb1cb9..52f4bce 100644
 -        badge={CONTENT.generation.previewBadge}
 -      />
 +      <CarPhoto fill generationOverlay />
-@@ -58 +48 @@ export function DesktopStagePhoto({ screen }: { screen: Screen }) {
+@@ -58 +39 @@ export function DesktopStagePhoto({ screen }: { screen: Screen }) {
 -      badge={screen === Screen.PhotoCheck ? CONTENT.photoCheck.carLabel : CONTENT.chooseChanges.originalBadge}
 +      badge={screen === Screen.PhotoCheck ? undefined : CONTENT.chooseChanges.originalBadge}
 diff --git a/src/components/ServiceCard.tsx b/src/components/ServiceCard.tsx
@@ -326,35 +606,43 @@ index 6fa8aa8..b37f91a 100644
 -    telegram: 'Написать в Telegram',
 +    title: 'Примерка завершена',
 diff --git a/src/context/AppContext.tsx b/src/context/AppContext.tsx
-index 65555c0..abbe3da 100644
+index 65555c0..da3e8ef 100644
 --- a/src/context/AppContext.tsx
 +++ b/src/context/AppContext.tsx
-@@ -11,0 +12 @@ import { appReducer, createInitialState, isValidPhone } from '../utils/stateHelp
-+import { getSamplePreview } from '../utils/samplePreview';
+@@ -12 +12,2 @@ import { appReducer, createInitialState, isValidPhone } from '../utils/stateHelp
+-import type { AppAction, AppState } from '../types';
++import { getSamplePreviews } from '../utils/samplePreview';
++import type { AppAction, AppState, PreviewFrame } from '../types';
 @@ -21 +22 @@ interface AppContextValue {
 -  completeGeneration: () => void;
-+  completeGeneration: (src: string) => void;
++  completeGeneration: (previews: PreviewFrame[]) => void;
 @@ -39,3 +40,2 @@ export function AppProvider({ children }: { children: ReactNode }) {
 -  const completeGeneration = useCallback(() => {
 -    dispatch({ type: 'SET_GENERATION_PROGRESS', progress: 100 });
 -    dispatch({ type: 'SET_SCREEN', screen: Screen.BeforeAfter });
-+  const completeGeneration = useCallback((src: string) => {
-+    dispatch({ type: 'SHOW_RESULT', src });
++  const completeGeneration = useCallback((previews: PreviewFrame[]) => {
++    dispatch({ type: 'SHOW_RESULT', previews });
 @@ -54,3 +54,3 @@ export function AppProvider({ children }: { children: ReactNode }) {
 -    dispatch({ type: 'SET_GENERATION_PROGRESS', progress: 0 });
 -    dispatch({ type: 'SET_SCREEN', screen: Screen.Generation });
 -  }, []);
-+    if (getSamplePreview(state)) dispatch({ type: 'SET_SCREEN', screen: Screen.Generation });
-+    else completeGeneration('');
++    if (getSamplePreviews(state).length) dispatch({ type: 'SET_SCREEN', screen: Screen.Generation });
++    else completeGeneration([]);
 +  }, [state, completeGeneration]);
 diff --git a/src/screens/BeforeAfterScreen.tsx b/src/screens/BeforeAfterScreen.tsx
-index 7f7e59a..1b086cc 100644
+index 7f7e59a..b45c79a 100644
 --- a/src/screens/BeforeAfterScreen.tsx
 +++ b/src/screens/BeforeAfterScreen.tsx
 @@ -1 +1 @@
 -import { AppShell, ConfigurationSummary, PrimaryButton, BeforeAfterSlider } from '../components';
 +import { AppShell, CarPhoto, ConfigurationSummary, PrimaryButton, BeforeAfterSlider } from '../components';
-@@ -17,6 +17,3 @@ export function BeforeAfterScreen() {
+@@ -6 +6,2 @@ import { useApp } from '../context/AppContext';
+-import { buildVisualSummary, getConfigurationSummary } from '../utils/stateHelpers';
++import { useDesktop } from '../hooks/useDesktop';
++import { getConfigurationSummary } from '../utils/stateHelpers';
+@@ -9,0 +11 @@ export function BeforeAfterScreen() {
++  const desktop = useDesktop();
+@@ -17,6 +19,3 @@ export function BeforeAfterScreen() {
 -        <div className="space-y-3">
 -          <p className="text-center text-sm text-text-muted">{CONTENT.result.hint}</p>
 -          <PrimaryButton onClick={() => goTo(Screen.MasterForm)}>
@@ -364,25 +652,65 @@ index 7f7e59a..1b086cc 100644
 +        <PrimaryButton onClick={() => goTo(Screen.MasterForm)}>
 +          {CONTENT.result.cta}
 +        </PrimaryButton>
-@@ -26 +23 @@ export function BeforeAfterScreen() {
+@@ -25,9 +24,19 @@ export function BeforeAfterScreen() {
+-      <div className="space-y-5 pt-2">
 -        <BeforeAfterSlider
-+        {state.resultSrc ? <BeforeAfterSlider
-@@ -32 +29,2 @@ export function BeforeAfterScreen() {
+-          className="lg:hidden"
+-          position={state.sliderPosition}
+-          onChange={(position) => dispatch({ type: 'SET_SLIDER_POSITION', position })}
+-          beforeLabel={CONTENT.result.before}
+-          afterLabel={CONTENT.result.after}
 -        />
-+        /> : <CarPhoto badge={CONTENT.chooseChanges.originalBadge} className="lg:hidden" />}
-+        {!state.resultSrc && <p className="text-sm text-text-muted">{CONTENT.result.noPreview}</p>}
-@@ -35 +33 @@ export function BeforeAfterScreen() {
+-        <p className="text-center text-base font-medium text-text-primary">{buildVisualSummary(state)}</p>
++      <div className="space-y-5 pt-2 lg:flex lg:flex-wrap lg:items-center lg:gap-3 lg:space-y-0 lg:pt-0">
++        <div className="lg:hidden">
++          {state.previews.length ? <BeforeAfterSlider /> : <CarPhoto badge={CONTENT.chooseChanges.originalBadge} />}
++        </div>
++        {state.previews.length > 1 && (
++          <div className="flex flex-wrap gap-2" role="group" aria-label="Варианты примерки">
++            {state.previews.map((preview, index) => (
++              <button
++                key={preview.label}
++                type="button"
++                aria-pressed={index === state.previewIndex}
++                onClick={() => dispatch({ type: 'SET_PREVIEW', index })}
++                className="rounded-xl border border-white/20 px-4 py-2 text-sm font-semibold aria-pressed:border-accent aria-pressed:bg-accent"
++              >
++                {preview.label}
++              </button>
++            ))}
++          </div>
++        )}
+@@ -35 +44,2 @@ export function BeforeAfterScreen() {
 -          visualizeTitle={CONTENT.review.visualize}
-+          visualizeTitle={state.resultSrc ? CONTENT.review.visualize : CONTENT.review.selection}
++          compact={desktop}
++          visualizeTitle={CONTENT.review.selection}
+@@ -43 +53 @@ export function BeforeAfterScreen() {
+-          className="mx-auto flex items-center gap-2 text-sm text-text-muted"
++          className="mx-auto flex items-center gap-2 text-sm text-text-muted lg:mx-0"
+diff --git a/src/screens/ChooseChangesScreen.tsx b/src/screens/ChooseChangesScreen.tsx
+index 671d9a6..06d0701 100644
+--- a/src/screens/ChooseChangesScreen.tsx
++++ b/src/screens/ChooseChangesScreen.tsx
+@@ -36 +36 @@ export function ChooseChangesScreen() {
+-          <h1 className="text-[32px] font-bold leading-tight tracking-[-0.03em] text-text-primary">
++          <h1 className="text-[32px] lg:text-xl font-bold leading-tight tracking-[-0.03em] text-text-primary">
+@@ -41 +41 @@ export function ChooseChangesScreen() {
+-        <div className="space-y-3">
++        <div className="grid gap-3 lg:grid-cols-3">
 diff --git a/src/screens/ConfigurationReviewScreen.tsx b/src/screens/ConfigurationReviewScreen.tsx
-index 15e3d43..a7eee64 100644
+index 15e3d43..40a7414 100644
 --- a/src/screens/ConfigurationReviewScreen.tsx
 +++ b/src/screens/ConfigurationReviewScreen.tsx
-@@ -6,0 +7 @@ import { getConfigurationSummary } from '../utils/stateHelpers';
-+import { getSamplePreview } from '../utils/samplePreview';
-@@ -10,0 +12 @@ export function ConfigurationReviewScreen() {
-+  const hasPreview = Boolean(getSamplePreview(state));
-@@ -17,6 +19,3 @@ export function ConfigurationReviewScreen() {
+@@ -5,0 +6 @@ import { useApp } from '../context/AppContext';
++import { useDesktop } from '../hooks/useDesktop';
+@@ -6,0 +8 @@ import { getConfigurationSummary } from '../utils/stateHelpers';
++import { getSamplePreviews } from '../utils/samplePreview';
+@@ -9,0 +12 @@ export function ConfigurationReviewScreen() {
++  const desktop = useDesktop();
+@@ -10,0 +14 @@ export function ConfigurationReviewScreen() {
++  const hasPreview = getSamplePreviews(state).length > 0;
+@@ -17,6 +21,3 @@ export function ConfigurationReviewScreen() {
 -        <div className="space-y-3">
 -          <p className="text-center text-sm text-text-muted">{CONTENT.review.timing}</p>
 -          <PrimaryButton onClick={continueFromReview} icon={<Sparkles size={18} />}>
@@ -392,15 +720,22 @@ index 15e3d43..a7eee64 100644
 +        <PrimaryButton onClick={continueFromReview} icon={<Sparkles size={18} />}>
 +          {hasPreview ? CONTENT.review.cta : CONTENT.review.continueToQuote}
 +        </PrimaryButton>
-@@ -31 +29,0 @@ export function ConfigurationReviewScreen() {
+@@ -28 +29 @@ export function ConfigurationReviewScreen() {
+-          <h1 className="text-[32px] font-bold leading-tight tracking-[-0.03em] text-text-primary">
++          <h1 className="text-[32px] font-bold leading-tight tracking-[-0.03em] text-text-primary lg:text-xl">
+@@ -31 +31,0 @@ export function ConfigurationReviewScreen() {
 -          <p className="mt-3 text-base text-text-muted">{CONTENT.review.text}</p>
-@@ -34 +32 @@ export function ConfigurationReviewScreen() {
+@@ -34 +34,2 @@ export function ConfigurationReviewScreen() {
 -          visualizeTitle={CONTENT.review.visualize}
-+          visualizeTitle={hasPreview ? CONTENT.review.visualize : CONTENT.review.selection}
++          compact={desktop}
++          visualizeTitle={CONTENT.review.selection}
 diff --git a/src/screens/DesktopResultScreen.tsx b/src/screens/DesktopResultScreen.tsx
-index 986f867..ca900ae 100644
+index 986f867..29eef8d 100644
 --- a/src/screens/DesktopResultScreen.tsx
 +++ b/src/screens/DesktopResultScreen.tsx
+@@ -17 +17 @@ export function DesktopResultScreen() {
+-      screen={Screen.BeforeAfter}
++      screen={Screen.MasterForm}
 @@ -20,4 +20 @@ export function DesktopResultScreen() {
 -        <div className="space-y-3">
 -          <p className="text-center text-xs text-text-muted">{CONTENT.form.privacy}</p>
@@ -408,17 +743,20 @@ index 986f867..ca900ae 100644
 -        </div>
 +        <PrimaryButton onClick={() => submitForm()}>{CONTENT.form.cta}</PrimaryButton>
 @@ -40,0 +38 @@ export function DesktopResultScreen() {
-+        {!state.resultSrc && <p className="text-sm text-text-muted">{CONTENT.result.noPreview}</p>}
++        {!state.previews.length && <p className="text-sm text-text-muted">{CONTENT.result.noPreview}</p>}
 @@ -43 +41 @@ export function DesktopResultScreen() {
 -          visualizeTitle={CONTENT.review.visualize}
-+          visualizeTitle={state.resultSrc ? CONTENT.review.visualize : CONTENT.review.selection}
++          visualizeTitle={CONTENT.review.selection}
 diff --git a/src/screens/DesktopWorkshopScreen.tsx b/src/screens/DesktopWorkshopScreen.tsx
-index 612aae3..c0a72ba 100644
+index 612aae3..54e3ebf 100644
 --- a/src/screens/DesktopWorkshopScreen.tsx
 +++ b/src/screens/DesktopWorkshopScreen.tsx
-@@ -10,0 +11 @@ import { useApp } from '../context/AppContext';
-+import { getSamplePreview } from '../utils/samplePreview';
-@@ -90,10 +91,7 @@ export function DesktopWorkshopScreen() {
+@@ -68,2 +68,2 @@ export function DesktopWorkshopScreen() {
+-  const { state, dispatch, reset, continueFromReview } = useApp();
+-  const [tab, setTab] = useState<WorkshopTab>('services');
++  const { state, dispatch, reset, goTo } = useApp();
++  const [tab, setTab] = useState<WorkshopTab>(SERVICE_TAB[state.selectedServices[0]] ?? 'services');
+@@ -90,10 +90,7 @@ export function DesktopWorkshopScreen() {
 -        <div className="space-y-3">
 -          <p className="text-center text-xs text-text-muted">{CONTENT.review.timing}</p>
 -          <PrimaryButton
@@ -431,35 +769,35 @@ index 612aae3..c0a72ba 100644
 -        </div>
 +        <PrimaryButton
 +          disabled={state.selectedServices.length === 0}
-+          onClick={continueFromReview}
++          onClick={() => goTo(Screen.ConfigurationReview)}
 +          icon={<Sparkles size={18} />}
 +        >
-+          {getSamplePreview(state) ? CONTENT.review.cta : CONTENT.review.continueToQuote}
++          {CONTENT.configuration.cta}
 +        </PrimaryButton>
 diff --git a/src/screens/GenerationScreen.tsx b/src/screens/GenerationScreen.tsx
-index f04f77a..c5405d7 100644
+index f04f77a..a890fed 100644
 --- a/src/screens/GenerationScreen.tsx
 +++ b/src/screens/GenerationScreen.tsx
 @@ -1,3 +1,2 @@
 -import { useEffect, useRef } from 'react';
 -import { AppShell, CarPhoto, LoadingProgress, PrimaryButton } from '../components';
 -import { CONTENT } from '../config/content';
-+import { useEffect, useState } from 'react';
++import { useEffect, useMemo, useState } from 'react';
 +import { AppShell, CarPhoto, PrimaryButton } from '../components';
 @@ -5,0 +5 @@ import { useApp } from '../context/AppContext';
-+import { getSamplePreview } from '../utils/samplePreview';
++import { getSamplePreviews } from '../utils/samplePreview';
 @@ -8,2 +8,3 @@ export function GenerationScreen() {
 -  const { state, dispatch, reset, completeGeneration } = useApp();
 -  const finishedRef = useRef(false);
 +  const { state, reset, goTo, completeGeneration } = useApp();
 +  const [failed, setFailed] = useState(false);
-+  const src = getSamplePreview(state);
++  const previews = useMemo(() => getSamplePreviews(state), [state]);
 @@ -12,4 +12,0 @@ export function GenerationScreen() {
 -    finishedRef.current = false;
 -    dispatch({ type: 'SET_GENERATION_PROGRESS', progress: 0 });
 -
 -    let frame = 0;
-@@ -17,33 +14,8 @@ export function GenerationScreen() {
+@@ -17,33 +14,10 @@ export function GenerationScreen() {
 -    const duration = 5000;
 -    const started = performance.now();
 -
@@ -493,15 +831,17 @@ index f04f77a..c5405d7 100644
 -  };
 -
 -  const isReady = state.generationProgress >= 100;
-+    const photo = new Image();
-+    photo.src = src;
-+    photo.decode().then(
-+      () => { if (!cancelled) completeGeneration(src); },
++    Promise.all(previews.map(({ src }) => {
++      const photo = new Image();
++      photo.src = src;
++      return photo.decode();
++    })).then(
++      () => { if (!cancelled) completeGeneration(previews); },
 +      () => { if (!cancelled) setFailed(true); },
 +    );
 +    return () => { cancelled = true; };
-+  }, [src, completeGeneration]);
-@@ -55,5 +27,3 @@ export function GenerationScreen() {
++  }, [previews, completeGeneration]);
+@@ -55,5 +29,3 @@ export function GenerationScreen() {
 -      footer={
 -        <PrimaryButton onClick={handleContinue}>
 -          {isReady ? CONTENT.generation.viewCta : CONTENT.generation.skipCta}
@@ -510,7 +850,7 @@ index f04f77a..c5405d7 100644
 +      footer={failed ? (
 +        <PrimaryButton onClick={() => goTo(Screen.ConfigurationReview)}>Вернуться к настройкам</PrimaryButton>
 +      ) : undefined}
-@@ -61,25 +31,6 @@ export function GenerationScreen() {
+@@ -61,25 +33,6 @@ export function GenerationScreen() {
 -      <button
 -        type="button"
 -        onClick={handleContinue}
@@ -543,16 +883,19 @@ index f04f77a..c5405d7 100644
 +        <p role="status">Готовим образ…</p>
 +      )}
 diff --git a/src/screens/MasterFormScreen.tsx b/src/screens/MasterFormScreen.tsx
-index fd859d6..2b3abb9 100644
+index fd859d6..870cacf 100644
 --- a/src/screens/MasterFormScreen.tsx
 +++ b/src/screens/MasterFormScreen.tsx
+@@ -7 +7 @@ export function MasterFormScreen() {
+-  const { reset, submitForm } = useApp();
++  const { state, reset, submitForm } = useApp();
 @@ -14,4 +14 @@ export function MasterFormScreen() {
 -        <div className="space-y-3">
 -          <p className="text-center text-xs text-text-muted">{CONTENT.form.privacy}</p>
 -          <PrimaryButton onClick={() => submitForm()}>{CONTENT.form.cta}</PrimaryButton>
 -        </div>
 +        <PrimaryButton onClick={() => submitForm()}>{CONTENT.form.cta}</PrimaryButton>
-@@ -21,10 +18,4 @@ export function MasterFormScreen() {
+@@ -21,10 +18,5 @@ export function MasterFormScreen() {
 -        <CarPhoto variant="orange" compact badge={CONTENT.form.attached} className="lg:hidden" />
 -        <div>
 -          <h1 className="text-[32px] font-bold leading-tight tracking-[-0.03em] text-text-primary">
@@ -567,6 +910,7 @@ index fd859d6..2b3abb9 100644
 +        <h1 className="text-[32px] font-bold leading-tight tracking-[-0.03em] text-text-primary">
 +          {CONTENT.form.title}
 +        </h1>
++        {!state.previews.length && <p className="text-sm text-text-muted">{CONTENT.result.noPreview}</p>}
 diff --git a/src/screens/PhotoCheckScreen.tsx b/src/screens/PhotoCheckScreen.tsx
 index dc08fd1..2a88257 100644
 --- a/src/screens/PhotoCheckScreen.tsx
@@ -932,74 +1276,93 @@ index 1cbbaea..6e19384 100644
 @@ -3 +2,0 @@ export { DesktopWorkshopScreen } from './DesktopWorkshopScreen';
 -export { PromoScreen } from './PromoScreen';
 diff --git a/src/types/index.ts b/src/types/index.ts
-index 6fc4738..b4ac272 100644
+index 6fc4738..77e568f 100644
 --- a/src/types/index.ts
 +++ b/src/types/index.ts
 @@ -2 +1,0 @@ export enum Screen {
 -  Promo = 'promo',
-@@ -42 +41 @@ export interface AppState {
+@@ -18,0 +18,5 @@ export type ContactPreference = 'call' | 'telegram';
++export interface PreviewFrame {
++  label: string;
++  src: string;
++}
++
+@@ -42 +46,2 @@ export interface AppState {
 -  generationProgress: number;
-+  resultSrc: string;
-@@ -65 +64 @@ export type AppAction =
++  previews: PreviewFrame[];
++  previewIndex: number;
+@@ -65 +70,2 @@ export type AppAction =
 -  | { type: 'SET_GENERATION_PROGRESS'; progress: number }
-+  | { type: 'SHOW_RESULT'; src: string }
++  | { type: 'SHOW_RESULT'; previews: PreviewFrame[] }
++  | { type: 'SET_PREVIEW'; index: number }
 diff --git a/src/utils/samplePreview.ts b/src/utils/samplePreview.ts
 new file mode 100644
-index 0000000..72004df
+index 0000000..c03fe98
 --- /dev/null
 +++ b/src/utils/samplePreview.ts
-@@ -0,0 +1,37 @@
+@@ -0,0 +1,45 @@
 +import { samplePhoto } from '../config/assets';
-+import type { AppState } from '../types';
++import type { AppState, PreviewFrame } from '../types';
 +import { hasService, isAdditionalOptionOn } from './stateHelpers';
 +
-+// Keys list the body, wheels, trim and tint in order. Each value is a complete frame of the same scene.
-+const photos = new Map([
-+  ['satin:orange|||', 'orange-satin'],
-+  ['gloss:green|||', 'green-gloss'],
-+  ['matte:olive|||', 'olive-matte'],
-+  ['gloss:blue|||', 'blue-gloss'],
-+  ['|gloss:black||', 'black-gloss-wheels'],
-+  ['|satin:bronze||', 'bronze-satin-wheels'],
-+  ['|gloss:bronze||', 'bronze-gloss-wheels'],
-+  ['||gloss|', 'black-gloss-trim'],
-+  ['||satin|', 'black-satin-trim'],
-+  ['||matte|', 'black-matte-trim'],
-+  ['gloss:white|||sides', 'side-tint'],
-+  ['gloss:white|||windshield,sides', 'side-windshield-tint'],
++const combinedPhotos = new Map([
 +  ['gloss:white|gloss:black||', 'white-black-wheels'],
 +  ['gloss:green|gloss:black||', 'green-black-wheels'],
 +  ['matte:olive|gloss:black||', 'olive-black-wheels'],
 +  ['gloss:blue|gloss:black||', 'blue-black-wheels'],
++  ['gloss:black|gloss:black||', 'black-gloss-black-wheels'],
++  ['matte:black|gloss:black||', 'black-matte-black-wheels'],
++  ['satin:graphite|gloss:black||', 'graphite-satin-black-wheels'],
 +  ['satin:orange|gloss:black||', 'orange-black-wheels'],
 +  ['satin:orange|gloss:black|gloss|', 'orange-black-wheels-trim'],
 +  ['satin:orange|gloss:black||sides', 'orange-black-wheels-tint'],
 +  ['satin:orange|||sides', 'orange-tint'],
 +]);
 +
-+export function getSamplePreview(state: AppState): string {
-+  const body = hasService(state, 'body-color') ? `${state.bodyFinish}:${state.bodyColorId}` : '';
-+  const wheels = hasService(state, 'wheels') ? `${state.wheelFinish}:${state.wheelColorId}` : '';
-+  const trimFinish = state.antiChromeFinish === 'black-gloss' ? 'gloss' : state.antiChromeFinish;
-+  const trim = hasService(state, 'anti-chrome') ? trimFinish : '';
-+  const tint = ['windshield', 'sides', 'rear'].filter(id => isAdditionalOptionOn(state, 'tint', id)).join(',');
-+  const photo = photos.get([body, wheels, trim, tint].join('|'));
-+  return photo ? samplePhoto(photo) : '';
++const tintPhotos: Record<string, string> = {
++  windshield: 'windshield-tint',
++  sides: 'side-tint',
++  'windshield,sides': 'side-windshield-tint',
++};
++
++export function getSamplePreviews(state: AppState): PreviewFrame[] {
++  const body = hasService(state, 'body-color') && !state.useCustomColor
++    ? `${state.bodyFinish}:${state.bodyColorId}` : '';
++  const wheels = hasService(state, 'wheels') && !state.useCustomWheelColor
++    ? `${state.wheelFinish}:${state.wheelColorId}` : '';
++  const trim = hasService(state, 'anti-chrome')
++    ? state.antiChromeFinish === 'black-gloss' ? 'gloss' : state.antiChromeFinish
++    : '';
++  const tint = ['windshield', 'sides'].filter(id => isAdditionalOptionOn(state, 'tint', id)).join(',');
++
++  const combination = combinedPhotos.get([body, wheels, trim, tint].join('|'));
++  if (combination) return [{ label: 'Общий вид', src: samplePhoto(combination) }];
++
++  // Separate full frames retain the selected finish even when a combined frame is unavailable.
++  const frames: PreviewFrame[] = [];
++  if (body) frames.push({ label: 'Кузов', src: samplePhoto(body.split(':').reverse().join('-')) });
++  if (wheels) frames.push({ label: 'Диски', src: samplePhoto(wheels.split(':').reverse().join('-') + '-wheels') });
++  if (trim) frames.push({ label: 'Антихром', src: samplePhoto(`black-${trim}-trim`) });
++  if (tintPhotos[tint]) frames.push({ label: 'Тонировка', src: samplePhoto(tintPhotos[tint]) });
++  return frames;
 +}
 diff --git a/src/utils/stateHelpers.ts b/src/utils/stateHelpers.ts
-index 98c573a..5f85514 100644
+index 98c573a..1424a39 100644
 --- a/src/utils/stateHelpers.ts
 +++ b/src/utils/stateHelpers.ts
 @@ -20 +20 @@ export function createInitialState(): AppState {
 -    screen: Screen.Promo,
 +    screen: Screen.PhotoUpload,
-@@ -36 +36 @@ export function createInitialState(): AppState {
+@@ -36 +36,2 @@ export function createInitialState(): AppState {
 -    generationProgress: 0,
-+    resultSrc: '',
-@@ -47,0 +48,2 @@ export function appReducer(state: AppState, action: AppAction): AppState {
++    previews: [],
++    previewIndex: 0,
+@@ -47,0 +49,4 @@ export function appReducer(state: AppState, action: AppAction): AppState {
 +    case 'SHOW_RESULT':
-+      return { ...state, screen: Screen.BeforeAfter, resultSrc: action.src, sliderPosition: 50 };
-@@ -158,2 +159,0 @@ export function appReducer(state: AppState, action: AppAction): AppState {
++      return { ...state, screen: action.previews.length ? Screen.BeforeAfter : Screen.MasterForm, previews: action.previews, previewIndex: 0, sliderPosition: 50 };
++    case 'SET_PREVIEW':
++      return { ...state, previewIndex: action.index, sliderPosition: 50 };
+@@ -158,2 +162,0 @@ export function appReducer(state: AppState, action: AppAction): AppState {
 -    case 'SET_GENERATION_PROGRESS':
 -      return { ...state, generationProgress: action.progress };
 diff --git a/tailwind.config.js b/tailwind.config.js

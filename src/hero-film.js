@@ -6,8 +6,42 @@ function filmName() {
   return compact.matches ? 'm4-film-mobile' : 'm4-film';
 }
 
+function fillFrameEdge(video, edge) {
+  const context = edge.getContext('2d');
+  if (!context) return;
+
+  function paint() {
+    const width = edge.clientWidth;
+    const height = edge.clientHeight;
+    if (!width || !height || video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return;
+
+    const scale = Math.max(width / video.videoWidth, video.clientHeight / video.videoHeight);
+    const sourceWidth = width / scale;
+    const sourceHeight = height / scale;
+    if (edge.width !== width || edge.height !== height) {
+      edge.width = width;
+      edge.height = height;
+    }
+    // Mirror the pixels at the top of the visible frame into the space behind the header.
+    context.setTransform(1, 0, 0, -1, 0, height);
+    context.drawImage(video, (video.videoWidth - sourceWidth) / 2, 0, sourceWidth, sourceHeight, 0, 0, width, height);
+  }
+
+  if ('requestVideoFrameCallback' in video) {
+    function frame() {
+      paint();
+      video.requestVideoFrameCallback(frame);
+    }
+    video.requestVideoFrameCallback(frame);
+  } else {
+    video.addEventListener('timeupdate', paint);
+  }
+  new ResizeObserver(paint).observe(edge);
+}
+
 export function initHeroFilm(hero) {
   const video = hero.querySelector('.hero-film');
+  fillFrameEdge(video, hero.querySelector('.hero-frame-edge'));
   const intro = document.querySelector('.intro');
   const connection = navigator.connection;
   let inView = false;

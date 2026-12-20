@@ -1,4 +1,18 @@
+.hero-frame-edge { display: none; }
+
 @media (min-width: 1101px) {
+  .home-page .hero { --hero-frame-inset: 0px; }
+  .home-page:not([data-hero-stage="film"], [data-hero-stage="interface"]) .hero[data-film-visible] {
+    --hero-frame-inset: clamp(52px, 70px - .9vw, 60px);
+  }
+  .hero-frame-edge {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -2;
+    display: block;
+    width: 100%;
+    height: var(--hero-frame-inset);
+  }
   .home-page > .site-header {
     height: 66px;
     --control-height: 48px;
@@ -15,7 +29,7 @@
     object-position: center top;
   }
   .home-page:not([data-hero-stage="film"], [data-hero-stage="interface"]) .hero[data-film-visible] .hero-frame {
-    inset-block-start: clamp(52px, 70px - .9vw, 60px);
+    inset-block-start: var(--hero-frame-inset);
     height: auto;
   }
 }
@@ -30,6 +44,7 @@
     transition: object-position 580ms var(--gg-ease-ui);
   }
   .home-page[data-hero-stage] .hero-frame { transition: inset-block-start 580ms var(--gg-ease-ui); }
+  .home-page[data-hero-stage] .hero-frame-edge { transition: height 580ms var(--gg-ease-ui); }
   .home-page[data-hero-stage] .hero::after { transition: background-color 380ms ease; }
   .home-page:is([data-hero-stage="film"], [data-hero-stage="interface"]) .hero { height: 100svh; }
   .home-page[data-hero-stage="film"] .hero { --hero-tint: .22; }
