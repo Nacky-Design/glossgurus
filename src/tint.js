@@ -64,8 +64,8 @@ const share = find('.tint-share');
 const message = find('.tint-message');
 const urlField = find('.tint-url');
 const lighting = find('.tint-light');
-const lightNote = find('#tint-light-note');
 const viewControls = all('button[data-view]');
+const viewSelect = find('.tint-view-select');
 const carDiagrams = {
   'front-car': { diagram: createCarZonePreview('front', ['windshield', 'front-side-glass', 'rear-glass']), zones: ['windshield', 'front', 'rear'] },
   'rear-car': { diagram: createCarZonePreview('rear', ['front-side-glass', 'rear-glass']), zones: ['front', 'rear'] },
@@ -105,10 +105,10 @@ function renderPreview() {
     for (const zone of visibleZones) diagram.show(zones[zone].part, shadeByValue.get(state[zone]).outside);
   }
   for (const view of viewControls) view.setAttribute('aria-pressed', String(view.dataset.view === state.view));
+  viewSelect.value = state.view;
   for (const scene of all('[data-scene]')) scene.hidden = scene.dataset.scene !== state.view;
   for (const light of all('[data-light]')) light.setAttribute('aria-pressed', String(light.dataset.light === state.light));
   lighting.disabled = !inside;
-  lightNote.textContent = inside ? 'Выберите освещение за окном.' : 'Доступно в ракурсе «Из салона».';
   insideFrames[0].hidden = state.light !== 'day';
   insideFrames[1].hidden = state.light !== 'evening';
 
@@ -169,6 +169,10 @@ for (const field of all('[data-windows]')) {
 
 for (const button of viewControls) button.addEventListener('click', () => {
   state.view = button.dataset.view;
+  commitPreview();
+});
+viewSelect.addEventListener('change', () => {
+  state.view = viewSelect.value;
   commitPreview();
 });
 for (const button of all('[data-light]')) button.addEventListener('click', () => {

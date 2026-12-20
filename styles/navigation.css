@@ -13,6 +13,7 @@
 .header-phone { background: rgb(255 255 255 / .86); }
 .messenger-button { width: var(--control-height); padding-inline: 0; }
 .messenger-button img { width: 20px; height: 20px; object-fit: contain; }
+.messenger-button:is(:hover, :focus-visible) img { filter: brightness(0) invert(1); }
 .header-actions .messenger-button { display: none; }
 .menu-button { display: none; }
 

@@ -134,8 +134,7 @@
 .gg-contact-directory p { margin-block: var(--gg-s2); color: #d6d8dc; }
 .gg-directions { text-decoration: underline; text-underline-offset: .24em; }
 .gg-contact-actions { display: flex; gap: var(--gg-s2); margin-top: var(--gg-s2); }
-.gg-contact-actions .messenger-button { border-color: #ffffff70; background: var(--paper); color: var(--ink); }
-.gg-contact-actions .messenger-button:hover { border-color: var(--paper); background: var(--paper); }
+.gg-contact-actions :where(.messenger-button) { border-color: #ffffff70; background: var(--paper); color: var(--ink); }
 .gg-colophon { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 var(--gg-s3); padding-block: var(--gg-s3); color: #b7bbc1; font-size: 13px; }
 
 @media (max-width: 1150px) {
