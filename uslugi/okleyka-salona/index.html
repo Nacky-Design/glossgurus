@@ -8,15 +8,16 @@
   <link rel="icon" href="/glossgurus/assets/brand/glossgurus-original.svg" type="image/svg+xml">
   <script type="module" crossorigin src="/glossgurus/assets/order-store-Dl9GfFJ2.js"></script>
   <script type="module" crossorigin src="/glossgurus/assets/service-showcase-CV8UzX1N.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/service-car-preview-bJ6-fAZS.js"></script>
+  <script type="module" crossorigin src="/glossgurus/assets/service-car-preview-Bulgea0w.js"></script>
   <script type="module" crossorigin src="/glossgurus/assets/navigation-BU6ViLuT.js"></script>
   <script type="module" crossorigin src="/glossgurus/assets/service-page-CP-h8wum.js"></script>
-  <script type="module" crossorigin src="/glossgurus/assets/interior-film-s_Mgfe5M.js"></script>
-  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-showcase-DaYLeeFk.css">
+  <script type="module" crossorigin src="/glossgurus/assets/interior-film-DL4icFsa.js"></script>
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-car-preview-e6oMWKI8.css">
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-showcase-DaYLeeFk.css">
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/navigation-prO-uxbs.css">
   <link rel="stylesheet" crossorigin href="/glossgurus/assets/service-page-7n2b0skf.css">
-<meta name="glossgurus-revision" content="69e3a99392692a44b29c73cb22f6c38ee6c0c9c0">
+  <link rel="stylesheet" crossorigin href="/glossgurus/assets/interior-film-x3WM5Xkk.css">
+<meta name="glossgurus-revision" content="999b4f50684294be3a23d0c7fdfd755c23227909">
 </head>
 <body class="service-page" data-service="interior-film">
   <header class="site-header">
@@ -177,8 +178,26 @@
     </div>
 
     <section class="service-composition service-composition--configurator" id="interior-film-parts" aria-label="Подбор защиты деталей салона">
-      <figure class="service-media-preview service-media-frame service-media-photo" data-service-car-preview>
-        <img src="/glossgurus/assets/car-zones/front.webp" width="1280" height="720" fetchpriority="high" alt="Зелёная BMW M4">
+      <figure class="service-media-preview">
+        <div class="interior-film-visual service-media-frame service-media-photo" id="interior-film-visual">
+          <div class="interior-film-scene" data-interior-scene="dashboard">
+            <img src="/glossgurus/assets/interior-film/dashboard.webp" width="1440" height="810" fetchpriority="high" alt="Салон BMW M4. Экран мультимедиа и центральная консоль">
+            <svg viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true">
+              <rect data-interior-zone="display" x="698" y="140" width="502" height="159" rx="5"></rect>
+              <path data-interior-zone="console" fill-rule="evenodd" d="M748 638 Q765 628 815 619 L815 641 Q795 646 762 652 L770 789 Q773 820 798 829 L1118 830 L1107 799 L1097 663 Q1083 638 1056 633 L905 627 L902 613 L1065 614 Q1088 616 1112 633 L1141 851 Q1054 836 942 841 Q835 837 765 859 Q750 828 744 776 Z M902 646 L947 646 L982 800 L941 800 L916 775 L903 706 Z"></path>
+            </svg>
+          </div>
+          <div class="interior-film-scene" data-interior-scene="door" hidden>
+            <img src="/glossgurus/assets/interior-film/door.webp" width="1440" height="810" alt="Салон BMW M4. Декоративная вставка на двери">
+            <svg viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true">
+              <path data-interior-zone="door-trim" d="M192 359 Q694 329 1448 321 L1480 321 L1465 366 Q1012 381 199 396 Z"></path>
+            </svg>
+          </div>
+        </div>
+        <figcaption class="interior-film-views" role="group" aria-label="Вид салона">
+          <button class="service-choice" type="button" data-interior-view="dashboard" aria-pressed="true" aria-controls="interior-film-visual">Панель и консоль</button>
+          <button class="service-choice" type="button" data-interior-view="door" aria-pressed="false" aria-controls="interior-film-visual">Дверь</button>
+        </figcaption>
       </figure>
 
       <form class="service-settings" id="interior-film-config" aria-labelledby="interior-film-title" hidden>
