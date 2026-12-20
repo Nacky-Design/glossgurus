@@ -1,5 +1,5 @@
 const t=`<section class="service-composition service-composition--configurator" id="simulator" aria-labelledby="sim-title">
-      <div class="service-media-preview">
+      <div class="service-media-preview tint-media">
         <figure class="tint-visual service-media-frame" data-view="front-car">
           <div class="tint-scene tint-overview" data-scene="front-car"></div>
           <div class="tint-scene tint-overview" data-scene="rear-car" hidden></div>
@@ -53,49 +53,51 @@ const t=`<section class="service-composition service-composition--configurator" 
           <figcaption class="tint-caption"><span class="tint-result">Заводские стёкла</span></figcaption>
         </figure>
         <div class="tint-toolbar">
+          <select class="service-choice tint-view-select" aria-label="Ракурс">
+            <option value="front-car">Спереди</option>
+            <option value="rear-car">Сзади</option>
+            <option value="outside">Сбоку</option>
+            <option value="inside">Салон</option>
+          </select>
           <div class="tint-view" role="group" aria-label="Ракурс">
             <button type="button" class="service-choice" data-view="front-car" aria-pressed="true">Спереди</button>
             <button type="button" class="service-choice" data-view="rear-car" aria-pressed="false">Сзади</button>
             <button type="button" class="service-choice" data-view="outside" aria-pressed="false">Сбоку</button>
             <button type="button" class="service-choice" data-view="inside" aria-pressed="false">Из салона</button>
           </div>
-          <button class="service-choice tint-compare" type="button" aria-pressed="false" aria-controls="comparison" disabled>Сравнить</button>
-        </div>
-        <fieldset class="tint-light service-option-group" aria-describedby="tint-light-note" disabled>
-          <legend>Освещение</legend>
-          <div class="tint-light-options">
+          <fieldset class="tint-light service-option-group" aria-label="Время суток" disabled>
             <button type="button" class="service-choice" data-light="day" aria-pressed="true">День</button>
             <button type="button" class="service-choice" data-light="evening" aria-pressed="false">Вечер</button>
-          </div>
-          <p class="service-settings-note" id="tint-light-note">Доступно в ракурсе «Из салона».</p>
-        </fieldset>
+          </fieldset>
+          <button class="service-choice tint-compare" type="button" aria-pressed="false" aria-controls="comparison" disabled>Сравнить</button>
+        </div>
       </div>
 
-      <div class="service-settings">
-        <div class="service-settings-heading">
-          <h2 class="config-title" id="sim-title">Светопропускание плёнки</h2>
-          <p class="service-settings-note">Чем меньше процент, тем темнее плёнка.</p>
+      <div class="service-settings tint-settings">
+        <div class="tint-settings-heading">
+          <h2 class="config-title" id="sim-title">Светопропускание</h2>
+          <button class="service-choice tint-share" type="button" aria-label="Скопировать ссылку на вариант" title="Скопировать ссылку на вариант" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m10 14 4-4m-5 6-1 1a3.5 3.5 0 0 1-5-5l3-3a3.5 3.5 0 0 1 5 0m2-1 1-1a3.5 3.5 0 0 1 5 5l-3 3a3.5 3.5 0 0 1-5 0"/></svg>
+          </button>
         </div>
-        <fieldset class="tint-shades service-option-group" data-windows="front">
-          <legend>Передние боковые стёкла</legend>
-          <div class="tint-scale service-option-grid"></div>
-        </fieldset>
-        <fieldset class="tint-shades service-option-group" data-windows="rear">
-          <legend>Задняя полусфера</legend>
-          <div class="tint-scale service-option-grid"></div>
-        </fieldset>
-        <fieldset class="tint-shades service-option-group" data-windows="windshield">
-          <legend>Лобовое стекло</legend>
-          <div class="tint-scale service-option-grid"></div>
-          <p class="service-settings-note">Атермальная плёнка. Мастер проверит итоговое светопропускание.</p>
-        </fieldset>
+        <div class="tint-shades" data-windows="front" role="group" aria-labelledby="tint-front-label">
+          <span class="tint-zone-label" id="tint-front-label">Передние боковые</span>
+          <div class="tint-scale"></div>
+        </div>
+        <div class="tint-shades" data-windows="rear" role="group" aria-labelledby="tint-rear-label">
+          <span class="tint-zone-label" id="tint-rear-label">Задняя полусфера</span>
+          <div class="tint-scale"></div>
+        </div>
+        <div class="tint-shades" data-windows="windshield" role="group" aria-labelledby="tint-windshield-label">
+          <span class="tint-zone-label" id="tint-windshield-label">Лобовое стекло</span>
+          <div class="tint-scale"></div>
+        </div>
 
         <div class="service-settings-footer">
-          <p class="service-settings-note">Мастер уточнит стоимость и проверит светопропускание стёкол после осмотра.</p>
+          <p class="service-settings-note">Замер и расчёт у мастера.</p>
           <button class="button button-primary config-action tint-quote" type="button" aria-haspopup="dialog" aria-controls="quote" hidden>
             <span>Запросить консультацию</span><span aria-hidden="true">→</span>
           </button>
-          <button class="service-settings-secondary tint-share" type="button" hidden>Скопировать ссылку на вариант</button>
           <span class="tint-message" role="status"></span>
           <input class="tint-url" aria-label="Ссылка на выбранный вариант" readonly hidden>
         </div>
