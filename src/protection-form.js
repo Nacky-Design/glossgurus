@@ -102,7 +102,7 @@ export function initProtectionForm(serviceId) {
       diagram.show(zone, opacity);
     }
     showStatus([
-      coverage && 'body',
+      selectedBody.size > 0 && 'body',
       (selectedGlass.has('windshield') || selectedGlass.has('panorama')) && 'glass',
       (selectedGlass.has('headlights') || choice.bodyZones.includes('headlights')) && 'headlights',
     ]);

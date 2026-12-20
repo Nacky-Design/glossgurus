@@ -11,6 +11,13 @@
     box-shadow: 0 4px 16px rgb(24 31 42 / .09);
   }
   .home-page .site-header .wordmark img { max-width: 150px; }
+  .home-page:not([data-hero-stage="film"], [data-hero-stage="interface"]) .hero-frame :is(img, video) {
+    object-position: center top;
+  }
+  .home-page:not([data-hero-stage="film"], [data-hero-stage="interface"]) .hero[data-film-visible] .hero-frame {
+    inset-block-start: clamp(52px, 70px - .9vw, 60px);
+    height: auto;
+  }
 }
 
 @media (min-width: 1101px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -19,6 +26,10 @@
     scrollbar-width: none;
   }
   .home-page[data-hero-stage] .hero { transition: height 580ms var(--gg-ease-ui); }
+  .home-page[data-hero-stage] .hero-frame :is(img, video) {
+    transition: object-position 580ms var(--gg-ease-ui);
+  }
+  .home-page[data-hero-stage] .hero-frame { transition: inset-block-start 580ms var(--gg-ease-ui); }
   .home-page[data-hero-stage] .hero::after { transition: background-color 380ms ease; }
   .home-page:is([data-hero-stage="film"], [data-hero-stage="interface"]) .hero { height: 100svh; }
   .home-page[data-hero-stage="film"] .hero { --hero-tint: .22; }
@@ -27,12 +38,13 @@
   .home-page[data-hero-stage] .hero-bottom,
   .home-page[data-hero-stage] .showcase-intro > *,
   .home-page[data-hero-stage] #services .service-tabs {
-    transition: opacity 460ms var(--gg-ease-ui), translate 560ms var(--gg-ease-ui);
+    transition: opacity 460ms var(--gg-ease-ui), translate 560ms var(--gg-ease-ui), visibility 460ms;
   }
   .home-page[data-hero-stage="film"] > .site-header {
     opacity: 0;
     translate: 0 -10px;
     visibility: hidden;
+    transition: opacity 280ms ease, translate 360ms var(--gg-ease-ui), visibility 280ms;
   }
   .home-page[data-hero-stage="film"] :is(.hero h1 span, .hero-bottom),
   .home-page:is([data-hero-stage="film"], [data-hero-stage="interface"]) .showcase-intro > *,
@@ -48,4 +60,8 @@
   .home-page[data-hero-stage] .hero-bottom { transition-delay: 590ms; }
   .home-page[data-hero-stage] .showcase-intro h2 { transition-delay: 180ms; }
   .home-page[data-hero-stage] .showcase-intro p { transition-delay: 340ms; }
+  .home-page[data-hero-stage="film"] :is(.hero h1 span, .hero-bottom),
+  .home-page:is([data-hero-stage="film"], [data-hero-stage="interface"]) .showcase-intro > * {
+    transition-delay: 0ms;
+  }
 }

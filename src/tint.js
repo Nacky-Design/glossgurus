@@ -2,6 +2,7 @@ import { initServicePage } from './service-page.js';
 import { services, servicePageHref } from './services.js';
 import '../styles/tint.css';
 import { createCarZonePreview } from './car-zone-preview.js';
+import { initServiceCarStatus } from './service-car-preview.js';
 import { actionLabel, confirmService, finishSelection, fromPicker, savedSelection } from './selection-entry.js';
 
 const serviceId = document.body.dataset.service;
@@ -50,6 +51,9 @@ const state = {
 };
 
 const preview = find('.tint-visual');
+const showStatus = initServiceCarStatus(preview, {
+  tint: ['glass', 'Тонировка стёкол'],
+});
 const compare = find('.tint-compare');
 const split = find('.tint-split');
 const range = split.querySelector('input');
@@ -119,6 +123,7 @@ function renderPreview() {
   caption.hidden = !split.hidden;
   const labels = comparisonZones.filter(zone => state[zone] !== 'clear')
     .map(zone => `${zones[zone].label} ${state[zone]}%`);
+  showStatus(labels.length ? ['tint'] : []);
   result.textContent = labels.join(' · ') || 'Без плёнки в этом ракурсе';
   quote.firstElementChild.textContent = clearsTint() ? 'Убрать тонировку из расчёта'
     : actionLabel(chosenZones().length ? 'Запросить расчёт' : 'Запросить консультацию');

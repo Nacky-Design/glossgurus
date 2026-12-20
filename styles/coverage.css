@@ -10,9 +10,6 @@
 }
 .coverage-visual > img { width: 100%; height: 100%; object-fit: contain; }
 .glass-photo { position: relative; }
-:is(.coverage-visual, .glass-photo) .service-car-status { display: flex; }
-:is(.coverage-visual, .glass-photo) .service-car-marker { padding: 0; }
-:is(.coverage-visual, .glass-photo) .service-car-marker svg { width: 62%; }
 .coverage-zones:disabled .service-choice:has(input:checked) {
   border-color: var(--action-red);
   background: var(--service-selected-surface);

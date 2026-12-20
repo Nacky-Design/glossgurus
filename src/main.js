@@ -12,6 +12,7 @@ import { completeIntro } from './intro.js';
 import { services, imageFiles, servicePageHref } from './services.js';
 import { desktopNavigation, initNavigation } from './navigation.js';
 import { initReveals } from './reveal.js';
+import { initStudioFigures } from './studio-figures.js';
 import { initQuote } from './quote.js';
 import { initServiceShowcase, readServiceHash, serviceGroups } from './service-showcase.js';
 
@@ -172,3 +173,4 @@ initHomeEntrance(hero, $('.intro'));
 initHeroFilm(hero);
 initWorksVideo();
 initReveals();
+initStudioFigures($('.gg-about-stats'));

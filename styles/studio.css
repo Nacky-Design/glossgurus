@@ -136,6 +136,7 @@
 
 .gg-about-stats div { display: grid; align-content: start; justify-items: center; gap: var(--gg-s2); text-align: center; }
 .gg-about-stats dt { grid-row: 2; color: var(--gg-border); font-size: var(--gg-fs-body); }
+.gg-about-stats [data-count] { font-variant-numeric: tabular-nums; }
 .gg-about-stats dd {
   grid-row: 1;
   margin: 0;

@@ -144,22 +144,24 @@
 .service-car-status {
   position: absolute;
   inset: var(--gg-s2) var(--gg-s2) auto auto;
+  z-index: 2;
   display: grid;
   gap: var(--gg-s1);
+  pointer-events: none;
 }
 .service-car-marker {
   display: grid;
   place-items: center;
-  inline-size: 56px;
+  inline-size: clamp(24px, 2.6vw, 48px);
   aspect-ratio: 1;
-  padding: 14%;
-  border: 1px solid #ffffff40;
+  border: 1px solid #ff9258;
   border-radius: var(--gg-radius-md);
-  background: #151719d9;
-  color: #b0b2b4;
+  background: #4c2c1df2;
+  color: #ffac7c;
 }
-.service-car-marker[data-active] { border-color: #ff9258; background: #4c2c1df2; color: #ffac7c; }
-.service-car-marker svg { display: block; width: 100%; }
+.service-car-marker svg { display: block; width: 62%; }
+.service-car-marker[hidden] { display: none; }
 @media (max-width: 700px) {
-  .service-car-marker { inline-size: 19px; padding: 2px; border-radius: var(--gg-radius-sm); }
+  .service-car-status { gap: 2px; }
+  .service-car-marker { inline-size: 19px; border-radius: var(--gg-radius-sm); }
 }

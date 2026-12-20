@@ -84,14 +84,14 @@ index f9732a2..6927d22 100644
 -          className={`relative z-10 flex shrink-0 overflow-hidden border-t border-white/10 bg-[#0B1020]/95 backdrop-blur-xl ${
 +          className={`relative z-10 flex shrink-0 overflow-hidden border-t border-white/10 bg-bg-primary/95 backdrop-blur-xl ${
 diff --git a/src/components/BeforeAfterSlider.tsx b/src/components/BeforeAfterSlider.tsx
-index 46c463d..278379e 100644
+index 46c463d..648f791 100644
 --- a/src/components/BeforeAfterSlider.tsx
 +++ b/src/components/BeforeAfterSlider.tsx
 @@ -2,0 +3 @@ import { ASSETS } from '../config/assets';
 +import { useApp } from '../context/AppContext';
 @@ -20,0 +22,2 @@ export function BeforeAfterSlider({
 +  const { state } = useApp();
-+  const result = state.resultSrc || ASSETS.carWhite;
++  const result = state.resultSrc || ASSETS.carOriginal;
 @@ -33 +36 @@ export function BeforeAfterSlider({
 -        className={`relative flex h-full w-full items-center justify-center overflow-hidden bg-[#070B18] touch-none select-none ${className}`}
 +        className={`relative flex h-full w-full items-center justify-center overflow-hidden bg-bg-primary touch-none select-none ${className}`}
@@ -109,21 +109,30 @@ index 46c463d..278379e 100644
 -            <div className="absolute inset-0 overflow-hidden" style={{ width: `${position}%` }}>
 +            {/* Original sample aligned with the result */}
 +            <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>
+@@ -72 +75 @@ export function BeforeAfterSlider({
+-                src={ASSETS.carWhite}
++                src={ASSETS.carOriginal}
 @@ -74,2 +77 @@ export function BeforeAfterSlider({
 -                className="h-full max-w-none object-cover object-left"
 -                style={{ width: containerRef.current?.clientWidth ?? '100%' }}
 +                className="h-full w-full object-contain"
+@@ -105 +107 @@ export function BeforeAfterSlider({
+-      className={`relative overflow-hidden bg-bg-surface touch-none select-none aspect-[4/3] rounded-card ${className}`}
++      className={`relative overflow-hidden bg-bg-surface touch-none select-none aspect-video rounded-card ${className}`}
 @@ -116,2 +118,2 @@ export function BeforeAfterSlider({
 -      <img src={ASSETS.carOrange} alt="После" className="absolute inset-0 h-full w-full object-cover object-[center_bottom]" />
 -      <div className="absolute inset-0 overflow-hidden" style={{ width: `${position}%` }}>
 +      <img src={result} alt="После" className="absolute inset-0 h-full w-full object-cover object-[center_bottom]" />
 +      <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>
+@@ -119 +121 @@ export function BeforeAfterSlider({
+-          src={ASSETS.carWhite}
++          src={ASSETS.carOriginal}
 @@ -121,2 +123 @@ export function BeforeAfterSlider({
 -          className="h-full w-full max-w-none object-cover object-[center_bottom]"
 -          style={{ width: containerRef.current?.clientWidth ?? '100%' }}
 +          className="h-full w-full object-cover object-[center_bottom]"
 diff --git a/src/components/CarPhoto.tsx b/src/components/CarPhoto.tsx
-index 72a5937..e9b6043 100644
+index 72a5937..00bec6a 100644
 --- a/src/components/CarPhoto.tsx
 +++ b/src/components/CarPhoto.tsx
 @@ -1,0 +2 @@ import { ASSETS } from '../config/assets';
@@ -137,13 +146,22 @@ index 72a5937..e9b6043 100644
 @@ -22 +23,2 @@ export function CarPhoto({
 -  const src = variant === 'orange' ? ASSETS.carOrange : ASSETS.carWhite;
 +  const { state } = useApp();
-+  const src = variant === 'result' && state.resultSrc ? state.resultSrc : ASSETS.carWhite;
++  const src = variant === 'result' && state.resultSrc ? state.resultSrc : ASSETS.carOriginal;
 @@ -27 +29 @@ export function CarPhoto({
 -        className={`relative flex h-full w-full items-center justify-center overflow-hidden bg-[#070B18] ${className}`}
 +        className={`relative flex h-full w-full items-center justify-center overflow-hidden bg-bg-primary ${className}`}
+@@ -46 +48 @@ export function CarPhoto({
+-              alt="Lada Vesta"
++              alt="BMW M4"
 @@ -69 +71 @@ export function CarPhoto({
 -            <div className="generation-sweep absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-[#D86A24]/35 to-transparent" />
 +            <div className="generation-sweep absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-accent/35 to-transparent" />
+@@ -79 +81 @@ export function CarPhoto({
+-        compact ? 'aspect-[16/10] rounded-card' : 'aspect-[4/3] rounded-card'
++        compact ? 'aspect-[16/10] rounded-card' : 'aspect-video rounded-card'
+@@ -82 +84 @@ export function CarPhoto({
+-      <img src={src} alt="Lada Vesta" className="h-full w-full object-cover object-[center_bottom]" />
++      <img src={src} alt="BMW M4" className="h-full w-full object-cover object-[center_bottom]" />
 @@ -93 +95 @@ export function CarPhoto({
 -          <div className="generation-sweep absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-[#D86A24]/35 to-transparent" />
 +          <div className="generation-sweep absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-accent/35 to-transparent" />
@@ -158,7 +176,7 @@ index 56c107d..0aa06c0 100644
 -          style={{ background: custom ? 'linear-gradient(135deg, #1769FF 0%, #D86A24 100%)' : hex }}
 +          style={{ background: custom ? 'linear-gradient(135deg, #E43C30 0%, #F3F3F3 100%)' : hex }}
 diff --git a/src/components/DesktopStagePhoto.tsx b/src/components/DesktopStagePhoto.tsx
-index 8bb1cb9..370e3a4 100644
+index 8bb1cb9..52f4bce 100644
 --- a/src/components/DesktopStagePhoto.tsx
 +++ b/src/components/DesktopStagePhoto.tsx
 @@ -9 +9 @@ export function DesktopStagePhoto({ screen }: { screen: Screen }) {
@@ -180,10 +198,12 @@ index 8bb1cb9..370e3a4 100644
 -      </button>
 +        </span>
 +      </div>
-@@ -40 +34 @@ export function DesktopStagePhoto({ screen }: { screen: Screen }) {
+@@ -27,0 +22 @@ export function DesktopStagePhoto({ screen }: { screen: Screen }) {
++    if (!state.resultSrc) return <CarPhoto fill badge={CONTENT.chooseChanges.originalBadge} />;
+@@ -40 +35 @@ export function DesktopStagePhoto({ screen }: { screen: Screen }) {
 -    return <CarPhoto fill variant="orange" />;
 +    return <CarPhoto fill variant="result" />;
-@@ -45,6 +39 @@ export function DesktopStagePhoto({ screen }: { screen: Screen }) {
+@@ -45,6 +40 @@ export function DesktopStagePhoto({ screen }: { screen: Screen }) {
 -      <CarPhoto
 -        fill
 -        generationOverlay
@@ -191,7 +211,7 @@ index 8bb1cb9..370e3a4 100644
 -        badge={CONTENT.generation.previewBadge}
 -      />
 +      <CarPhoto fill generationOverlay />
-@@ -58 +47 @@ export function DesktopStagePhoto({ screen }: { screen: Screen }) {
+@@ -58 +48 @@ export function DesktopStagePhoto({ screen }: { screen: Screen }) {
 -      badge={screen === Screen.PhotoCheck ? CONTENT.photoCheck.carLabel : CONTENT.chooseChanges.originalBadge}
 +      badge={screen === Screen.PhotoCheck ? undefined : CONTENT.chooseChanges.originalBadge}
 diff --git a/src/components/ServiceCard.tsx b/src/components/ServiceCard.tsx
@@ -204,19 +224,25 @@ index 5d8d459..cc3573c 100644
 -          ? 'border-accent/70 bg-accent/[0.09] shadow-[0_0_20px_rgba(23,105,255,0.15)] ring-1 ring-accent/30'
 +          ? 'border-accent/70 bg-accent/[0.09] shadow-[0_0_20px_rgba(228,60,48,0.15)] ring-1 ring-accent/30'
 diff --git a/src/config/assets.ts b/src/config/assets.ts
-index 76c0357..494bdc6 100644
+index 76c0357..6f9f2dd 100644
 --- a/src/config/assets.ts
 +++ b/src/config/assets.ts
-@@ -2,3 +1,0 @@ import whiteLada from '../assets/car/white-lada.jpg';
+@@ -1,4 +1,3 @@
+-import whiteLada from '../assets/car/white-lada.jpg';
 -import orangeLada from '../assets/car/orange-lada.jpg';
 -import promoHero from '../assets/car/promo-hero.jpg';
 -import promoHeroWide from '../assets/car/promo-hero-wide.png';
-@@ -8,3 +4,0 @@ export const ASSETS = {
++export function samplePhoto(name: string): string {
++  return new URL(`./photos/${name}.webp`, document.baseURI).href;
++}
+@@ -7,4 +6 @@ export const ASSETS = {
+-  carWhite: whiteLada,
 -  carOrange: orangeLada,
 -  promoHero,
 -  promoHeroWide,
++  carOriginal: samplePhoto('bmw'),
 diff --git a/src/config/content.ts b/src/config/content.ts
-index 6fa8aa8..3f8a3f5 100644
+index 6fa8aa8..b37f91a 100644
 --- a/src/config/content.ts
 +++ b/src/config/content.ts
 @@ -4,12 +3,0 @@ export const CONTENT = {
@@ -246,12 +272,15 @@ index 6fa8aa8..3f8a3f5 100644
 +    validText: 'Автомобиль целиком в кадре.',
 @@ -32 +15,0 @@ export const CONTENT = {
 -    carLabel: 'Lada Vesta',
+@@ -39 +22 @@ export const CONTENT = {
+-    originalBadge: 'Оригинальное фото',
++    originalBadge: 'Исходный кадр',
 @@ -50 +33 @@ export const CONTENT = {
 -    additionalHint: 'Добавим в расчёт мастера. Визуализацию не изменят.',
 +    additionalHint: 'Добавим в расчёт мастера.',
 @@ -69 +51,0 @@ export const CONTENT = {
 -    text: 'AI создаст визуализацию по выбранным настройкам.',
-@@ -72,17 +54 @@ export const CONTENT = {
+@@ -72,17 +54,3 @@ export const CONTENT = {
 -    cta: 'Показать на моём автомобиле',
 -    timing: 'Визуализация обычно занимает до 40 секунд.',
 -  },
@@ -270,18 +299,21 @@ index 6fa8aa8..3f8a3f5 100644
 -      'Применяем выбранные изменения',
 -    ],
 +    cta: 'Показать результат',
-@@ -96 +61,0 @@ export const CONTENT = {
++    continueToQuote: 'Перейти к расчёту',
++    selection: 'Выбранные работы',
+@@ -96 +64 @@ export const CONTENT = {
 -    hint: 'Отправим визуализацию и выбранные работы специалисту.',
-@@ -100,3 +65 @@ export const CONTENT = {
++    noPreview: 'Для этого сочетания нет готовой примерки. Все выбранные работы включены в расчёт.',
+@@ -100,3 +68 @@ export const CONTENT = {
 -    title: 'Отправьте конфигурацию мастеру',
 -    text: 'Передадим вашу визуализацию и выбранные работы.\nМастер уточнит стоимость, сроки и свяжется с вами.',
 -    attached: 'Визуализация и конфигурация прикреплены',
 +    title: 'Контакты для расчёта',
-@@ -110,2 +73 @@ export const CONTENT = {
+@@ -110,2 +76 @@ export const CONTENT = {
 -    privacy: 'Отправляя заявку, вы соглашаетесь на обработку персональных данных.',
 -    cta: 'Отправить конфигурацию мастеру',
 +    cta: 'Завершить примерку',
-@@ -116,10 +78 @@ export const CONTENT = {
+@@ -116,10 +81 @@ export const CONTENT = {
 -    title: 'Конфигурация отправлена',
 -    text: 'Мастер получил вашу визуализацию\nи выбранные работы.',
 -    rows: [
@@ -294,24 +326,34 @@ index 6fa8aa8..3f8a3f5 100644
 -    telegram: 'Написать в Telegram',
 +    title: 'Примерка завершена',
 diff --git a/src/context/AppContext.tsx b/src/context/AppContext.tsx
-index 65555c0..bed39ba 100644
+index 65555c0..abbe3da 100644
 --- a/src/context/AppContext.tsx
 +++ b/src/context/AppContext.tsx
-@@ -21 +21 @@ interface AppContextValue {
+@@ -11,0 +12 @@ import { appReducer, createInitialState, isValidPhone } from '../utils/stateHelp
++import { getSamplePreview } from '../utils/samplePreview';
+@@ -21 +22 @@ interface AppContextValue {
 -  completeGeneration: () => void;
 +  completeGeneration: (src: string) => void;
-@@ -39,3 +39,2 @@ export function AppProvider({ children }: { children: ReactNode }) {
+@@ -39,3 +40,2 @@ export function AppProvider({ children }: { children: ReactNode }) {
 -  const completeGeneration = useCallback(() => {
 -    dispatch({ type: 'SET_GENERATION_PROGRESS', progress: 100 });
 -    dispatch({ type: 'SET_SCREEN', screen: Screen.BeforeAfter });
 +  const completeGeneration = useCallback((src: string) => {
 +    dispatch({ type: 'SHOW_RESULT', src });
-@@ -54 +52,0 @@ export function AppProvider({ children }: { children: ReactNode }) {
+@@ -54,3 +54,3 @@ export function AppProvider({ children }: { children: ReactNode }) {
 -    dispatch({ type: 'SET_GENERATION_PROGRESS', progress: 0 });
+-    dispatch({ type: 'SET_SCREEN', screen: Screen.Generation });
+-  }, []);
++    if (getSamplePreview(state)) dispatch({ type: 'SET_SCREEN', screen: Screen.Generation });
++    else completeGeneration('');
++  }, [state, completeGeneration]);
 diff --git a/src/screens/BeforeAfterScreen.tsx b/src/screens/BeforeAfterScreen.tsx
-index 7f7e59a..0edce93 100644
+index 7f7e59a..1b086cc 100644
 --- a/src/screens/BeforeAfterScreen.tsx
 +++ b/src/screens/BeforeAfterScreen.tsx
+@@ -1 +1 @@
+-import { AppShell, ConfigurationSummary, PrimaryButton, BeforeAfterSlider } from '../components';
++import { AppShell, CarPhoto, ConfigurationSummary, PrimaryButton, BeforeAfterSlider } from '../components';
 @@ -17,6 +17,3 @@ export function BeforeAfterScreen() {
 -        <div className="space-y-3">
 -          <p className="text-center text-sm text-text-muted">{CONTENT.result.hint}</p>
@@ -322,11 +364,25 @@ index 7f7e59a..0edce93 100644
 +        <PrimaryButton onClick={() => goTo(Screen.MasterForm)}>
 +          {CONTENT.result.cta}
 +        </PrimaryButton>
+@@ -26 +23 @@ export function BeforeAfterScreen() {
+-        <BeforeAfterSlider
++        {state.resultSrc ? <BeforeAfterSlider
+@@ -32 +29,2 @@ export function BeforeAfterScreen() {
+-        />
++        /> : <CarPhoto badge={CONTENT.chooseChanges.originalBadge} className="lg:hidden" />}
++        {!state.resultSrc && <p className="text-sm text-text-muted">{CONTENT.result.noPreview}</p>}
+@@ -35 +33 @@ export function BeforeAfterScreen() {
+-          visualizeTitle={CONTENT.review.visualize}
++          visualizeTitle={state.resultSrc ? CONTENT.review.visualize : CONTENT.review.selection}
 diff --git a/src/screens/ConfigurationReviewScreen.tsx b/src/screens/ConfigurationReviewScreen.tsx
-index 15e3d43..c7dc551 100644
+index 15e3d43..a7eee64 100644
 --- a/src/screens/ConfigurationReviewScreen.tsx
 +++ b/src/screens/ConfigurationReviewScreen.tsx
-@@ -17,6 +17,3 @@ export function ConfigurationReviewScreen() {
+@@ -6,0 +7 @@ import { getConfigurationSummary } from '../utils/stateHelpers';
++import { getSamplePreview } from '../utils/samplePreview';
+@@ -10,0 +12 @@ export function ConfigurationReviewScreen() {
++  const hasPreview = Boolean(getSamplePreview(state));
+@@ -17,6 +19,3 @@ export function ConfigurationReviewScreen() {
 -        <div className="space-y-3">
 -          <p className="text-center text-sm text-text-muted">{CONTENT.review.timing}</p>
 -          <PrimaryButton onClick={continueFromReview} icon={<Sparkles size={18} />}>
@@ -334,12 +390,15 @@ index 15e3d43..c7dc551 100644
 -          </PrimaryButton>
 -        </div>
 +        <PrimaryButton onClick={continueFromReview} icon={<Sparkles size={18} />}>
-+          {CONTENT.review.cta}
++          {hasPreview ? CONTENT.review.cta : CONTENT.review.continueToQuote}
 +        </PrimaryButton>
-@@ -31 +27,0 @@ export function ConfigurationReviewScreen() {
+@@ -31 +29,0 @@ export function ConfigurationReviewScreen() {
 -          <p className="mt-3 text-base text-text-muted">{CONTENT.review.text}</p>
+@@ -34 +32 @@ export function ConfigurationReviewScreen() {
+-          visualizeTitle={CONTENT.review.visualize}
++          visualizeTitle={hasPreview ? CONTENT.review.visualize : CONTENT.review.selection}
 diff --git a/src/screens/DesktopResultScreen.tsx b/src/screens/DesktopResultScreen.tsx
-index 986f867..d863651 100644
+index 986f867..ca900ae 100644
 --- a/src/screens/DesktopResultScreen.tsx
 +++ b/src/screens/DesktopResultScreen.tsx
 @@ -20,4 +20 @@ export function DesktopResultScreen() {
@@ -348,11 +407,18 @@ index 986f867..d863651 100644
 -          <PrimaryButton onClick={() => submitForm()}>{CONTENT.form.cta}</PrimaryButton>
 -        </div>
 +        <PrimaryButton onClick={() => submitForm()}>{CONTENT.form.cta}</PrimaryButton>
+@@ -40,0 +38 @@ export function DesktopResultScreen() {
++        {!state.resultSrc && <p className="text-sm text-text-muted">{CONTENT.result.noPreview}</p>}
+@@ -43 +41 @@ export function DesktopResultScreen() {
+-          visualizeTitle={CONTENT.review.visualize}
++          visualizeTitle={state.resultSrc ? CONTENT.review.visualize : CONTENT.review.selection}
 diff --git a/src/screens/DesktopWorkshopScreen.tsx b/src/screens/DesktopWorkshopScreen.tsx
-index 612aae3..2930b40 100644
+index 612aae3..c0a72ba 100644
 --- a/src/screens/DesktopWorkshopScreen.tsx
 +++ b/src/screens/DesktopWorkshopScreen.tsx
-@@ -90,10 +90,7 @@ export function DesktopWorkshopScreen() {
+@@ -10,0 +11 @@ import { useApp } from '../context/AppContext';
++import { getSamplePreview } from '../utils/samplePreview';
+@@ -90,10 +91,7 @@ export function DesktopWorkshopScreen() {
 -        <div className="space-y-3">
 -          <p className="text-center text-xs text-text-muted">{CONTENT.review.timing}</p>
 -          <PrimaryButton
@@ -368,10 +434,10 @@ index 612aae3..2930b40 100644
 +          onClick={continueFromReview}
 +          icon={<Sparkles size={18} />}
 +        >
-+          {CONTENT.review.cta}
++          {getSamplePreview(state) ? CONTENT.review.cta : CONTENT.review.continueToQuote}
 +        </PrimaryButton>
 diff --git a/src/screens/GenerationScreen.tsx b/src/screens/GenerationScreen.tsx
-index f04f77a..398584f 100644
+index f04f77a..c5405d7 100644
 --- a/src/screens/GenerationScreen.tsx
 +++ b/src/screens/GenerationScreen.tsx
 @@ -1,3 +1,2 @@
@@ -381,18 +447,19 @@ index f04f77a..398584f 100644
 +import { useEffect, useState } from 'react';
 +import { AppShell, CarPhoto, PrimaryButton } from '../components';
 @@ -5,0 +5 @@ import { useApp } from '../context/AppContext';
-+import { renderSamplePreview } from '../utils/samplePreview';
-@@ -8,2 +8,2 @@ export function GenerationScreen() {
++import { getSamplePreview } from '../utils/samplePreview';
+@@ -8,2 +8,3 @@ export function GenerationScreen() {
 -  const { state, dispatch, reset, completeGeneration } = useApp();
 -  const finishedRef = useRef(false);
 +  const { state, reset, goTo, completeGeneration } = useApp();
 +  const [failed, setFailed] = useState(false);
-@@ -12,4 +11,0 @@ export function GenerationScreen() {
++  const src = getSamplePreview(state);
+@@ -12,4 +12,0 @@ export function GenerationScreen() {
 -    finishedRef.current = false;
 -    dispatch({ type: 'SET_GENERATION_PROGRESS', progress: 0 });
 -
 -    let frame = 0;
-@@ -17,33 +13,6 @@ export function GenerationScreen() {
+@@ -17,33 +14,8 @@ export function GenerationScreen() {
 -    const duration = 5000;
 -    const started = performance.now();
 -
@@ -426,13 +493,15 @@ index f04f77a..398584f 100644
 -  };
 -
 -  const isReady = state.generationProgress >= 100;
-+    renderSamplePreview(state).then(
-+      src => { if (!cancelled) completeGeneration(src); },
++    const photo = new Image();
++    photo.src = src;
++    photo.decode().then(
++      () => { if (!cancelled) completeGeneration(src); },
 +      () => { if (!cancelled) setFailed(true); },
 +    );
 +    return () => { cancelled = true; };
-+  }, [state, completeGeneration]);
-@@ -55,5 +24,3 @@ export function GenerationScreen() {
++  }, [src, completeGeneration]);
+@@ -55,5 +27,3 @@ export function GenerationScreen() {
 -      footer={
 -        <PrimaryButton onClick={handleContinue}>
 -          {isReady ? CONTENT.generation.viewCta : CONTENT.generation.skipCta}
@@ -441,7 +510,7 @@ index f04f77a..398584f 100644
 +      footer={failed ? (
 +        <PrimaryButton onClick={() => goTo(Screen.ConfigurationReview)}>Вернуться к настройкам</PrimaryButton>
 +      ) : undefined}
-@@ -61,25 +28,6 @@ export function GenerationScreen() {
+@@ -61,25 +31,6 @@ export function GenerationScreen() {
 -      <button
 -        type="button"
 -        onClick={handleContinue}
@@ -876,87 +945,46 @@ index 6fc4738..b4ac272 100644
 +  | { type: 'SHOW_RESULT'; src: string }
 diff --git a/src/utils/samplePreview.ts b/src/utils/samplePreview.ts
 new file mode 100644
-index 0000000..5a5f2b0
+index 0000000..72004df
 --- /dev/null
 +++ b/src/utils/samplePreview.ts
-@@ -0,0 +1,78 @@
-+import { ASSETS } from '../config/assets';
-+import type { AppState, FinishType } from '../types';
-+import { getBodyColorHex, getWheelColorHex, hasService } from './stateHelpers';
+@@ -0,0 +1,37 @@
++import { samplePhoto } from '../config/assets';
++import type { AppState } from '../types';
++import { hasService, isAdditionalOptionOn } from './stateHelpers';
 +
-+// These paths follow the panels, rims and trim in the bundled 768 × 512 sample.
-+const body = [
-+  'M42 351L42 312L55 273Q55 243 99 224L207 182Q251 149 282 127Q322 102 363 101Q487 89 571 99Q609 103 647 140Q661 155 669 180Q687 194 689 214L685 258L680 278Q675 235 660 243Q645 257 629 312L622 324L495 379Q503 335 480 305Q465 285 440 302Q416 324 397 382L377 427Q370 440 352 441L247 446L57 407Q42 405 45 388L51 361Z',
-+  'M207 188Q247 156 279 131Q315 110 352 109Q441 104 522 110Q503 150 483 188Q477 199 472 202L219 192Z',
-+  'M502 212L510 187Q528 129 559 115L577 174Q581 181 582 190L570 200L523 202Z',
-+  'M566 111Q585 106 610 121L636 171L591 186Z',
-+  'M615 125Q648 144 656 166L642 171Z',
-+  'M56 272Q126 296 234 289L250 333L342 317L357 320L264 345Q239 351 239 362Q246 390 265 402L343 406L350 423L251 425L58 397L51 382L61 345L48 345L51 306Z',
-+  'M229 295Q293 280 378 261Q378 302 344 317L251 335Z',
-+  'M511 188L580 183Q585 189 577 196L543 205L505 210Z',
-+];
++// Keys list the body, wheels, trim and tint in order. Each value is a complete frame of the same scene.
++const photos = new Map([
++  ['satin:orange|||', 'orange-satin'],
++  ['gloss:green|||', 'green-gloss'],
++  ['matte:olive|||', 'olive-matte'],
++  ['gloss:blue|||', 'blue-gloss'],
++  ['|gloss:black||', 'black-gloss-wheels'],
++  ['|satin:bronze||', 'bronze-satin-wheels'],
++  ['|gloss:bronze||', 'bronze-gloss-wheels'],
++  ['||gloss|', 'black-gloss-trim'],
++  ['||satin|', 'black-satin-trim'],
++  ['||matte|', 'black-matte-trim'],
++  ['gloss:white|||sides', 'side-tint'],
++  ['gloss:white|||windshield,sides', 'side-windshield-tint'],
++  ['gloss:white|gloss:black||', 'white-black-wheels'],
++  ['gloss:green|gloss:black||', 'green-black-wheels'],
++  ['matte:olive|gloss:black||', 'olive-black-wheels'],
++  ['gloss:blue|gloss:black||', 'blue-black-wheels'],
++  ['satin:orange|gloss:black||', 'orange-black-wheels'],
++  ['satin:orange|gloss:black|gloss|', 'orange-black-wheels-trim'],
++  ['satin:orange|gloss:black||sides', 'orange-black-wheels-tint'],
++  ['satin:orange|||sides', 'orange-tint'],
++]);
 +
-+const mirror = ['M517 188Q515 178 525 173Q534 169 555 170L570 172Q580 174 582 184L580 188Q549 188 519 193Z'];
-+
-+const wheels = ['M421 443Q412 427 419 389Q429 351 447 341Q466 333 473 356Q480 377 467 416Q456 444 441 450Q428 453 421 443Z M652 319Q645 305 650 282Q655 260 665 256Q676 253 675 282Q670 312 661 324Q654 328 652 319Z'];
-+
-+const chrome = ['M255 336Q231 342 231 350Q234 380 257 404L268 411L341 411L346 419L264 418Q244 414 234 393L211 356Q207 348 217 344Z M109 304Q125 294 142 304Q157 315 144 322Q128 330 112 319Q101 311 109 304Z'];
-+
-+function paintPart(context: CanvasRenderingContext2D, [outline, ...cutouts]: string[], color: string, finish: FinishType) {
-+  const { width, height } = context.canvas;
-+  const mask = document.createElement('canvas');
-+  mask.width = width;
-+  mask.height = height;
-+  const maskContext = mask.getContext('2d');
-+  if (!maskContext) throw new Error('Sample preview mask is unavailable');
-+  maskContext.scale(width / 768, height / 512);
-+  maskContext.fill(new Path2D(outline));
-+  maskContext.globalCompositeOperation = 'destination-out';
-+  for (const cutout of cutouts) maskContext.fill(new Path2D(cutout));
-+
-+  const coverage = maskContext.getImageData(0, 0, width, height).data;
-+  const pixels = context.getImageData(0, 0, width, height);
-+  const target = color.slice(1).match(/.{2}/g)?.map(hex => parseInt(hex, 16));
-+  if (!target || target.length !== 3) return;
-+  const contrast = { gloss: 1.26, satin: 1, matte: .78 }[finish];
-+
-+  for (let index = 0; index < pixels.data.length; index += 4) {
-+    const strength = coverage[index + 3] / 255 * .93;
-+    if (strength === 0) continue;
-+    const light = .2126 * pixels.data[index] + .7152 * pixels.data[index + 1] + .0722 * pixels.data[index + 2];
-+    const shade = Math.max(0, (180 + (light - 180) * contrast) / 200);
-+    const highlight = Math.max(0, light - 196) * (finish === 'gloss' ? .66 : .33);
-+    for (let channel = 0; channel < 3; channel++) {
-+      const painted = target[channel] * shade + highlight;
-+      pixels.data[index + channel] = pixels.data[index + channel] * (1 - strength) + painted * strength;
-+    }
-+  }
-+  context.putImageData(pixels, 0, 0);
-+}
-+
-+export async function renderSamplePreview(state: AppState): Promise<string> {
-+  const photo = new Image();
-+  photo.src = ASSETS.carWhite;
-+  await photo.decode();
-+
-+  const canvas = document.createElement('canvas');
-+  canvas.width = 768;
-+  canvas.height = 512;
-+  const context = canvas.getContext('2d', { willReadFrequently: true });
-+  if (!context) throw new Error('Sample preview is unavailable');
-+  context.drawImage(photo, 0, 0, canvas.width, canvas.height);
-+
-+  if (hasService(state, 'body-color')) {
-+    const color = getBodyColorHex(state);
-+    paintPart(context, body, color, state.bodyFinish);
-+    paintPart(context, mirror, color, state.bodyFinish);
-+  }
-+  if (hasService(state, 'wheels')) paintPart(context, wheels, getWheelColorHex(state), state.wheelFinish);
-+  if (hasService(state, 'anti-chrome')) {
-+    const finish = state.antiChromeFinish === 'black-gloss' ? 'gloss' : state.antiChromeFinish;
-+    paintPart(context, chrome, '#252527', finish);
-+  }
-+  return canvas.toDataURL('image/webp', .9);
++export function getSamplePreview(state: AppState): string {
++  const body = hasService(state, 'body-color') ? `${state.bodyFinish}:${state.bodyColorId}` : '';
++  const wheels = hasService(state, 'wheels') ? `${state.wheelFinish}:${state.wheelColorId}` : '';
++  const trimFinish = state.antiChromeFinish === 'black-gloss' ? 'gloss' : state.antiChromeFinish;
++  const trim = hasService(state, 'anti-chrome') ? trimFinish : '';
++  const tint = ['windshield', 'sides', 'rear'].filter(id => isAdditionalOptionOn(state, 'tint', id)).join(',');
++  const photo = photos.get([body, wheels, trim, tint].join('|'));
++  return photo ? samplePhoto(photo) : '';
 +}
 diff --git a/src/utils/stateHelpers.ts b/src/utils/stateHelpers.ts
 index 98c573a..5f85514 100644

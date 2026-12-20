@@ -4,6 +4,7 @@ import { actionLabel, finishSelection, fromPicker, savedSelection } from './sele
 import { dechromeOrderSelection, describeDechrome, readDechrome } from './dechrome-selection.js';
 import { setOrderItems } from './order-store.js';
 import { initVinylPreview } from './vinyl-preview.js';
+import { initServiceCarStatus } from './service-car-preview.js';
 
 const serviceId = document.body.dataset.service;
 const openQuote = initServicePage(serviceId);
@@ -15,6 +16,11 @@ const quoteLabel = vinyl.querySelector('.vinyl-quote span');
 const reset = vinyl.querySelector('.vinyl-reset');
 const partsNote = vinyl.querySelector('#vinyl-parts-note');
 const renderVinylPhoto = initVinylPreview(vinyl);
+const showStatus = initServiceCarStatus(vinyl.querySelector('#vinyl-preview'), {
+  color: ['palette', 'Цветная плёнка'],
+  finish: ['layers', 'Финиш плёнки'],
+  dechrome: ['trim', 'Антихром'],
+});
 const hexColor = /^#[0-9a-f]{6}$/i;
 const dechromeConsultation = 'детали и финиш уточним с мастером';
 let canResetDechrome = false;
@@ -64,6 +70,7 @@ function updateQuoteControls() {
   const hasVinylSelection = Boolean(selectedColor() || fields.finish.value || fields.coverage.value);
   reset.disabled = !hasVinylSelection && !unknownColor && !canResetDechrome;
   quoteLabel.textContent = actionLabel(hasVinylSelection || fields.dechrome.checked ? 'Запросить расчёт' : 'Запросить консультацию');
+  showStatus([selectedColor() && 'color', fields.finish.value && 'finish', fields.dechrome.checked && 'dechrome']);
 }
 
 function savePreview() {

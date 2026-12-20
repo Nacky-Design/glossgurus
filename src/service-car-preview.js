@@ -8,10 +8,11 @@ const previews = {
   maintenance: {
     zones: ['bodywork', 'wheels', 'arches', 'windshield', 'front-side-glass'],
     icons: {
+      wash: ['car', 'Мойка кузова'],
       vacuum: ['vacuum', 'Пылесос'],
       wet: ['drop', 'Влажная уборка'],
       wheels: ['wheel', 'Диски и арки'],
-      'rain-treatment': ['drop', 'Антидождь'],
+      'rain-treatment': ['glass', 'Антидождь'],
       'leather-care': ['seat', 'Уход за кожей'],
       'leather-ceramic': ['shield', 'Защита кожи'],
       'dent-repair': ['inspect', 'Работа с вмятинами'],
@@ -23,7 +24,7 @@ const previews = {
       const glass = procedures.includes('rain-treatment') ? .58 : 0;
       const wheel = detailing ? detailZoneOpacity : 0;
       const bodywork = detailing ? .20 : type === 'complex' || procedures.includes('dent-repair') ? bodyZoneOpacity : 0;
-      const washIcons = { complex: ['vacuum', 'wet'], detailing: ['wheels'] };
+      const washIcons = { complex: ['wash', 'vacuum', 'wet'], detailing: ['wash', 'wheels'] };
       return {
         zones: { bodywork, wheels: wheel, arches: wheel, windshield: glass, 'front-side-glass': glass },
         icons: [...(washIcons[type] ?? []), ...procedures],
@@ -52,6 +53,7 @@ const previews = {
   dechrome: {
     zones: trimZones,
     icons: {
+      trim: ['trim', 'Антихром'],
       gloss: ['sparkle', finishLabels.gloss],
       satin: ['layers', finishLabels.satin],
       matte: ['layers', finishLabels.matte],
@@ -61,7 +63,7 @@ const previews = {
       const allTrim = mode.value === 'all-trim-quote' || finish.value;
       const selected = mode.value === 'selected-parts' ? checked(form, 'parts') : allTrim ? trimZones : [];
       const opacity = { gloss: .38, satin: detailZoneOpacity, matte: .22 }[finish.value] ?? detailZoneOpacity;
-      return { zones: Object.fromEntries(selected.map(zone => [zone, opacity])), icons: [finish.value] };
+      return { zones: Object.fromEntries(selected.map(zone => [zone, opacity])), icons: [finish.value || (selected.length && 'trim')] };
     },
   },
   'interior-clean': {
@@ -95,8 +97,8 @@ function checked(form, name) {
   return [...form.querySelectorAll(`input[name="${name}"]:checked`)].map(input => input.value);
 }
 
-export function initServiceCarStatus(figure, entries, labeledMarkers = false) {
-  const summary = document.createElement('figcaption');
+export function initServiceCarStatus(figure, entries) {
+  const summary = document.createElement('div');
   summary.className = 'service-car-status';
   const icons = new Map(Object.entries(entries).map(([id, [symbol, label]]) => {
     const marker = document.createElement('span');
@@ -105,11 +107,6 @@ export function initServiceCarStatus(figure, entries, labeledMarkers = false) {
     marker.dataset.carMarker = id;
     marker.setAttribute('aria-hidden', 'true');
     marker.innerHTML = serviceIcon(symbol);
-    if (labeledMarkers) {
-      const caption = document.createElement('span');
-      caption.textContent = label;
-      marker.append(caption);
-    }
     summary.append(marker);
     return [id, marker];
   }));
@@ -121,19 +118,15 @@ export function initServiceCarStatus(figure, entries, labeledMarkers = false) {
 
   return function showStatus(selected) {
     for (const [id, marker] of icons) {
-      const enabled = selected.includes(id);
-      marker.hidden = !enabled;
-      marker.toggleAttribute('data-active', enabled);
+      marker.hidden = !selected.includes(id);
     }
     const labels = selected.filter(id => icons.has(id)).map(id => icons.get(id).title).join(', ');
     if (announce.textContent !== labels) announce.textContent = labels;
-    if (labeledMarkers) summary.hidden = !labels;
   };
 }
 
 export function initServiceCarPreview(form, serviceId) {
   const preview = previews[serviceId];
-  const labeledMarkers = serviceId === 'maintenance';
   const figure = form.closest('section').querySelector('[data-service-car-preview]');
   const originalImage = figure.querySelector('img');
   const original = originalImage.src;
@@ -144,7 +137,7 @@ export function initServiceCarPreview(form, serviceId) {
   diagram.element.removeAttribute('aria-hidden');
   image.alt = originalImage.alt;
   originalImage.replaceWith(diagram.element);
-  const showStatus = initServiceCarStatus(figure, preview.icons, labeledMarkers);
+  const showStatus = initServiceCarStatus(figure, preview.icons);
 
   function render() {
     const { zones: active = {}, icons: selected = [], gloss } = preview.selection(form);
@@ -154,7 +147,7 @@ export function initServiceCarPreview(form, serviceId) {
     showStatus(selected);
   }
 
-  if (!labeledMarkers) {
+  if (serviceId !== 'maintenance') {
     form.addEventListener('change', render);
     form.addEventListener('input', event => {
       if (event.target.name === 'other') render();

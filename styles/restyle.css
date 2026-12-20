@@ -1,4 +1,4 @@
-.vinyl-preview { display: grid; grid-template-areas: 'photo'; }
+.vinyl-preview { display: grid; grid-template-areas: 'photo'; position: relative; }
 .vinyl-frame { grid-area: photo; aspect-ratio: 16 / 9; border-radius: var(--gg-s3); }
 .vinyl-frame img { height: 100%; object-fit: contain; }
 .vinyl-preview .service-media-caption { display: contents; }
