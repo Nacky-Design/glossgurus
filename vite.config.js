@@ -59,8 +59,9 @@ export default defineConfig({
     transformIndexHtml: {
       order: 'pre',
       handler(html, { filename }) {
-        const homePrefix = filename === home ? '' : '%BASE_URL%';
-        const hasShowcase = html.includes('<!-- shared:service-showcase -->');
+        const isHome = filename === home;
+        const homePrefix = isHome ? '' : '%BASE_URL%';
+        const hasShowcase = isHome || html.includes('<!-- shared:service-showcase -->');
         const page = renderServiceOptions(html).replace(/<!-- shared:(header|footer|quote) -->/g, (_, part) => {
           const template = readFileSync(resolve(root, 'templates', part + '.html'), 'utf8').trimStart().replaceAll('%%HOME%%', homePrefix);
           return part === 'footer' && hasShowcase ? template.replace('<!-- shared:service-showcase -->', '') : template;
@@ -83,6 +84,10 @@ export default defineConfig({
           .replace('<!-- shared:service-showcase -->', () => readFileSync(resolve(root, 'templates/service-showcase.html'), 'utf8').trimStart())
           .replace(/<!-- shared:(carkviz-action|carkviz-dialog) -->/g, (_, part) => readFileSync(resolve(root, 'templates', part + '.html'), 'utf8').trimStart())
           .replaceAll('<!-- shared:picker -->', () => readFileSync(resolve(root, 'templates/picker.html'), 'utf8').trimStart())
+          .replaceAll('%%NAV_PICKER%%', isHome ? '<a href="#services">Примерка</a>' : '<a href="%BASE_URL%podbor/?from=site" id="nav-picker" data-picker-origin>Подбор</a>')
+          .replaceAll('%%NAV_STUDIO_LABEL%%', isHome ? 'О студии' : 'Студия')
+          .replaceAll('%%NAV_FAQ%%', isHome ? '' : '<a href="%BASE_URL%#faq">Вопросы</a>')
+          .replaceAll('%%NAV_BOOKING_LABEL%%', isHome ? 'Запросить расчёт' : 'Записаться')
           .replaceAll('%%CONTACTS_CURRENT%%', filename === contacts ? ' aria-current="page"' : '')
           .replace(/%%STUDIO_(\w+)%%/g, (_, field) => {
             if (!Object.hasOwn(studioFields, field)) throw new Error('Unknown studio field ' + field);

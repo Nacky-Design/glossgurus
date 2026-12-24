@@ -2,7 +2,7 @@ import { imageFiles, servicePageHref, services } from './services.js';
 
 export const desktopNavigation = matchMedia('(min-width: 1101px)');
 
-export function initNavigation(openService) {
+export function initNavigation(openService, { serviceCategories } = {}) {
   const header = document.querySelector('.site-header');
   const nav = header.querySelector('.site-nav');
   const menu = header.querySelector('.menu-button');
@@ -12,28 +12,43 @@ export function initNavigation(openService) {
   const grid = servicesPanel.querySelector('.service-menu-grid');
   const directory = document.querySelector('.gg-service-links');
   servicesTrigger.querySelector('.service-count').textContent = '(' + services.size + ')';
+  const menuLists = new Map();
+  for (const { title, ids } of serviceCategories ?? []) {
+    const group = document.createElement('li');
+    const heading = document.createElement('strong');
+    const links = document.createElement('ul');
+    group.className = 'service-menu-category';
+    heading.textContent = title;
+    group.append(heading, links);
+    grid.append(group);
+    for (const id of ids) menuLists.set(id, links);
+  }
 
   for (const [id, service] of services) {
     const page = servicePageHref(service);
     const href = page ?? ((openService ? '' : import.meta.env.BASE_URL) + '#services/' + id);
 
-    for (const list of [grid, directory]) {
+    const menuList = menuLists.get(id) ?? grid;
+    for (const list of [menuList, directory]) {
       const row = document.createElement('li');
       const link = document.createElement('a');
       link.href = href;
       if (!page && openService) link.dataset.serviceLink = id;
       if (id === document.body.dataset.service) link.setAttribute('aria-current', 'page');
 
-      if (list === grid) {
+      if (list === menuList) {
         link.className = 'service-menu-card';
-        const photo = new Image();
-        photo.className = 'service-menu-photo';
-        photo.loading = 'lazy';
-        photo.fetchPriority = 'low';
-        photo.src = imageFiles[id];
-        photo.alt = '';
-        photo.width = 320;
-        photo.height = 180;
+        if (!serviceCategories) {
+          const photo = new Image();
+          photo.className = 'service-menu-photo';
+          photo.loading = 'lazy';
+          photo.fetchPriority = 'low';
+          photo.src = imageFiles[id];
+          photo.alt = '';
+          photo.width = 320;
+          photo.height = 180;
+          link.append(photo);
+        }
 
         const label = document.createElement('span');
         label.className = 'service-menu-label';
@@ -42,7 +57,7 @@ export function initNavigation(openService) {
         arrow.className = 'icon-diagonal';
         arrow.setAttribute('aria-hidden', 'true');
         label.append(arrow);
-        link.append(photo, label);
+        link.append(label);
       } else {
         link.textContent = service.title;
       }

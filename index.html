@@ -40,21 +40,45 @@
       </div>
     </section>
 
-    <!-- shared:service-showcase -->
+    <section class="editorial-tryon" id="services" aria-labelledby="services-title">
+      <div class="editorial-wrap">
+        <header class="showcase-intro editorial-tryon-heading" data-reveal>
+          <h2 class="section-title" id="services-title">Примерьте новый<br> образ автомобиля</h2>
+          <p>Выберите точку на BMW, чтобы увидеть другой цвет кузова, диски или антихром.</p>
+        </header>
+        <div class="service-tabs editorial-tryon-body" data-reveal>
+          <figure class="editorial-car">
+            <img src="/carkviz-demo/photos/green-gloss.webp" width="832" height="468" alt="BMW в зелёном глянце" loading="lazy" decoding="async">
+            <div class="editorial-hotspots" role="group" aria-label="Что примерить на BMW">
+              <button type="button" data-preview="paint" aria-label="Цвет и финиш" aria-pressed="true"><span aria-hidden="true">Цвет и финиш</span></button>
+              <button type="button" data-preview="wheels" aria-label="Диски" aria-pressed="false"><span aria-hidden="true">Диски</span></button>
+              <button type="button" data-preview="trim" aria-label="Антихром" aria-pressed="false"><span aria-hidden="true">Антихром</span></button>
+            </div>
+          </figure>
+          <div class="editorial-tryon-info">
+            <div class="editorial-car-detail" aria-live="polite" aria-atomic="true">
+              <h3>Цвет и финиш</h3>
+              <p>Сравните оттенки плёнки и выберите глянец, сатин или мат.</p>
+            </div>
+            <div class="editorial-tryon-action">
+              <a class="button button-primary" id="carkviz-launch" href="%BASE_URL%carkviz-demo/" data-carkviz>Примерить образ <span aria-hidden="true">→</span></a>
+              <p>В демо используется тестовая BMW. В полной версии можно будет загрузить своё фото.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section id="selection" class="selection" aria-labelledby="selection-title">
-      <h2 class="section-title" id="selection-title" data-reveal>Все услуги</h2>
-      <div class="picker" role="group" aria-label="Подбор по задаче" data-reveal>
-        <button class="button button-outline" type="button" data-need="all" aria-pressed="true">Все</button>
-        <button class="button button-outline" type="button" data-need="protect" aria-pressed="false">Защитить кузов</button>
-        <button class="button button-outline" type="button" data-need="color" aria-pressed="false">Изменить цвет</button>
-        <button class="button button-outline" type="button" data-need="shine" aria-pressed="false">Вернуть блеск</button>
-        <button class="button button-outline" type="button" data-need="interior" aria-pressed="false">Освежить салон</button>
-        <button class="button button-outline" type="button" data-need="glass" aria-pressed="false">Уход за стёклами</button>
-        <button class="button button-outline" type="button" data-need="care" aria-pressed="false">Детейлинг-уход</button>
+      <div class="editorial-wrap">
+        <h2 class="section-title" id="selection-title" data-reveal>Все услуги</h2>
+        <div class="editorial-catalog">
+          <figure class="editorial-catalog-scene" data-reveal="media">
+            <img src="/assets/photos/body-wrap.webp" width="762" height="506" alt="" loading="lazy" decoding="async">
+          </figure>
+          <div class="editorial-catalog-groups" data-reveal></div>
+        </div>
       </div>
-      <p class="sr-only" role="status" id="selection-status"></p>
-      <div class="service-cards"></div>
     </section>
 
     <section id="works" class="works" aria-labelledby="works-title">
@@ -109,78 +133,43 @@
     </section>
 
     <section class="gg-about" id="studio" aria-labelledby="gg-about-title">
-      <h2 class="section-title gg-about-title" id="gg-about-title" data-reveal>
-        Мастерство<br>
-        Ответственность<br>
-        Результат
-      </h2>
+      <h2 class="section-title gg-about-title" id="gg-about-title" data-reveal>О студии</h2>
 
-      <div class="gg-about-intro" data-reveal>
+      <div class="gg-about-intro">
         <figure class="gg-about-founder">
-          <div class="gg-about-portrait">
+          <div class="gg-about-portrait" data-reveal="media">
             <img src="/assets/studio/founder-portrait-centered.webp" width="576" height="612" alt="Основатель GlossGurus в студии" loading="lazy" decoding="async">
           </div>
-          <figcaption class="gg-about-quote">
-            <blockquote><p>«К нам возвращаются. Это не случайность —&nbsp;это наша цель!»</p></blockquote>
-            <p class="gg-about-founder-name"><strong>Баграт</strong><span>Основатель GlossGurus</span></p>
-          </figcaption>
+          <figcaption class="gg-about-founder-name"><strong>Баграт</strong><span>Основатель GlossGurus</span></figcaption>
         </figure>
-        <div class="gg-about-consultation">
+        <div class="gg-about-consultation" data-reveal>
+          <blockquote class="gg-about-quote"><p>«К нам возвращаются. Это не случайность —&nbsp;это наша цель!»</p></blockquote>
           <ul class="gg-about-commitments" aria-label="Личные обязательства Баграта">
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.4 3 3 6-6.4"/></svg>
-              <span>Лично консультирую.</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.4 3 3 6-6.4"/></svg>
-              <span>Помогаю с выбором.</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.4 3 3 6-6.4"/></svg>
-              <span>Контролирую авто перед выдачей.</span>
-            </li>
+            <li>Лично консультирую.</li>
+            <li>Помогаю с выбором.</li>
+            <li>Контролирую авто перед выдачей.</li>
           </ul>
           <p>Мы заранее согласовываем материалы и стоимость работ, контролируем их качество и остаёмся на связи после выдачи автомобиля.</p>
           <div class="gg-about-actions">
-            <a class="button button-primary" href="mailto:%%STUDIO_email%%" data-quote>Получить консультацию <span aria-hidden="true">→</span></a>
-            <div class="gg-about-messengers" role="group" aria-label="Мессенджеры">
-              <a class="button button-outline messenger-button" href="%%STUDIO_telegramLink%%" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram" title="Telegram">
-                <img src="/assets/brand/telegram-color.svg" width="22" height="22" alt="">
-              </a>
-              <button class="button button-outline messenger-button" type="button" disabled aria-label="MAX — ссылка уточняется" title="Ссылка на MAX уточняется">
-                <img src="/assets/brand/max-color.svg" width="22" height="22" alt="">
-              </button>
-            </div>
+            <a class="button button-primary" href="mailto:%%STUDIO_email%%" data-quote>Запросить расчёт <span aria-hidden="true">→</span></a>
+            <a class="button button-outline messenger-button" href="%%STUDIO_telegramLink%%" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram" title="Telegram">
+              <img src="/assets/brand/telegram-pixel.svg" width="20" height="20" alt="">
+            </a>
           </div>
         </div>
       </div>
 
       <ul class="gg-about-benefits" aria-label="Подход студии" data-reveal>
         <li>
-          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m6 19 3-6a4 4 0 0 1 3.6-2.2h14.8A4 4 0 0 1 31 13l3 6M6 19h28l2.5 4v6.5h-33V23L6 19Zm-.5 10.5v3a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-3m19 0v3a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-3M8 23h5m14 0h5m-16 3h8M16 6l3 2.5 5-5"/>
-          </svg>
           <p>Каждый автомобиль проходит мой личный контроль. Качество работ&nbsp;— моя репутация.</p>
         </li>
         <li>
-          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="13" cy="25" r="9.5"/><circle cx="13" cy="25" r="3"/>
-            <path d="M13 15.5V22m0 6v6.5M3.5 25H10m6 0h6.5m8.1-20.1a6 6 0 0 0-7.1 8.7l-3.7 3.7a12 12 0 0 1 2.4 4.1l4.6-4.6a6 6 0 0 0 8.3-7.5l-4.3 4.3-3.7-3.7 3.5-5Z"/>
-          </svg>
           <p>Широкий выбор услуг, работы любой сложности.</p>
         </li>
         <li>
-          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M10 22h20a3 3 0 0 0 3-3v-2.5a2.5 2.5 0 0 0-2.5-2.5H18l-2-4H6v5l4 2v5Zm6 0v4m10-4v4m-15 3v2c0 1.7 4.5 3 10 3s10-1.3 10-3v-2M7 30l-3 2m30-4 3 1m-2 5 2 2M29 8v3m-1.5-1.5h3"/>
-            <ellipse cx="21" cy="29" rx="10" ry="3"/>
-          </svg>
           <p>Технологии, которым мы доверяем. Атмосфера, в которую хочется возвращаться.</p>
         </li>
         <li>
-          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <ellipse cx="9" cy="9" rx="4" ry="4.5"/>
-            <path d="M9 4.5h22a4.5 4.5 0 0 1 0 9H9m0-6a1.5 1.5 0 1 1 0 3m3 3L5 32h30l-4-18.5M8 26h25m-18-10-3 7m13-7 2 7"/>
-          </svg>
           <p>Работаем с расходниками, которые дают гарантированный результат.</p>
         </li>
       </ul>
@@ -195,7 +184,7 @@
     </section>
 
     <section id="faq" class="gg-questions gg-home-faq" aria-labelledby="gg-questions-title">
-      <h2 class="section-title" id="gg-questions-title" data-reveal>Частые<br> вопросы</h2>
+      <h2 class="section-title" id="gg-questions-title" data-reveal>Частые вопросы</h2>
       <div class="gg-answers" data-reveal>
         <details>
           <summary>Чем винил отличается от антигравийной плёнки?</summary>
@@ -217,10 +206,13 @@
     </section>
 
     <section id="quote-section" class="gg-invite" aria-labelledby="gg-contact-title">
-      <h2 class="section-title" id="gg-contact-title" data-reveal>Обсудим ваш<br>автомобиль?</h2>
+      <h2 class="section-title" id="gg-contact-title" data-reveal>Обсудим ваш автомобиль?</h2>
       <div data-reveal>
         <p>Расскажите, на чём ездите и что хотите изменить. Подберём материалы и варианты работ. Стоимость согласуем после осмотра автомобиля.</p>
-        <a class="button button-primary gg-request" href="mailto:tinting-msk@yandex.ru" data-quote>Запросить расчёт <span aria-hidden="true">→</span></a>
+        <div class="editorial-quote-actions">
+          <a class="button button-primary gg-request" href="mailto:tinting-msk@yandex.ru" data-quote>Запросить расчёт <span aria-hidden="true">→</span></a>
+          <a class="text-link" id="home-quote-picker" href="%BASE_URL%podbor/?from=site" data-picker-origin>Подобрать услугу <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </section>
   </main>

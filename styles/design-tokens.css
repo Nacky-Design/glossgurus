@@ -103,3 +103,25 @@
     --gg-hero-runway: 146svh;
   }
 }
+
+/* Homepage editorial scale. */
+.home-page {
+  --editorial-gutter: clamp(16px, 5.8vw, 112px);
+  --editorial-width: min(calc(100% - 2 * var(--editorial-gutter)), 1600px);
+  --editorial-space: clamp(52px, 7.4vw, 140px);
+  --editorial-h2: clamp(28px, 3.55vw, 64px);
+  --editorial-h3: clamp(20px, 1.75vw, 32px);
+  --editorial-heading-weight: 605;
+  --editorial-grid-gap: clamp(16px, 2.35vw, 45px);
+  --editorial-line: var(--gg-hairline);
+  --editorial-paper: #f7f7f5;
+  --editorial-motion-ease: var(--gg-ease-ui);
+  --editorial-motion-duration: var(--gg-t-reveal);
+}
+
+@media (max-width: 760px) {
+  .home-page {
+    --editorial-gutter: clamp(16px, 5vw, 38px);
+    --editorial-h2: clamp(25px, 5.65vw, 39px);
+  }
+}
